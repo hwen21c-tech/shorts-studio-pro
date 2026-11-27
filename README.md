@@ -7,7 +7,7 @@
 | 사이트 | https://shorts-studio-pro.vercel.app |
 | 화면 | `index.html` (sd_live/public/shorts-editor.html 기반) |
 | PWA | `manifest.json` (id·start_url·scope = `/`), `sw.js` (`shorts-studio-pro-v1`) |
-| API | `https://stock-dashboard-live-6frm.vercel.app/api/content-ai`, `/api/tts` (크로스 오리진) |
+| API | `https://stock-dashboard-live-bice.vercel.app/api/content-ai`, `/api/tts` (크로스 오리진) |
 | 잠금 | 가족 PIN 0623 (화면 가림) |
 
 ## 관제탑과의 관계
