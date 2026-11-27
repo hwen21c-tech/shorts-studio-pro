@@ -32,7 +32,7 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&family=Black+Han+Sans&family=Nanum+Myeongjo:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       color-scheme: dark;
@@ -228,6 +228,30 @@
     .real-ui-bottom .ch { font-size: 9.5px; font-weight: 700; display: flex; align-items: center; gap: 4px; }
     .real-ui-bottom .ttl { font-size: 8.5px; opacity: .92; margin-top: 2px; line-height: 1.35; }
     .real-ui-dots { width: 14px; height: 14px; border-radius: 9999px; background: linear-gradient(135deg,#f59e0b,#ef4444); }
+
+    /* ===== 📊 바이럴 점수 · 🎯 A/B 후킹 · 🎨 브랜드 킷 ===== */
+    .viral-score-num { font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+    .viral-meter { height: 6px; border-radius: 9999px; background: #1e293b; overflow: hidden; }
+    .viral-meter > i { display: block; height: 100%; border-radius: 9999px; transition: width .45s ease; }
+    .viral-fix { border-radius: 10px; border: 1px solid rgba(148,163,184,.2); background: rgba(2,6,23,.5); padding: 7px 8px; }
+    .ab-card {
+      width: 100%; text-align: left; border-radius: 10px; border: 1px solid rgba(148,163,184,.22);
+      background: rgba(2,6,23,.55); padding: 6px 7px; transition: border-color .15s ease, background .15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ab-card:hover { border-color: rgba(251,191,36,.65); background: rgba(120,53,15,.22); }
+    .ab-card:active { transform: scale(.995); }
+    .ab-tag {
+      font-size: 9.5px; font-weight: 800; padding: 1px 5px; border-radius: 6px; white-space: nowrap;
+      background: rgba(251,191,36,.16); color: #fcd34d; border: 1px solid rgba(251,191,36,.32);
+    }
+    .brand-swatch { width: 100%; height: 30px; border-radius: 8px; border: 1px solid rgba(148,163,184,.3); background: #0f172a; padding: 2px; cursor: pointer; }
+    html.light .viral-meter { background: #e2e8f0; }
+    html.light .viral-fix { background: #f8fafc; border-color: #e2e8f0; }
+    html.light .ab-card { background: #ffffff; border-color: #cbd5e1; }
+    html.light .ab-card:hover { background: #fffbeb; border-color: #f59e0b; }
+    html.light .ab-tag { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+    html.light .brand-swatch { background: #ffffff; border-color: #cbd5e1; }
   </style>
   <script>
     /* PIN 0623 잠금 — 첫 진입 시 화면만 가린다. 저장소를 못 쓰는 환경이면 잠그지 않는다(잠김 사고 방지). */
@@ -713,6 +737,36 @@
           </label>
         </div>
 
+        <!-- 🗣️ 화자 A/B 티키타카 — 목소리·라벨 -->
+        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10.5px] text-slate-300">🗣️ 화자별 목소리 · 라벨</span>
+            <label class="flex items-center gap-1 text-[10px] text-slate-400 cursor-pointer">
+              <input id="ideaSpeakerLabelToggle" type="checkbox" checked class="rounded border-slate-600 bg-slate-900 text-amber-500" />
+              <span>자막에 A/B 라벨</span>
+            </label>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="ideaVoiceA" class="block text-[10px] text-slate-400 mb-0.5">🙋 A · 질문자</label>
+              <select id="ideaVoiceA" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-1.5 py-1.5 text-[10.5px] text-slate-100 focus:outline-none focus:border-amber-500">
+                <option value="ko-KR-SunHiNeural">선히 (밝은 여성)</option>
+                <option value="ko-KR-InJoonNeural">인준 (차분한 남성)</option>
+                <option value="ko-KR-HyunsuMultilingualNeural">현수 (또렷한 남성)</option>
+              </select>
+            </div>
+            <div>
+              <label for="ideaVoiceB" class="block text-[10px] text-slate-400 mb-0.5">🧑‍🏫 B · 전문가</label>
+              <select id="ideaVoiceB" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-1.5 py-1.5 text-[10.5px] text-slate-100 focus:outline-none focus:border-amber-500">
+                <option value="ko-KR-InJoonNeural">인준 (차분한 남성)</option>
+                <option value="ko-KR-SunHiNeural">선히 (밝은 여성)</option>
+                <option value="ko-KR-HyunsuMultilingualNeural">현수 (또렷한 남성)</option>
+              </select>
+            </div>
+          </div>
+          <div class="text-[9.5px] text-slate-500 leading-relaxed">컷 카드의 화자(A/B)를 바꾸면 그 목소리로 성우를 다시 합성합니다. 라벨을 켜면 자막 위에 누가 말하는지 표시됩니다.</div>
+        </div>
+
         <button id="ideaGenBtn" type="button" class="w-full py-2.5 px-3 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 hover:from-amber-400 hover:to-rose-400 text-white shadow-lg shadow-orange-600/25 transition flex items-center justify-center gap-2">
           <span>🧠</span><span>1. 아이디어 분석 &amp; 5컷 스토리보드</span>
         </button>
@@ -775,10 +829,46 @@
           </div>
         </div>
 
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="ideaMascotSelect" class="block text-[10.5px] text-slate-400 mb-1">PNGTuber 마스코트</label>
+            <select id="ideaMascotSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-[11px] text-slate-100 focus:outline-none focus:border-amber-500">
+              <option value="none">마스코트 끄기</option>
+              <option value="cat">🐱 고양이 리액터</option>
+              <option value="robot">🤖 AI 로봇</option>
+              <option value="fox">🦊 여우 해설가</option>
+              <option value="bear">🐻 곰돌이</option>
+            </select>
+          </div>
+          <div>
+            <label for="ideaOverlaySelect" class="block text-[10.5px] text-slate-400 mb-1">바이럴 UI 오버레이</label>
+            <select id="ideaOverlaySelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-[11px] text-slate-100 focus:outline-none focus:border-amber-500">
+              <option value="none">기본 쇼츠 화면</option>
+              <option value="news">🔴 긴급 뉴스 속보 바</option>
+              <option value="kakao">💬 카톡 대화 카드</option>
+              <option value="comment">💬 유튜브 베댓 카드</option>
+            </select>
+          </div>
+        </div>
+
         <div class="flex items-center justify-between gap-2">
           <span class="text-[10.5px] text-slate-400">자막 높이</span>
           <input id="ideaCaptionY" type="range" min="15" max="92" value="75" class="se-range w-28" />
           <span id="ideaCaptionYVal" class="text-[10px] font-mono text-amber-300 tabular-nums w-8 text-right">75%</span>
+        </div>
+
+        <!-- 🌧️ 배경 환경음 (BGM과 별도 볼륨 · 녹화 오디오에도 함께) -->
+        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10.5px] text-slate-300">🌧️ 환경음 <span class="text-[9px] text-slate-500">BGM과 따로 깔림</span></span>
+            <button id="ideaAmbiencePreview" type="button" class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">▶ 미리듣기</button>
+          </div>
+          <div id="ideaAmbienceChips" class="flex flex-wrap gap-1"></div>
+          <div class="flex items-center gap-2">
+            <input id="ideaAmbienceVol" type="range" min="0" max="100" value="45" class="se-range flex-1" />
+            <span id="ideaAmbienceVolVal" class="text-[10px] font-mono text-amber-300 tabular-nums w-8 text-right">45%</span>
+          </div>
+          <div id="ideaAmbienceNote" class="text-[9.5px] leading-relaxed text-slate-500">빗소리·카페·모닥불을 BGM과 따로 깔고, 녹화 오디오에도 함께 넣습니다.</div>
         </div>
 
         <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 space-y-1.5">
@@ -801,7 +891,7 @@
             <span>🖼️</span><span>2. 전체 컷 그림 생성 (9:16)</span>
           </button>
           <button id="ideaTtsBtn" type="button" class="w-full py-2 px-3 rounded-xl text-[11.5px] font-bold bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/35 transition flex items-center justify-center gap-2">
-            <span>🎙️</span><span>3. 성우(남·여 교차) + 컷 길이 동기화</span>
+            <span>🎙️</span><span>3. 성우(화자별 목소리) + 컷 길이 동기화</span>
           </button>
           <div class="grid grid-cols-2 gap-2">
             <button id="ideaSeamBtn" type="button" class="py-2 px-2 rounded-xl text-[11px] font-semibold bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/35 transition">🔁 루프 연결 1초</button>
@@ -809,6 +899,49 @@
           </div>
           <div id="ideaStatus" class="text-[10.5px] text-slate-500 leading-relaxed min-h-[14px]"></div>
         </div>
+      </div>
+
+      <!-- 2-1) 🎨 브랜드 킷 -->
+      <div class="glass-panel rounded-2xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-bold text-white flex items-center gap-1.5"><span>🎨</span> 브랜드 킷</h2>
+          <span id="brandKitCount" class="idea-badge bg-slate-800 text-slate-400">0개</span>
+        </div>
+        <p class="text-[10px] text-slate-500 leading-relaxed -mt-1">채널 색·폰트·자막·워터마크·환경음을 한 번에 저장하고 1클릭으로 적용합니다.</p>
+
+        <div class="flex items-center gap-1">
+          <select id="brandKitSelect" class="flex-1 min-w-0 rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-[11px] text-slate-100 focus:outline-none focus:border-amber-500">
+            <option value="">저장된 브랜드 킷 없음</option>
+          </select>
+          <button id="brandKitApply" type="button" class="px-1.5 py-1.5 rounded-lg text-[10.5px] font-semibold bg-amber-600/25 hover:bg-amber-600/35 text-amber-200 border border-amber-500/35 transition">적용</button>
+          <button id="brandKitDel" type="button" class="px-1.5 py-1.5 rounded-lg text-[10.5px] bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700 transition" title="선택한 브랜드 킷 삭제">🗑</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="brandAccent" class="block text-[10.5px] text-slate-400 mb-1">브랜드 색 <span class="text-[9px] text-slate-500">상단 배너</span></label>
+            <input id="brandAccent" type="color" value="#FACC15" class="brand-swatch" />
+          </div>
+          <div>
+            <label for="brandFont" class="block text-[10.5px] text-slate-400 mb-1">자막 폰트</label>
+            <select id="brandFont" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-1.5 py-1.5 text-[11px] text-slate-100 focus:outline-none focus:border-amber-500">
+              <option value="sans">노토 산스 (기본)</option>
+              <option value="black">블랙 한 산스 (임팩트)</option>
+              <option value="serif">나눔 명조 (차분)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="brandWatermark" class="block text-[10.5px] text-slate-400 mb-1">채널 워터마크</label>
+          <input id="brandWatermark" type="text" placeholder="@폭스시그널" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-[11px] text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+        </div>
+
+        <div class="flex items-center gap-1">
+          <input id="brandKitName" type="text" placeholder="킷 이름 (비우면 자동)" class="flex-1 min-w-0 rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-[11px] text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+          <button id="brandKitSave" type="button" class="px-2 py-1.5 rounded-lg text-[10.5px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">저장</button>
+        </div>
+        <div id="brandKitNote" class="text-[10px] text-slate-500 leading-relaxed">저장은 이 브라우저(localStorage)에만 됩니다 · 같은 이름으로 채널 프리셋에도 등록됩니다.</div>
       </div>
 
       <!-- 3) 시리즈 템플릿 · 프로젝트 저장 -->
@@ -860,6 +993,7 @@
 
           <!-- Safe-zone overlay guide -->
           <div id="safeZoneOverlay" class="hidden pointer-events-none absolute inset-0">
+            <div id="safeZoneBadge" class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-amber-500/90 text-[8.5px] font-bold text-slate-950">세이프존 · 미리보기 전용</div>
             <div class="absolute right-2 bottom-20 w-10 h-44 border border-dashed border-rose-400/70 rounded bg-rose-500/10 flex items-center justify-center">
               <span class="text-[9px] text-rose-200 -rotate-90 whitespace-nowrap">쇼츠 버튼 영역</span>
             </div>
@@ -1075,10 +1209,15 @@
             <i data-lucide="layers" class="w-4 h-4 text-blue-400"></i>
             타임라인 세그먼트 편집
           </h2>
-          <button id="btnAddSegment" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-1 transition">
-            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-            <span>컷 추가</span>
-          </button>
+          <div class="flex items-center gap-1">
+            <button id="btnAutoTrimAll" type="button" class="px-2 py-1 rounded-lg text-[10.5px] font-semibold bg-amber-600/20 hover:bg-amber-600/30 text-amber-200 border border-amber-500/35 flex items-center gap-1 transition" title="모든 컷 길이(초)를 각 컷 대본·성우 분량에 맞춰 한 번에 동기화">
+              <span>⏱️</span><span>전체 대본 맞춤</span>
+            </button>
+            <button id="btnAddSegment" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-1 transition">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>컷 추가</span>
+            </button>
+          </div>
         </div>
 
         <div id="segmentsContainer" class="space-y-3 overflow-y-auto max-h-[520px] pr-1"></div>
@@ -1087,6 +1226,15 @@
 
     <!-- ===== 💡 아이디어로 제작 — 오른쪽 패널 (스토리·컷 스토리보드) ===== -->
     <section id="panelRightIdea" class="lg:col-span-5 flex flex-col gap-4" style="display: none;">
+      <!-- 📊 바이럴 점수 진단 -->
+      <div class="glass-panel rounded-2xl p-4 space-y-2">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <h2 class="text-sm font-bold text-white flex items-center gap-1.5"><span>📊</span> 바이럴 점수 진단</h2>
+          <button id="btnViralScore" type="button" class="px-2 py-1 rounded-lg text-[10.5px] font-bold bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/35 transition">🔍 AI 진단</button>
+        </div>
+        <div id="viralScoreBody"></div>
+      </div>
+
       <div class="glass-panel rounded-2xl p-4 space-y-2.5">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <h2 class="text-sm font-bold text-white flex items-center gap-1.5"><span>🎬</span> 스토리 아크 · 후킹</h2>
@@ -1114,14 +1262,38 @@
         </div>
 
         <div id="ideaHookWrap" class="hidden rounded-xl bg-slate-900/70 border border-slate-800 p-2 space-y-1">
-          <div class="text-[10px] font-semibold text-amber-300">🎯 AI 추천 후킹 3안 — 누르면 상단 타이틀에 적용</div>
+          <div class="flex items-center justify-between gap-1.5">
+            <div class="text-[10px] font-semibold text-amber-300">🎯 A/B 후킹 3안 <span class="font-normal text-slate-500">1클릭 → 1번 컷 + 상단 배너</span></div>
+            <button id="ideaHookRegen" type="button" class="px-1.5 py-0.5 rounded-md text-[9.5px] font-semibold bg-slate-800 hover:bg-slate-700 text-amber-200 border border-slate-700 transition">🎲 다시 뽑기</button>
+          </div>
           <div id="ideaHookList" class="space-y-1"></div>
+          <div id="ideaHookNote" class="text-[9px] leading-relaxed text-slate-500"></div>
         </div>
 
         <div>
           <label for="ideaHashtagInput" class="block text-[10px] text-slate-400 mb-0.5">해시태그 · 설명 (업로드 세트에 반영)</label>
           <textarea id="ideaHashtagInput" rows="2" placeholder="#쇼츠 #꿀팁 …" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-[11px] text-slate-300"></textarea>
         </div>
+      </div>
+
+      <!-- 🌐 1클릭 다국어 복제 -->
+      <div class="glass-panel rounded-2xl p-4 space-y-2">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <h2 class="text-sm font-bold text-white flex items-center gap-1.5"><span>🌐</span> 1클릭 다국어 복제</h2>
+          <span id="translateState" class="text-[10px] text-slate-500">한국어 원본</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <select id="ideaTranslateLang" class="flex-1 min-w-0 rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-[11px] text-slate-100 focus:outline-none focus:border-amber-500">
+            <option value="en">English (US)</option>
+            <option value="ja">日本語</option>
+            <option value="es">Español</option>
+            <option value="zh">中文 (简体)</option>
+            <option value="ko">한국어 (원본 복귀)</option>
+          </select>
+          <button id="ideaTranslateBtn" type="button" class="px-2 py-1.5 rounded-lg text-[10.5px] font-bold bg-cyan-600/20 hover:bg-cyan-600/30 text-cyan-200 border border-cyan-500/35 transition">번역 복제</button>
+          <button id="ideaTranslateUndo" type="button" class="hidden px-2 py-1.5 rounded-lg text-[10.5px] bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition" title="번역 전 원본으로 되돌리기">↩</button>
+        </div>
+        <div id="translateNote" class="text-[9.5px] leading-relaxed text-slate-500">제목·컷 자막·성우 대사를 선택 언어로 바꿉니다. 번역본 성우는 한국어 전용 서버 대신 기기 음성(그 언어)으로 읽고, ElevenLabs 다국어 키가 있으면 그 목소리로 합성합니다.</div>
       </div>
 
       <div class="glass-panel rounded-2xl p-4 flex-1 flex flex-col">
@@ -1385,6 +1557,19 @@
           </ul>
         </div>
 
+        <div class="guide-step" style="border-color: rgba(56,189,248,.45); background: rgba(8,47,73,.18);">
+          <h4>📊 아이디어 탭 새 도구 7가지</h4>
+          <ul class="list-disc pl-4 mt-1 space-y-0.5">
+            <li><b>📊 바이럴 점수 진단</b> — 대본의 3초 후킹·전개 리듬·CTA·사운드를 100점으로 채점하고, 고칠 곳을 카드로 알려 줍니다. 스토리보드를 만들면 기기 안 규칙 점수가 먼저 뜨고, <b>🔍 AI 진단</b>을 누르면 Gemini가 대본을 읽고 다시 채점합니다(실패하면 로컬 점수로 안내).</li>
+            <li><b>🎯 A/B 후킹 3안</b> — 오프닝 첫 줄을 궁금증·숫자·반전 같은 다른 톤으로 3안 보여 줍니다. 카드를 누르면 <b>1번 컷 자막·대사와 상단 배너</b>에 바로 적용되고, <b>🎲 다시 뽑기</b>로 새 3안을 받습니다.</li>
+            <li><b>🎨 브랜드 킷</b> — 채널 색(상단 배너)·자막 폰트·자막 스타일·워터마크·환경음·마스코트를 한 묶음으로 저장해 1클릭으로 적용합니다. 같은 이름이 편집 탭 <b>채널 프리셋</b>에도 함께 등록됩니다.</li>
+            <li><b>🌧️ 환경음</b> — 빗소리·모닥불·카페·바람·도시 소음을 BGM과 <b>별도 볼륨</b>으로 깝니다. 재생·녹화 오디오 믹서에 함께 들어가고, <b>▶ 미리듣기</b>로 먼저 확인할 수 있습니다.</li>
+            <li><b>🗣️ 화자 A/B 티키타카</b> — 컷 카드에서 화자를 A(질문자)·B(전문가)로 바꾸면 <b>화자별 목소리</b>로 성우가 갈라지고, 자막 위에 <b>A/B 라벨</b>이 붙습니다. 왼쪽에서 A·B 목소리와 라벨 켜기를 고르세요.</li>
+            <li><b>🌐 1클릭 다국어 복제</b> — 제목·자막·대사를 영어·일본어·스페인어·중국어로 바꿔 글로벌 쇼츠로 내보냅니다. <b>↩</b>를 누르면 원본으로 돌아가고, 번역본 성우는 기기 음성(그 언어)로 읽습니다(서버 무료 성우는 한국어 전용).</li>
+            <li><b>🐱 마스코트 · 🔴 바이럴 오버레이</b> — 9:16 캔버스에 고양이·로봇·여우·곰 아바타와 뉴스 속보바·카톡 말풍선·베댓 카드를 그립니다. 프리뷰뿐 아니라 <b>녹화 영상에도 함께 들어갑니다</b>.</li>
+          </ul>
+        </div>
+
         <div class="guide-step">
           <h4>⑤ 홈 화면에 앱으로 설치 (PWA)</h4>
           <p>상단 <b>📲 앱 설치</b> 버튼을 누르면 이 화면이 폰 홈 화면에 독립 앱으로 깔립니다. 주소창 없는 전체화면으로 열립니다.</p>
@@ -1453,6 +1638,15 @@
         watermark: '',           // 워터마크 문구
         watermarkPos: 'br',      // br(우하단) · bl(좌하단) · none
         endFade: true,           // 엔딩 BGM 페이드아웃
+        ambience: 'none',        // 환경음 — none | rain | fire | cafe | wind | city
+        ambienceVolume: 45,      // 환경음 볼륨 % (BGM과 별도)
+        brandAccent: '#FACC15',  // 브랜드 색 — 상단 배너 테두리·글자
+        brandFont: 'sans',       // 자막 폰트 — sans | black | serif
+        voiceA: 'ko-KR-SunHiNeural',   // 2인 대화 — 화자 A(질문자)
+        voiceB: 'ko-KR-InJoonNeural',  // 2인 대화 — 화자 B(전문가)
+        speakerLabels: true,     // 자막 위 A/B 화자 라벨
+        mascot: 'none',          // none | cat | robot | fox | bear
+        overlay: 'none',         // none | news | kakao | comment
       },
       server: { checked: false, keyConfigured: false, model: '' },
       undoStack: [],
@@ -1470,6 +1664,14 @@
       pinnedComment: '영상이 도움이 됐다면 저장📌과 구독 부탁드려요! 궁금한 점은 댓글로 남겨주세요 🙂',
       topHook: '',
       hookOptions: [],
+      brandKits: [],
+      ambienceNodes: [],
+      ambiencePlaying: false,
+      playDestNode: null,
+      viral: { status: 'idle', score: 0, grade: '', summary: '', metrics: [], fixes: [], strengths: [], source: '', note: '', at: 0 },
+      abHooks: { status: 'idle', list: [], source: '', note: '', at: 0 },
+      translateBackup: null,
+      translateLang: 'ko',
       presets: {},
       presetStore: { user: {}, removed: [] },
       deferredPrompt: null,
@@ -1920,6 +2122,46 @@
 
     function getTotalDuration() {
       return state.segments.reduce((acc, seg) => acc + (Number(seg.durationSec) || 0), 0);
+    }
+
+    /* ⏱️ 대본·성우 분량에 클립 길이를 맞춘다 (Smart Auto-Trim) */
+    function estimateNarrationSec(seg) {
+      if (seg && seg.ttsAudioBuffer && seg.ttsAudioBuffer.duration) {
+        return Number((seg.ttsAudioBuffer.duration + 0.15).toFixed(2));
+      }
+      const text = String((seg && (seg.narration || seg.subtitle)) || '').replace(/\s+/g, '');
+      if (!text) return null;
+      const rate = voiceRateForSegment(seg) || 1;
+      // 한국어 신경망 성우 기준 초당 약 4.6자(1.0x) + 문장 시작·끝 여유
+      return Math.max(1.2, Number((text.length / (4.6 * rate) + 0.4).toFixed(2)));
+    }
+
+    function autoTrimSegmentToScript(seg) {
+      if (!seg) return false;
+      const target = estimateNarrationSec(seg);
+      if (!target) return false;
+      const clip = state.clips.find((c) => c.id === seg.clipId);
+      let maxDur = null;
+      if (clip && !clip.isImage && clip.duration) {
+        const sp = Number(seg.speed) || 1;
+        maxDur = Math.max(0.6, (Number(clip.duration) - (Number(seg.startSec) || 0)) / sp);
+      }
+      seg.durationSec = Number(Math.max(1.2, Math.min(maxDur != null ? maxDur : 60, target)).toFixed(2));
+      return true;
+    }
+
+    function autoTrimAllToScript() {
+      if (!state.segments.length) { showToast('맞출 컷이 없습니다.', 'warn'); return; }
+      pushHistory();
+      let n = 0;
+      state.segments.forEach((seg) => { if (autoTrimSegmentToScript(seg)) n++; });
+      renderSegments();
+      renderIdeaAll();
+      renderVisualTracks();
+      renderPreviewFrame(Math.min(state.currentTime, getTotalDuration()));
+      saveProjectAutosave();
+      showToast('⏱️ ' + n + '개 컷 길이를 대본·성우 분량에 맞췄습니다.'
+        + (n < state.segments.length ? ' (대본이 없는 ' + (state.segments.length - n) + '컷은 그대로)' : ''), 'success');
     }
 
     async function handleBgmUpload(file) {
@@ -2495,11 +2737,12 @@ ${clipMetaLines.join('\n')}
 
     /* 서버 무료 성우(/api/tts · Edge 신경망) — API 키 불필요 */
     async function generateServerTts(seg) {
-      // 🎙️ 2인 티키타카 — 화자 A 여성 / B 남성 교차
-      const voice = seg && seg.voice === 'male'
-        ? 'ko-KR-InJoonNeural'
-        : seg && seg.voice === 'female'
-          ? 'ko-KR-SunHiNeural'
+      // 🎙️ 2인 티키타카 — 화자 A/B 별로 다른 무료 성우(설정에서 바꿀 수 있다)
+      const spk = seg && (seg.speaker === 'B' ? 'B' : seg.speaker === 'A' ? 'A' : '');
+      const voice = spk === 'B'
+        ? (state.settings.voiceB || 'ko-KR-InJoonNeural')
+        : spk === 'A'
+          ? (state.settings.voiceA || 'ko-KR-SunHiNeural')
           : (state.settings.serverVoice || 'ko-KR-SunHiNeural');
       const ratePct = Math.round((voiceRateForSegment(seg) - 1) * 100);
       const rateStr = (ratePct >= 0 ? '+' : '') + ratePct + '%';
@@ -2539,6 +2782,23 @@ ${clipMetaLines.join('\n')}
       renderSegments();
 
       const provider = state.settings.ttsProvider || 'server';
+      const voiceLang = translatedLangCode();
+
+      if (provider === 'server' && voiceLang !== 'ko-KR') {
+        // 서버 무료 성우는 한국어 전용 — 번역본은 기기 음성(해당 언어)으로 읽는다
+        const rate = voiceRateForSegment(seg);
+        const estSec = Math.max(1.5, Math.min(9.0, seg.narration.replace(/\s+/g, '').length / (5.0 * rate) + 0.4));
+        seg.durationSec = Number(estSec.toFixed(1));
+        seg.ttsAudioBuffer = null;
+        seg.ttsAudioUrl = null;
+        seg.wordTimings = estimateWordTimings(seg.narration, estSec);
+        seg.ttsStatus = 'webspeech';
+        showToast('번역본은 서버 성우(한국어 전용) 대신 기기 음성(' + voiceLang + ')으로 읽습니다.', 'info');
+        renderSegments();
+        renderVisualTracks();
+        renderPreviewFrame(state.currentTime);
+        return;
+      }
 
       if (provider === 'server') {
         try {
@@ -2784,6 +3044,192 @@ ${clipMetaLines.join('\n')}
       state.bgmFadeNode = null;
     }
 
+    // =========================================================================
+    // 🌧️ 배경 환경음 (Web Audio) — BGM과 별도 볼륨, 녹화 오디오 믹서에도 연결
+    // =========================================================================
+    const AMBIENCE_KINDS = [
+      { key: 'none', label: '없음' },
+      { key: 'rain', label: '🌧️ 빗소리' },
+      { key: 'fire', label: '🔥 모닥불' },
+      { key: 'cafe', label: '☕ 카페' },
+      { key: 'wind', label: '🍃 바람' },
+      { key: 'city', label: '🏙️ 도시' },
+    ];
+    const AMBIENCE_LABEL = { none: '없음', rain: '빗소리', fire: '모닥불', cafe: '카페 소음', wind: '바람 소리', city: '도시 소음' };
+
+    function brandAccentColor() {
+      const v = String(state.settings.brandAccent || '');
+      return /^#[0-9a-fA-F]{6}$/.test(v) ? v : '#FACC15';
+    }
+
+    function withAlpha(hex, a) {
+      const h = String(hex || '').replace('#', '');
+      if (h.length !== 6) return 'rgba(250, 204, 21, ' + a + ')';
+      const n = parseInt(h, 16);
+      return 'rgba(' + ((n >> 16) & 255) + ', ' + ((n >> 8) & 255) + ', ' + (n & 255) + ', ' + a + ')';
+    }
+
+    function brandFontFamily() {
+      const k = state.settings.brandFont || 'sans';
+      if (k === 'black') return '"Black Han Sans", "Noto Sans KR", sans-serif';
+      if (k === 'serif') return '"Nanum Myeongjo", "Noto Serif KR", serif';
+      return '"Noto Sans KR", sans-serif';
+    }
+
+    /* 캔버스는 화면에 쓰인 폰트만 로드한다 — 브랜드 폰트를 미리 받아 둔다 */
+    function loadBrandFont(kind) {
+      try {
+        if (!document.fonts) return;
+        if (kind === 'black') document.fonts.load('400 38px "Black Han Sans"').catch(() => {});
+        else if (kind === 'serif') document.fonts.load('700 38px "Nanum Myeongjo"').catch(() => {});
+      } catch (_) {}
+    }
+
+    function ambienceGainValue() {
+      const v = Number(state.settings.ambienceVolume == null ? 45 : state.settings.ambienceVolume);
+      return Math.max(0, Math.min(1, (isFinite(v) ? v : 45) / 100));
+    }
+
+    function ambienceBaseGain(kind) {
+      return kind === 'rain' ? 0.16 : kind === 'fire' ? 0.20 : kind === 'wind' ? 0.14 : kind === 'city' ? 0.13 : 0.12;
+    }
+
+    function buildAmbienceBuffer(ctx, kind) {
+      const dur = 3.2;
+      const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
+      const ch = buf.getChannelData(0);
+      let last = 0;
+      for (let i = 0; i < ch.length; i++) {
+        const white = Math.random() * 2 - 1;
+        if (kind === 'rain') {
+          ch[i] = white * 0.32;
+        } else if (kind === 'fire') {
+          last = (last + 0.035 * white) / 1.035;
+          const crackle = Math.random() < 0.0016 ? (Math.random() * 2 - 1) * 0.9 : 0;
+          ch[i] = last * 2.1 + crackle;
+        } else if (kind === 'wind') {
+          last = (last + 0.012 * white) / 1.012;
+          ch[i] = last * 2.4 * (0.72 + 0.28 * Math.sin(i / 9000));
+        } else if (kind === 'city') {
+          last = (last + 0.045 * white) / 1.045;
+          ch[i] = last * 1.65 + white * 0.05;
+        } else {
+          last = (last + 0.02 * white) / 1.02;
+          ch[i] = last * 2.5 + white * 0.02;
+        }
+      }
+      return buf;
+    }
+
+    function startAmbience(destNode) {
+      stopAmbience({ silent: true });
+      const kind = state.settings.ambience || 'none';
+      if (kind === 'none') { updateAmbienceStatus(); return; }
+      const ctx = getAudioContext();
+      const src = ctx.createBufferSource();
+      src.buffer = buildAmbienceBuffer(ctx, kind);
+      src.loop = true;
+      const flt = ctx.createBiquadFilter();
+      if (kind === 'rain') { flt.type = 'bandpass'; flt.frequency.value = 1400; flt.Q.value = 0.7; }
+      else if (kind === 'wind') { flt.type = 'lowpass'; flt.frequency.value = 380; }
+      else if (kind === 'city') { flt.type = 'lowpass'; flt.frequency.value = 900; }
+      else { flt.type = 'lowpass'; flt.frequency.value = 520; }
+      const g = ctx.createGain();
+      g.gain.value = ambienceBaseGain(kind) * ambienceGainValue();
+      src.connect(flt);
+      flt.connect(g);
+      g.connect(ctx.destination);
+      if (destNode) g.connect(destNode);
+      try { src.start(); } catch (_) {}
+      state.ambienceNodes = [src, flt, g];
+      state.ambiencePlaying = true;
+      updateAmbienceStatus();
+    }
+
+    function stopAmbience(opts) {
+      const o = opts || {};
+      for (const n of state.ambienceNodes) {
+        try {
+          if (typeof n.stop === 'function') n.stop();
+          if (typeof n.disconnect === 'function') n.disconnect();
+        } catch (_) {}
+      }
+      state.ambienceNodes = [];
+      state.ambiencePlaying = false;
+      if (!o.silent) updateAmbienceStatus();
+    }
+
+    function setAmbienceVolume() {
+      const g = state.ambienceNodes[2];
+      if (g && g.gain) g.gain.value = ambienceBaseGain(state.settings.ambience || 'none') * ambienceGainValue();
+    }
+
+    function updateAmbienceStatus() {
+      const note = document.getElementById('ideaAmbienceNote');
+      const btn = document.getElementById('ideaAmbiencePreview');
+      const kind = state.settings.ambience || 'none';
+      if (note) {
+        note.textContent = kind === 'none'
+          ? '환경음을 고르면 BGM과 별도 볼륨으로 깔리고, 녹화 오디오에도 함께 들어갑니다.'
+          : (state.ambiencePlaying ? '🔊 재생 중 · ' : '· ') + AMBIENCE_LABEL[kind] + ' · ' + Math.round(ambienceGainValue() * 100) + '% · 재생·녹화 시 자동으로 함께 깔립니다';
+      }
+      if (btn) {
+        btn.textContent = state.ambiencePlaying ? '■ 정지' : '▶ 미리듣기';
+        btn.style.borderColor = state.ambiencePlaying ? 'rgba(52,211,153,.8)' : '';
+        btn.style.color = state.ambiencePlaying ? '#6ee7b7' : '';
+      }
+      const chips = document.getElementById('ideaAmbienceChips');
+      if (chips) {
+        chips.querySelectorAll('[data-amb]').forEach((b) => {
+          b.classList.toggle('is-on', b.getAttribute('data-amb') === kind);
+        });
+      }
+    }
+
+    function renderAmbienceChips() {
+      const box = document.getElementById('ideaAmbienceChips');
+      if (!box) return;
+      const kind = state.settings.ambience || 'none';
+      box.innerHTML = AMBIENCE_KINDS.map((k) =>
+        '<button type="button" data-amb="' + k.key + '" class="idea-chip' + (kind === k.key ? ' is-on' : '') + '">' + k.label + '</button>').join('');
+      box.querySelectorAll('[data-amb]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const next = b.getAttribute('data-amb');
+          const wasPreviewing = state.ambiencePlaying && !state.isPlaying;
+          state.settings.ambience = next;
+          saveSettings();
+          renderAmbienceChips();
+          if (state.isPlaying) startAmbience(state.playDestNode || null);
+          else if (wasPreviewing) { if (next === 'none') stopAmbience(); else startAmbience(null); }
+          else updateAmbienceStatus();
+          saveProjectAutosave();
+        });
+      });
+      const vol = document.getElementById('ideaAmbienceVol');
+      if (vol) vol.value = String(Math.round(ambienceGainValue() * 100));
+      const out = document.getElementById('ideaAmbienceVolVal');
+      if (out) out.textContent = Math.round(ambienceGainValue() * 100) + '%';
+      updateAmbienceStatus();
+    }
+
+    function toggleAmbiencePreview() {
+      if (state.ambiencePlaying && !state.isPlaying) {
+        stopAmbience();
+        showToast('환경음 미리듣기를 멈췄습니다.', 'info');
+        return;
+      }
+      if (state.isPlaying) {
+        showToast('재생 중에는 환경음이 이미 함께 깔리고 있습니다.', 'info');
+        return;
+      }
+      if ((state.settings.ambience || 'none') === 'none') {
+        showToast('먼저 환경음을 고르세요 — 빗소리·모닥불·카페 등', 'warn');
+        return;
+      }
+      startAmbience(null);
+      showToast('🌧️ ' + AMBIENCE_LABEL[state.settings.ambience] + ' 미리듣기 — 재생·녹화에도 함께 들어갑니다.', 'success');
+    }
+
     function playSegmentVoice(seg, destNode) {
       if (state.activeTtsSource) {
         try { state.activeTtsSource.stop(); } catch (_) {}
@@ -2808,7 +3254,7 @@ ${clipMetaLines.join('\n')}
         state.activeTtsSource = src;
       } else if (seg.narration && 'speechSynthesis' in window && !state.isRecording) {
         const utter = new SpeechSynthesisUtterance(seg.narration);
-        utter.lang = 'ko-KR';
+        utter.lang = translatedLangCode();
         utter.rate = voiceRateForSegment(seg);
         utter.volume = Math.min(1, voiceUserVolume());
         setBgmDucking(true);
@@ -2960,9 +3406,9 @@ ${clipMetaLines.join('\n')}
 
       ctx.save();
       const fontPx = style === 'minimal' ? 32 : 38;
-      ctx.font = style === 'minimal'
-        ? `700 ${fontPx}px "Noto Sans KR", sans-serif`
-        : `900 ${fontPx}px "Noto Sans KR", sans-serif`;
+      const brandFont = state.settings.brandFont || 'sans';
+      const fontW = brandFont === 'black' ? '400' : (style === 'minimal' ? '700' : '900');
+      ctx.font = `${fontW} ${fontPx}px ${brandFontFamily()}`;
       ctx.textBaseline = 'middle';
 
       const maxWidth = W - 72;
@@ -3001,6 +3447,26 @@ ${clipMetaLines.join('\n')}
         const bandH = Math.min(H - bandTop, blockH + padY * 2);
         ctx.fillStyle = bgMode === 'solid' ? 'rgba(0,0,0,0.85)' : 'rgba(0,0,0,0.48)';
         ctx.fillRect(0, bandTop, W, bandH);
+      }
+
+      // 🗣️ 화자 A/B 라벨 — B 화자가 있는 대화형일 때만 자막 위에 표시
+      if (state.settings.speakerLabels !== false && (seg.speaker === 'A' || seg.speaker === 'B')
+        && state.segments.some((s) => s.speaker === 'B')) {
+        const isB = seg.speaker === 'B';
+        const label = isB ? 'B · 전문가' : 'A · 질문자';
+        ctx.font = '800 12px "Noto Sans KR", sans-serif';
+        const chipW = ctx.measureText(label).width + 18;
+        const chipH = 22;
+        const chipX = W / 2 - chipW / 2;
+        const chipY = Math.max(100, centerY - blockH / 2 - padY - chipH - 6);
+        ctx.fillStyle = isB ? 'rgba(251,191,36,.94)' : 'rgba(34,211,238,.94)';
+        ctx.beginPath();
+        ctx.roundRect(chipX, chipY, chipW, chipH, 11);
+        ctx.fill();
+        ctx.fillStyle = '#0b1220';
+        ctx.textAlign = 'center';
+        ctx.fillText(label, W / 2, chipY + chipH / 2 + 1);
+        ctx.textAlign = 'left';
       }
 
       lines.forEach((line, lineIdx) => {
@@ -3059,20 +3525,165 @@ ${clipMetaLines.join('\n')}
       const title = (state.topHook || state.ytMeta.title || state.storyArc.hook || '').replace(/#\S+/g, '').trim();
       if (!title) return;
       ctx.save();
+      const accent = brandAccentColor();
       ctx.fillStyle = 'rgba(9, 13, 22, 0.72)';
       ctx.beginPath();
       ctx.roundRect(24, 42, W - 48, 64, 16);
       ctx.fill();
-      ctx.strokeStyle = 'rgba(250, 204, 21, 0.6)';
+      ctx.strokeStyle = withAlpha(accent, 0.6);
       ctx.lineWidth = 2;
       ctx.stroke();
 
       ctx.font = '800 22px "Noto Sans KR", sans-serif';
-      ctx.fillStyle = '#FACC15';
+      ctx.fillStyle = accent;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       const clipped = title.length > 24 ? title.slice(0, 24) + '…' : title;
       ctx.fillText(clipped, W / 2, 74);
+      ctx.restore();
+    }
+
+    /* 🐱 PNGTuber 마스코트 — 9:16 캔버스 위 아바타(녹화에도 들어감) */
+    const MASCOT_ART = {
+      cat: { emoji: '🐱', name: '고양이 리액터', bg: 'rgba(251,191,36,.22)', ring: '#fbbf24' },
+      robot: { emoji: '🤖', name: 'AI 로봇', bg: 'rgba(96,165,250,.22)', ring: '#60a5fa' },
+      fox: { emoji: '🦊', name: '여우 해설가', bg: 'rgba(251,146,60,.22)', ring: '#fb923c' },
+      bear: { emoji: '🐻', name: '곰돌이', bg: 'rgba(180,83,9,.24)', ring: '#b45309' },
+    };
+
+    function drawMascot(ctx, W, H, localTime) {
+      const art = MASCOT_ART[state.settings.mascot || 'none'];
+      if (!art) return;
+      const bob = Math.sin((localTime + 0.3) * 3.1) * 4;
+      const cx = W - 72;
+      const cy = H * 0.55 + bob;
+      const r = 44;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = art.bg;
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = art.ring;
+      ctx.stroke();
+      ctx.font = '42px system-ui, "Noto Color Emoji", "Apple Color Emoji", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(art.emoji, cx, cy + 2);
+      ctx.font = '700 10.5px "Noto Sans KR", sans-serif';
+      const tw = ctx.measureText(art.name).width;
+      ctx.fillStyle = 'rgba(9,13,22,.82)';
+      ctx.beginPath();
+      ctx.roundRect(cx - tw / 2 - 7, cy + r - 2, tw + 14, 18, 9);
+      ctx.fill();
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillText(art.name, cx, cy + r + 8);
+      ctx.restore();
+    }
+
+    /* 🔴 바이럴 UI 오버레이 — 뉴스 속보바 · 카톡 말풍선 · 베댓 카드 */
+    function measureWrappedLines(ctx, text, maxWidth, maxLines) {
+      const chars = String(text || '').split('');
+      const lines = [];
+      let line = '';
+      for (const ch of chars) {
+        const test = line + ch;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = ch;
+          if (maxLines && lines.length >= maxLines) break;
+        } else {
+          line = test;
+        }
+      }
+      if (line && (!maxLines || lines.length < maxLines)) lines.push(line);
+      return lines;
+    }
+
+    function drawViralOverlay(ctx, W, H, seg) {
+      const mode = state.settings.overlay || 'none';
+      if (mode === 'none') return;
+      const title = (state.ytMeta.title || state.topHook || '오늘의 쇼츠').replace(/#\S+/g, '').trim();
+      ctx.save();
+      if (mode === 'news') {
+        const y = 116;
+        ctx.fillStyle = 'rgba(190, 18, 60, .93)';
+        ctx.beginPath();
+        ctx.roundRect(20, y, W - 40, 36, 9);
+        ctx.fill();
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.font = '800 14px "Noto Sans KR", sans-serif';
+        ctx.fillStyle = '#ffffff';
+        const tag = '🔴 속보';
+        ctx.fillText(tag, 32, y + 19);
+        const tagW = ctx.measureText(tag).width;
+        ctx.font = '700 13px "Noto Sans KR", sans-serif';
+        const txt = title.length > 19 ? title.slice(0, 19) + '…' : title;
+        ctx.fillStyle = 'rgba(255,255,255,.95)';
+        ctx.fillText(txt, Math.min(W - 44, 32 + tagW + 12), y + 19);
+      } else if (mode === 'kakao') {
+        const msg = String((seg && (seg.narration || seg.subtitle)) || '').trim() || '오늘의 이야기';
+        const boxX = 78;
+        const boxY = H * 0.17;
+        const boxW = W - boxX - 30;
+        ctx.font = '700 13px "Noto Sans KR", sans-serif';
+        const kLines = measureWrappedLines(ctx, msg, boxW - 24, 4);
+        const boxH = 24 + Math.max(1, kLines.length) * 21;
+        ctx.fillStyle = 'rgba(15,23,42,.9)';
+        ctx.beginPath();
+        ctx.arc(boxX - 26, boxY + 24, 19, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(250,204,21,.8)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.font = '22px system-ui, "Noto Color Emoji", "Apple Color Emoji", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText('🙋', boxX - 26, boxY + 24);
+        ctx.fillStyle = '#FEE500';
+        ctx.beginPath();
+        ctx.roundRect(boxX, boxY, boxW, boxH, 14);
+        ctx.fill();
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = '#3C1E1E';
+        ctx.font = '700 13px "Noto Sans KR", sans-serif';
+        kLines.forEach((l, i) => ctx.fillText(l, boxX + 12, boxY + 12 + i * 21));
+      } else if (mode === 'comment') {
+        const msg = String(state.pinnedComment || '').trim() || '영상이 도움이 됐다면 저장📌과 구독 부탁드려요!';
+        const boxX = 40;
+        const boxY = H * 0.19;
+        const boxW = W - 80;
+        ctx.font = '500 12.5px "Noto Sans KR", sans-serif';
+        const cLines = measureWrappedLines(ctx, msg, boxW - 28, 4);
+        const boxH = 66 + Math.max(1, cLines.length) * 20;
+        ctx.fillStyle = 'rgba(15,23,42,.9)';
+        ctx.beginPath();
+        ctx.roundRect(boxX, boxY, boxW, boxH, 14);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(148,163,184,.35)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(boxX + 24, boxY + 26, 13, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(59,130,246,.85)';
+        ctx.fill();
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.font = '700 12px "Noto Sans KR", sans-serif';
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillText('@' + String(state.settings.watermark || '폭스시그널').replace(/^@/, ''), boxX + 44, boxY + 26);
+        ctx.font = '400 11px "Noto Sans KR", sans-serif';
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillText('💬 베스트 댓글 · 고정 댓글', boxX + 44, boxY + 44);
+        ctx.font = '500 12.5px "Noto Sans KR", sans-serif';
+        ctx.fillStyle = '#f1f5f9';
+        ctx.textBaseline = 'top';
+        cLines.forEach((l, i) => ctx.fillText(l, boxX + 14, boxY + 58 + i * 20));
+      }
       ctx.restore();
     }
 
@@ -3226,9 +3837,11 @@ ${clipMetaLines.join('\n')}
       // ✨ 파티클·텍스처 (아이디어 탭에서 고른 경우)
       if (state.mode === 'idea') drawParticles(ctx, W, H, timeSec);
 
+      drawViralOverlay(ctx, W, H, seg);
       drawTopTitleBanner(ctx, W);
       drawWordHighlightCaption(ctx, W, H, seg, localTime, progress);
       drawWatermark(ctx, W, H);
+      drawMascot(ctx, W, H, localTime);
 
       // Top progress bar inside preview
       ctx.fillStyle = 'rgba(255,255,255,0.22)';
@@ -3255,7 +3868,9 @@ ${clipMetaLines.join('\n')}
       state.ideaSfxDone = new Set();
       document.getElementById('playBtnLabel').textContent = '일시정지';
 
+      state.playDestNode = destNode || null;
       startBgm(destNode);
+      startAmbience(destNode);
 
       const tick = (now) => {
         if (!state.isPlaying) return;
@@ -3334,6 +3949,8 @@ ${clipMetaLines.join('\n')}
         state.rafId = null;
       }
       stopBgm();
+      stopAmbience();
+      state.playDestNode = null;
       if (state.activeTtsSource) {
         try { state.activeTtsSource.stop(); } catch (_) {}
         state.activeTtsSource = null;
@@ -3763,6 +4380,7 @@ ${clipMetaLines.join('\n')}
               </div>
               <div class="flex items-center gap-1 shrink-0">
                 <button type="button" data-action="rewrite" data-id="${seg.id}" class="px-1.5 py-1 rounded bg-purple-600/20 hover:bg-purple-600/35 text-purple-300 text-[10.5px] font-medium transition whitespace-nowrap" title="이 컷의 대본과 자막만 AI로 다시 쓰기">✨ 다시쓰기</button>
+                <button type="button" data-action="trim" data-id="${seg.id}" class="px-1.5 py-1 rounded bg-amber-600/20 hover:bg-amber-600/35 text-amber-200 text-[10.5px] font-medium transition whitespace-nowrap" title="이 컷 길이(초)를 대본·성우 분량에 1클릭으로 맞춤">⏱️ 대본 맞춤</button>
                 <button type="button" data-action="tts" data-id="${seg.id}" class="px-1.5 py-1 rounded bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-300 text-[10.5px] font-medium transition whitespace-nowrap">성우 생성</button>
                 <button type="button" data-action="up" data-id="${seg.id}" class="p-1 rounded hover:bg-slate-800 text-slate-400" title="위로"><i data-lucide="chevron-up" class="w-3.5 h-3.5"></i></button>
                 <button type="button" data-action="down" data-id="${seg.id}" class="p-1 rounded hover:bg-slate-800 text-slate-400" title="아래로"><i data-lucide="chevron-down" class="w-3.5 h-3.5"></i></button>
@@ -3952,6 +4570,15 @@ ${clipMetaLines.join('\n')}
             rewriteSingleSegmentWithAI(state.segments[idx]);
           } else if (action === 'tts') {
             generateTtsForSegment(state.segments[idx]);
+          } else if (action === 'trim') {
+            pushHistory();
+            const ok = autoTrimSegmentToScript(state.segments[idx]);
+            if (!ok) { showToast('이 컷에는 대본이 없어 맞출 분량이 없습니다. 먼저 대본을 적거나 [성우 생성]을 해 주세요.', 'warn'); return; }
+            renderSegments();
+            renderVisualTracks();
+            renderPreviewFrame(state.currentTime);
+            saveProjectAutosave();
+            showToast('⏱️ 컷 ' + (idx + 1) + ' 길이를 ' + Number(state.segments[idx].durationSec).toFixed(1) + '초로 맞췄습니다.', 'success');
           } else if (action === 'up' && idx > 0) {
             pushHistory();
             [state.segments[idx - 1], state.segments[idx]] = [state.segments[idx], state.segments[idx - 1]];
@@ -4336,8 +4963,20 @@ ${clipMetaLines.join('\n')}
       };
       state.hookOptions = normalizeHookOptions(story.hookOptions);
       state.topHook = (state.hookOptions[0] && state.hookOptions[0].text) || state.storyArc.hook || '';
+      state.translateBackup = null;
+      state.translateLang = 'ko';
       const hi = document.getElementById('topHookInput');
       if (hi) hi.value = state.topHook;
+      // 📊 점수는 기기 안 규칙으로 바로 보여 주고(AI 호출 없음), 🎯 A/B 3안은 스토리가 만든 후킹을 그대로 쓴다
+      state.viral = viralScoreHeuristic('스토리보드 기준 기기 안 규칙 점수 · [🔍 AI 진단]을 누르면 Gemini가 다시 채점합니다.');
+      const initialHooks = hooksFromStoryOptions();
+      state.abHooks = {
+        status: initialHooks.length ? 'ready' : 'idle',
+        list: initialHooks,
+        source: 'story',
+        note: initialHooks.length ? '스토리보드가 만든 후킹 3안입니다 · 카드를 누르면 1번 컷과 상단 배너에 바로 적용 · [🎲 다시 뽑기]로 톤을 바꿔 새로 뽑기' : '',
+        at: Date.now(),
+      };
       state.selectedSegmentId = state.segments.length ? state.segments[0].id : null;
       if (keptUploads) showToast('타임라인은 아이디어 컷으로 바뀝니다. 내 클립 ' + keptUploads + '개는 클립 목록에 남아 있어요.', 'info');
       renderClips();
@@ -4590,6 +5229,8 @@ ${clipMetaLines.join('\n')}
     /* ---------- 렌더 ---------- */
     function renderIdeaAll() {
       renderIdeaMeta();
+      renderIdeaHooks();
+      renderViralScore();
       renderIdeaScenes();
       renderVisualTracks();
     }
@@ -4609,36 +5250,484 @@ ${clipMetaLines.join('\n')}
       if (a3) a3.textContent = state.storyArc.outro || '-';
       const wrap = document.getElementById('ideaHookWrap');
       const list = document.getElementById('ideaHookList');
-      if (wrap && list) {
-        const opts = Array.isArray(state.hookOptions) ? state.hookOptions : [];
-        if (opts.length) {
-          wrap.classList.remove('hidden');
-          list.innerHTML = opts.map((o, i) =>
-            `<button type="button" data-idea-hook="${i}" class="w-full text-left px-2 py-1 rounded-lg bg-slate-950/70 border border-slate-700 hover:border-amber-500 text-[10.5px] text-slate-200 transition">
-              <span class="text-amber-300 font-semibold mr-1">${esc(o.tag || '후킹')}</span>${esc(o.text)}
-            </button>`).join('');
-          list.querySelectorAll('[data-idea-hook]').forEach((b) => {
-            b.addEventListener('click', () => {
-              const o = opts[Number(b.getAttribute('data-idea-hook'))];
-              if (!o) return;
-              setTopHook(o.text);
-              const hi = document.getElementById('topHookInput');
-              if (hi) hi.value = o.text;
-              const titleEl = document.getElementById('toggleTitleBanner');
-              if (titleEl && !titleEl.checked) { titleEl.checked = true; }
-              renderPreviewFrame(state.currentTime);
-              saveProjectAutosave();
-              showToast('상단 후킹을 적용했습니다.', 'success');
-            });
-          });
-        } else {
-          wrap.classList.add('hidden');
-        }
+      // 🎯 A/B 후킹 3안은 renderIdeaHooks()가 전담한다 — 여기서는 숨김 상태만 맞춘다
+      if (wrap && list && !(state.abHooks && state.abHooks.list && state.abHooks.list.length) && !(state.hookOptions || []).length) {
+        wrap.classList.add('hidden');
       }
       const ch = document.getElementById('realUiChannel');
       if (ch) ch.textContent = '@폭스시그널';
       const tt = document.getElementById('realUiTitle');
       if (tt) tt.textContent = (state.topHook || state.ytMeta.title || '쇼츠 제목').slice(0, 40);
+    }
+
+    /* ---------- 📊 바이럴 점수 진단 (AI 진단 + 기기 안 로컬 휴리스틱) ---------- */
+    const viralGrade = (s) => (s >= 90 ? 'A+' : s >= 82 ? 'A' : s >= 72 ? 'B' : s >= 62 ? 'C' : 'D');
+
+    function viralScenesPayload() {
+      return state.segments.slice(0, 8).map((seg, i) => ({
+        index: i + 1,
+        subtitle: String(seg.subtitle || '').slice(0, 60),
+        narration: String(seg.narration || '').slice(0, 160),
+        duration: Number(seg.durationSec) || 0,
+        speaker: seg.speaker === 'B' ? 'B' : 'A',
+        card: seg.cardType === 'card' ? 'card' : 'image',
+      }));
+    }
+
+    function hasCta(text) {
+      return /(저장|구독|댓글|공유|팔로우|좋아요|적용해|해\s*보세요)/.test(String(text || ''));
+    }
+
+    /* 서버 없이도 점수가 비지 않게 — 대본에서 실제로 확인되는 것만 센다 */
+    function viralScoreHeuristic(note) {
+      const segs = Array.isArray(state.segments) ? state.segments : [];
+      const first = segs[0] || {};
+      const last = segs[segs.length - 1] || {};
+      const firstSub = String(first.subtitle || '');
+      const firstNar = String(first.narration || '');
+      const durs = segs.map((s) => Number(s.durationSec) || 0);
+      const avgDur = durs.length ? durs.reduce((a, b) => a + b, 0) / durs.length : 0;
+      const longCut = segs.find((s) => (Number(s.durationSec) || 0) > 4.9);
+      const avgNar = segs.length ? segs.reduce((a, s) => a + String(s.narration || '').length, 0) / segs.length : 0;
+      const fixes = [];
+      let hook = 60;
+      let rhythm = 60;
+      let cta = 55;
+      let sound = 58;
+
+      if (firstSub) {
+        if (firstSub.length <= 14) hook += 12;
+        else {
+          hook += 2;
+          fixes.push({ area: '3초 후킹', target: '1번 컷 자막', action: '지금 ' + firstSub.length + '자 → 14자 이내 의문형으로줄이세요. 예: “' + firstSub.slice(0, 10) + '…?”' });
+        }
+        if (/[?!]/.test(firstSub)) hook += 8;
+        if (/\d/.test(firstSub + firstNar)) hook += 4;
+      } else {
+        hook -= 14;
+        fixes.push({ area: '3초 후킹', target: '1번 컷', action: '1번 컷 자막이 비어 있습니다. 3초 안에 멈추게 할 한 줄을 넣으세요.' });
+      }
+      if (/[?!]/.test(firstNar) || /\d/.test(firstNar)) hook += 5;
+
+      if (!longCut) rhythm += 12;
+      else {
+        fixes.push({ area: '전개 리듬', target: (segs.indexOf(longCut) + 1) + '번 컷 (' + (Number(longCut.durationSec) || 0).toFixed(1) + '초)', action: '4.8초를 넘는 컷은 대사를 줄이거나 자막을 두 줄로 쪼개 템포를 올리세요.' });
+      }
+      if (avgDur && avgDur <= 4.2) rhythm += 8;
+      else if (avgDur > 5) rhythm -= 6;
+      if (segs.length >= 4) rhythm += 6;
+      else fixes.push({ area: '전개 리듬', target: '전체 ' + segs.length + '컷', action: '4~6컷으로 나누면 중간 이탈이 줄어듭니다. 지금은 ' + segs.length + '컷입니다.' });
+      if (avgNar >= 18 && avgNar <= 62) rhythm += 5;
+      else if (avgNar > 75) fixes.push({ area: '전개 리듬', target: '성우 대사', action: '평균 ' + Math.round(avgNar) + '자로 깁니다. 한 문장 55자 이내로 줄이세요.' });
+
+      if (hasCta(last.narration) || hasCta(last.subtitle)) cta += 24;
+      else fixes.push({ area: 'CTA', target: segs.length + '번 컷', action: '마지막 컷에 “저장해 두고 바로 해 보세요” 같은 저장·구독 유도를 한 문장 넣으세요.' });
+
+      if (segs.some((s) => s.emphasizeWord)) sound += 10;
+      else fixes.push({ area: '사운드', target: '강조 단어', action: '컷마다 강조 단어를 하나 지정하면 자막 강조와 효과음이 붙습니다.' });
+      if ((state.settings.ambience || 'none') !== 'none') sound += 8;
+
+      hook = Math.max(35, Math.min(97, hook));
+      rhythm = Math.max(35, Math.min(97, rhythm));
+      cta = Math.max(30, Math.min(97, cta));
+      sound = Math.max(35, Math.min(97, sound));
+      const score = Math.round(hook * 0.4 + rhythm * 0.32 + cta * 0.18 + sound * 0.1);
+      const summary = score >= 85
+        ? '후킹·리듬·CTA가 고르게 잡혀 있습니다.'
+        : score >= 72
+          ? '골격은 좋습니다. 아래 1~2개만 고치면 유지율이 올라갑니다.'
+          : '후킹과 CTA가 약합니다. 아래 항목부터 순서대로 고치세요.';
+      return {
+        status: 'ready',
+        score,
+        grade: viralGrade(score),
+        summary,
+        metrics: [
+          { label: '3초 후킹', score: hook, note: firstSub.length && firstSub.length <= 14 ? '자막 짧음' : '자막 길이 점검' },
+          { label: '전개 리듬', score: rhythm, note: longCut ? '긴 컷 있음' : '템포 안정' },
+          { label: 'CTA', score: cta, note: hasCta(last.narration) || hasCta(last.subtitle) ? '마무리 유도 있음' : '유도 없음' },
+        ],
+        fixes: fixes.slice(0, 3),
+        strengths: [],
+        source: 'local',
+        note: note || 'AI를 쓰지 않고 기기 안 규칙으로 계산했습니다.',
+        at: Date.now(),
+      };
+    }
+
+    function normalizeViral(json) {
+      const clamp = (n) => Math.max(0, Math.min(100, Math.round(Number(n) || 0)));
+      const score = clamp(json.score);
+      const metrics = Array.isArray(json.metrics) ? json.metrics.slice(0, 4).map((m) => ({
+        label: String((m && m.label) || '').slice(0, 10) || '항목',
+        score: clamp(m && m.score),
+        note: String((m && m.note) || '').slice(0, 24),
+      })) : [];
+      const fixes = Array.isArray(json.fixes) ? json.fixes.slice(0, 3).map((f) => ({
+        area: String((f && (f.area || f.title)) || '개선').slice(0, 12),
+        target: String((f && f.target) || '').slice(0, 18),
+        action: String((f && (f.action || f.fix)) || '').slice(0, 120),
+      })).filter((f) => f.action) : [];
+      const strengths = Array.isArray(json.strengths)
+        ? json.strengths.slice(0, 2).map((v) => String(v || '').slice(0, 30)).filter(Boolean) : [];
+      return {
+        status: 'ready',
+        score,
+        grade: String(json.grade || viralGrade(score)).slice(0, 2),
+        summary: String(json.summary || '').slice(0, 90),
+        metrics, fixes, strengths,
+        source: 'ai',
+        note: 'Gemini 진단 · ' + new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }),
+        at: Date.now(),
+      };
+    }
+
+    async function evaluateViralScore(opts) {
+      const o = opts || {};
+      if (!state.segments.length) {
+        state.viral = { status: 'empty', score: 0, grade: '', summary: '', metrics: [], fixes: [], strengths: [], source: '', note: '', at: 0 };
+        renderViralScore();
+        if (!o.silent) showToast('먼저 스토리보드를 만들어 주세요.', 'warn');
+        return;
+      }
+      if (o.localOnly) {
+        state.viral = viralScoreHeuristic(o.note || '기기 안 규칙으로 다시 계산한 참고 점수입니다.');
+        renderViralScore();
+        return;
+      }
+      state.viral.status = 'loading';
+      state.viral.note = '';
+      renderViralScore();
+      const ideaInput = document.getElementById('ideaInput');
+      const dlg = document.getElementById('ideaDialogueToggle');
+      const payload = {
+        idea: String((ideaInput && ideaInput.value) || '').slice(0, 400),
+        title: state.ytMeta.title || '',
+        hook: state.topHook || '',
+        genre: valOf('ideaGenreSelect'),
+        dialogue: !!(dlg && dlg.checked),
+        totalSec: Number(getTotalDuration().toFixed(1)),
+        bgm: valOf('ideaBgmSelect'),
+        ambience: state.settings.ambience || 'none',
+        scenes: viralScenesPayload(),
+      };
+      let result = null;
+      try {
+        const json = await ideaApi('idea_viral_score', payload);
+        if (json && json.ok && json.score != null) result = normalizeViral(json);
+        else result = viralScoreHeuristic((json && json.message) ? json.message + ' → 기기 안 규칙 점수입니다.' : 'AI 진단을 쓰지 못해 로컬 규칙으로 계산했습니다.');
+      } catch (err) {
+        result = viralScoreHeuristic('서버에 연결하지 못해 로컬 규칙으로 계산했습니다. (네트워크 확인 후 다시 눌러 주세요)');
+      }
+      state.viral = result;
+      renderViralScore();
+      if (!o.silent) {
+        showToast(result.source === 'ai'
+          ? '📊 AI 진단 완료 — ' + result.score + '점. 아래 개선 카드를 확인하세요.'
+          : '📊 로컬 규칙 점수 ' + result.score + '점 — AI 진단은 잠시 뒤 다시 눌러 주세요.',
+          result.source === 'ai' ? 'success' : 'warn');
+      }
+    }
+
+    function renderViralScore() {
+      const box = document.getElementById('viralScoreBody');
+      if (!box) return;
+      if (!state.segments.length) {
+        box.innerHTML = '<div class="text-[10.5px] leading-relaxed text-slate-500">스토리보드를 만들면 <b class="text-slate-300">3초 후킹 · 전개 리듬 · CTA</b>를 점수로 진단하고, 고칠 곳을 카드로 알려 줍니다.</div>';
+        return;
+      }
+      const v = state.viral || {};
+      if (v.status === 'loading') {
+        box.innerHTML = '<div class="flex items-center gap-2 text-[11px] text-amber-300 py-1"><span class="animate-pulse">📊</span> AI가 대본을 읽고 유지율을 계산하는 중…</div>';
+        return;
+      }
+      if (v.status !== 'ready') {
+        box.innerHTML = '<div class="text-[10.5px] text-slate-500">[🔍 AI 진단]을 누르면 점수와 개선 카드를 보여 줍니다.</div>';
+        return;
+      }
+      const score = Number(v.score) || 0;
+      const tone = score >= 85 ? '#34d399' : score >= 70 ? '#fbbf24' : '#fb7185';
+      const metricRows = (v.metrics || []).map((m) => {
+        const c = m.score >= 80 ? '#34d399' : m.score >= 65 ? '#fbbf24' : '#fb7185';
+        return '<div class="rounded-lg bg-slate-950/60 border border-slate-800 px-1.5 py-1">' +
+          '<div class="flex items-baseline justify-between gap-1">' +
+          '<span class="text-[9.5px] text-slate-400 truncate">' + esc(m.label) + '</span>' +
+          '<span class="text-[10.5px] font-bold" style="color:' + c + '">' + (Number(m.score) || 0) + '</span>' +
+          '</div>' +
+          '<div class="viral-meter mt-1"><i style="width:' + Math.max(4, Math.min(100, Number(m.score) || 0)) + '%;background:' + c + '"></i></div>' +
+          '</div>';
+      }).join('');
+      const fixRows = (v.fixes || []).map((f, i) =>
+        '<div class="viral-fix">' +
+        '<div class="text-[10px] font-bold text-amber-300">' + (i + 1) + '. ' + esc(f.area) + (f.target ? ' <span class="text-slate-400 font-normal">· ' + esc(f.target) + '</span>' : '') + '</div>' +
+        '<div class="text-[10.5px] text-slate-300 leading-relaxed mt-0.5">' + esc(f.action) + '</div>' +
+        '</div>').join('');
+      const strengthLine = (v.strengths && v.strengths.length)
+        ? '<div class="text-[9.5px] text-emerald-300/90 leading-relaxed">👍 ' + v.strengths.map((x) => esc(x)).join(' · ') + '</div>' : '';
+      box.innerHTML =
+        '<div class="flex items-center gap-2.5">' +
+        '<div class="shrink-0 text-center">' +
+        '<div class="viral-score-num text-2xl font-black leading-none" style="color:' + tone + '">' + score + '<span class="text-[11px] font-bold">점</span></div>' +
+        '<div class="text-[9px] font-bold mt-0.5" style="color:' + tone + '">' + esc(v.grade || '') + '</div>' +
+        '</div>' +
+        '<div class="flex-1 min-w-0">' +
+        '<div class="viral-meter"><i style="width:' + Math.max(4, Math.min(100, score)) + '%;background:linear-gradient(90deg,' + tone + ',#22d3ee)"></i></div>' +
+        '<div class="text-[10.5px] text-slate-300 leading-snug mt-1">' + esc(v.summary || '') + '</div>' +
+        '</div>' +
+        '</div>' +
+        (metricRows ? '<div class="grid grid-cols-3 gap-1">' + metricRows + '</div>' : '') +
+        (fixRows ? '<div class="space-y-1">' + fixRows + '</div>' : '') +
+        strengthLine +
+        '<div class="text-[9px] text-slate-500 leading-relaxed">' + esc(v.note || '') + '</div>';
+    }
+
+    /* ---------- 🎯 A/B 오프닝 후킹 3안 (AI + 기기 안 폴백) ---------- */
+    const AB_TONE_LABEL = { curiosity: '궁금증', number: '숫자', twist: '반전', question: '질문', shock: '충격' };
+
+    function abIdeaSeed() {
+      const el = document.getElementById('ideaInput');
+      return String((el && el.value) || state.idea.sourceTitle || state.ytMeta.title || '').replace(/\s+/g, ' ').trim();
+    }
+
+    function localAbHooks() {
+      const idea = abIdeaSeed() || '이 이야기';
+      const head = idea.length > 12 ? idea.slice(0, 12) + '…' : idea;
+      return [
+        { tone: 'curiosity', tag: '궁금증', subtitle: (head + ', 진짜?').slice(0, 14), narration: idea + ', 혹시 지금까지 반대로 알고 계셨던 건 아닐까요? 이유가 의외로 단순합니다.', why: '질문으로 빈틈을 만든다' },
+        { tone: 'twist', tag: '반전', subtitle: '그 방식, 역효과입니다', narration: '지금 하시는 방식 그대로 두면 오히려 손해입니다. 바꿔야 하는 이유를 짧게 정리했습니다.', why: '멈추고 보게 만든다' },
+        { tone: 'number', tag: '숫자', subtitle: '한 가지만 바꾸세요', narration: '딱 한 가지만 바꾸면 결과가 달라집니다. 순서부터 알려드릴게요.', why: '행동 하나로 좁힌다' },
+      ];
+    }
+
+    function normalizeAbHooks(list) {
+      if (!Array.isArray(list)) return [];
+      return list.slice(0, 3).map((h) => {
+        let raw = String((h && (h.tag || h.tone)) || '').toLowerCase();
+        const tone = /curio|궁금|질문|quest/.test(raw) ? 'curiosity'
+          : /number|숫자|수치/.test(raw) ? 'number'
+            : /twist|반전/.test(raw) ? 'twist'
+              : /shock|충격/.test(raw) ? 'shock' : 'curiosity';
+        return {
+          tone,
+          tag: String((h && (h.tag || AB_TONE_LABEL[tone])) || AB_TONE_LABEL[tone]).slice(0, 6),
+          subtitle: String((h && (h.subtitle || h.sub)) || '').slice(0, 20),
+          narration: String((h && (h.narration || h.nar)) || '').slice(0, 90),
+          why: String((h && (h.why || h.reason)) || '').slice(0, 30),
+        };
+      }).filter((h) => h.subtitle);
+    }
+
+    function hooksFromStoryOptions() {
+      return (state.hookOptions || []).map((o) => ({
+        tone: o.type,
+        tag: HOOK_LABELS[o.type] || o.tag || '후킹',
+        subtitle: o.text,
+        narration: '',
+        why: '',
+      })).slice(0, 3);
+    }
+
+    async function generateAbHooks(opts) {
+      const o = opts || {};
+      if (!state.segments.length) {
+        if (!o.silent) showToast('먼저 1번 컷이 있는 스토리보드를 만들어 주세요.', 'warn');
+        return;
+      }
+      state.abHooks.status = 'loading';
+      renderIdeaHooks();
+      let result = null;
+      try {
+        const dlg = document.getElementById('ideaDialogueToggle');
+        const json = await ideaApi('idea_hooks', {
+          idea: abIdeaSeed().slice(0, 300),
+          title: state.ytMeta.title || '',
+          genre: valOf('ideaGenreSelect'),
+          dialogue: !!(dlg && dlg.checked),
+          hook: state.topHook || '',
+          scenes: state.segments.slice(0, 3).map((s, i) => ({ index: i + 1, subtitle: s.subtitle || '', narration: s.narration || '' })),
+        });
+        if (json && json.ok) {
+          const list = normalizeAbHooks(json.hooks);
+          if (list.length) {
+            result = { status: 'ready', list, source: 'ai', note: 'Gemini가 톤을 다르게 뽑았습니다 · 카드를 누르면 1번 컷과 상단 배너에 바로 적용', at: Date.now() };
+          }
+        }
+      } catch (err) { /* 로컬 3안으로 */ }
+      if (!result) {
+        result = { status: 'ready', list: localAbHooks(), source: 'local', note: 'AI를 쓰지 못해 기기 안 기본 3안입니다 · 문구를 눌러 바로 적용하고 [3. 성우]로 다시 읽히세요', at: Date.now() };
+      }
+      state.abHooks = result;
+      renderIdeaHooks();
+      if (!o.silent) showToast(result.source === 'ai' ? '🎯 새 오프닝 3안을 뽑았습니다.' : '🎯 기본 3안으로 보여 드립니다(서버 응답 없음).', result.source === 'ai' ? 'success' : 'warn');
+    }
+
+    function renderIdeaHooks() {
+      const wrap = document.getElementById('ideaHookWrap');
+      const list = document.getElementById('ideaHookList');
+      const note = document.getElementById('ideaHookNote');
+      if (!wrap || !list) return;
+      const ab = state.abHooks || {};
+      if (ab.status === 'loading') {
+        wrap.classList.remove('hidden');
+        list.innerHTML = '<div class="text-[10.5px] text-amber-300 py-1 animate-pulse">🎯 오프닝 후킹 3안을 뽑는 중…</div>';
+        if (note) note.textContent = '';
+        return;
+      }
+      let items = Array.isArray(ab.list) && ab.list.length ? ab.list : hooksFromStoryOptions();
+      if (!items.length) {
+        wrap.classList.add('hidden');
+        list.innerHTML = '';
+        if (note) note.textContent = '';
+        return;
+      }
+      wrap.classList.remove('hidden');
+      list.innerHTML = items.map((h, i) =>
+        '<button type="button" data-ab-hook="' + i + '" class="ab-card">' +
+        '<div class="flex items-center gap-1.5">' +
+        '<span class="ab-tag">' + esc(h.tag || AB_TONE_LABEL[h.tone] || '후킹') + '</span>' +
+        '<span class="text-[11px] font-bold text-white truncate flex-1 min-w-0">' + esc(h.subtitle) + '</span>' +
+        '<span class="text-[9px] text-amber-300 shrink-0">적용 ›</span>' +
+        '</div>' +
+        (h.narration ? '<div class="text-[9.5px] text-slate-400 leading-snug mt-0.5">' + esc(h.narration) + '</div>' : '') +
+        (h.why ? '<div class="text-[8.5px] text-slate-500 mt-0.5">' + esc(h.why) + '</div>' : '') +
+        '</button>').join('');
+      list.querySelectorAll('[data-ab-hook]').forEach((b) => {
+        b.addEventListener('click', () => applyAbHook(Number(b.getAttribute('data-ab-hook')), items));
+      });
+      if (note) note.textContent = ab.note || '';
+    }
+
+    function applyAbHook(idx, items) {
+      const list = items || (state.abHooks && state.abHooks.list) || [];
+      const h = list[idx];
+      const seg = state.segments[0];
+      if (!h || !seg) return;
+      pushHistory();
+      const hadVoice = !!(seg.ttsAudioBuffer || seg.ttsAudioUrl || seg.ttsStatus === 'ready');
+      seg.subtitle = h.subtitle;
+      if (h.narration) {
+        seg.narration = h.narration;
+        seg.durationSec = ideaEstimateDur(h.narration);
+        seg.ttsAudioBuffer = null;
+        seg.ttsAudioUrl = null;
+        seg.wordTimings = null;
+        seg.ttsStatus = 'idle';
+      }
+      setTopHook(h.subtitle);
+      const ti = document.getElementById('topHookInput');
+      if (ti) ti.value = h.subtitle;
+      renderIdeaAll();
+      renderSegments();
+      renderStoryArc();
+      renderPreviewFrame(0);
+      saveProjectAutosave();
+      showToast('\'' + (h.tag || '후킹') + '\' 후킹을 1번 컷·상단 배너에 적용했습니다.' + (h.narration && hadVoice ? ' 성우는 [3. 성우]를 다시 눌러 주세요.' : ''), 'success');
+      evaluateViralScore({ localOnly: true, silent: true, note: '후킹을 바꿔 다시 계산한 참고 점수 · AI 진단은 [🔍 AI 진단]' });
+    }
+
+    /* ---------- 🌐 1클릭 다국어 복제 ---------- */
+    const TRANSLATE_LANG_LABEL = { ko: '한국어', en: 'English', ja: '日本語', es: 'Español', zh: '中文' };
+    const TRANSLATE_VOICE_LANG = { en: 'en-US', ja: 'ja-JP', es: 'es-ES', zh: 'zh-CN' };
+
+    function translatedLangCode() {
+      const l = state.translateLang || 'ko';
+      return TRANSLATE_VOICE_LANG[l] || 'ko-KR';
+    }
+
+    function renderTranslateState() {
+      const el = document.getElementById('translateState');
+      const undo = document.getElementById('ideaTranslateUndo');
+      const lang = state.translateLang || 'ko';
+      if (el) el.textContent = (TRANSLATE_LANG_LABEL[lang] || '한국어') + (lang === 'ko' ? ' 원본' : ' 버전');
+      if (undo) undo.classList.toggle('hidden', !state.translateBackup);
+      const sel = document.getElementById('ideaTranslateLang');
+      if (sel && lang && lang !== 'ko' && TRANSLATE_LANG_LABEL[lang]) sel.value = lang;
+    }
+
+    function applyTranslatedScenes(scenes, title) {
+      if (Array.isArray(scenes)) {
+        scenes.forEach((sc, i) => {
+          const seg = state.segments[i];
+          if (!seg || !sc) return;
+          if (sc.subtitle) seg.subtitle = sc.subtitle;
+          if (sc.narration) {
+            seg.narration = sc.narration;
+            seg.durationSec = ideaEstimateDur(sc.narration);
+          }
+          seg.ttsAudioBuffer = null;
+          seg.ttsAudioUrl = null;
+          seg.wordTimings = null;
+          seg.ttsStatus = 'idle';
+        });
+      }
+      if (title) {
+        state.ytMeta.title = title;
+        const ti = document.getElementById('ideaTitleInput');
+        if (ti) ti.value = title;
+        const yt = document.getElementById('ytTitleInput');
+        if (yt) yt.value = title;
+      }
+    }
+
+    async function ideaTranslateShorts() {
+      if (!state.segments.length) { showToast('먼저 스토리보드를 만들어 주세요.', 'warn'); return; }
+      const lang = valOf('ideaTranslateLang') || 'en';
+      const note = document.getElementById('translateNote');
+      if (lang === 'ko') {
+        if (!state.translateBackup) { showToast('되돌릴 원본 번역본이 없습니다.', 'warn'); return; }
+        pushHistory();
+        applyTranslatedScenes(state.translateBackup.scenes, state.translateBackup.title);
+        state.translateLang = 'ko';
+        renderIdeaAll();
+        renderSegments();
+        renderStoryArc();
+        renderPreviewFrame(0);
+        saveProjectAutosave();
+        renderTranslateState();
+        if (note) note.textContent = '원본 한국어 대본으로 돌아왔습니다 · 성우는 [3. 성우]로 다시 합성하세요';
+        showToast('↩ 원본 한국어 대본으로 되돌렸습니다.', 'success');
+        return;
+      }
+      if (!state.translateBackup) {
+        state.translateBackup = {
+          title: state.ytMeta.title || '',
+          scenes: state.segments.map((s) => ({ subtitle: s.subtitle || '', narration: s.narration || '' })),
+        };
+      }
+      const btn = document.getElementById('ideaTranslateBtn');
+      const orig = btn ? btn.innerHTML : '';
+      if (btn) { btn.disabled = true; btn.innerHTML = '번역 중…'; }
+      if (note) note.textContent = TRANSLATE_LANG_LABEL[lang] + ' 버전으로 번역·복제하는 중…';
+      try {
+        const json = await ideaApi('idea_translate', {
+          lang,
+          title: state.ytMeta.title || '',
+          idea: abIdeaSeed().slice(0, 200),
+          scenes: state.segments.map((s) => ({ subtitle: s.subtitle || '', narration: s.narration || '' })),
+        });
+        if (!json.ok) {
+          if (note) note.textContent = json.message || '번역하지 못했습니다.';
+          showToast(json.message || '번역하지 못했습니다.', 'warn');
+          return;
+        }
+        pushHistory();
+        applyTranslatedScenes(json.scenes, json.title);
+        state.translateLang = lang;
+        renderIdeaAll();
+        renderSegments();
+        renderStoryArc();
+        renderYtMeta();
+        renderPreviewFrame(0);
+        saveProjectAutosave();
+        renderTranslateState();
+        if (note) note.textContent = TRANSLATE_LANG_LABEL[lang] + ' 버전으로 교체했습니다 · [3. 성우]를 누르면 ' + TRANSLATE_LANG_LABEL[lang] + ' 발음으로 합성 · ↩는 원본 복귀';
+        showToast('🌐 ' + TRANSLATE_LANG_LABEL[lang] + ' 버전으로 번역·복제했습니다. (↩ 되돌리기)', 'success');
+      } catch (err) {
+        if (note) note.textContent = '서버에 연결하지 못해 번역하지 못했습니다. 네트워크 확인 후 다시 시도하세요.';
+        showToast('서버에 연결하지 못해 번역하지 못했습니다.', 'error');
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerHTML = orig; }
+      }
     }
 
     function ideaVisualBadge(seg) {
@@ -4847,6 +5936,14 @@ ${clipMetaLines.join('\n')}
         captionStyle: valOf('ideaCaptionStyle'),
         captionY: valOf('ideaCaptionY'),
         bgm: valOf('ideaBgmSelect'),
+        accent: brandAccentColor(),
+        font: state.settings.brandFont || 'sans',
+        ambience: state.settings.ambience || 'none',
+        mascot: state.settings.mascot || 'none',
+        overlay: state.settings.overlay || 'none',
+        voiceA: state.settings.voiceA || 'ko-KR-SunHiNeural',
+        voiceB: state.settings.voiceB || 'ko-KR-InJoonNeural',
+        speakerLabels: state.settings.speakerLabels !== false,
         dialogue: !!document.getElementById('ideaDialogueToggle').checked,
         loop: !!document.getElementById('ideaLoopToggle').checked,
         autoTrim: state.idea.autoTrim,
@@ -4868,6 +5965,18 @@ ${clipMetaLines.join('\n')}
       const capY = document.getElementById('ideaCaptionY');
       if (capY && cfg.captionY) { capY.value = cfg.captionY; const o = document.getElementById('ideaCaptionYVal'); if (o) o.textContent = cfg.captionY + '%'; }
       setSel('ideaBgmSelect', cfg.bgm);
+      if (cfg.accent) state.settings.brandAccent = cfg.accent;
+      if (cfg.font) state.settings.brandFont = cfg.font;
+      if (cfg.ambience) state.settings.ambience = cfg.ambience;
+      if (cfg.mascot) state.settings.mascot = cfg.mascot;
+      if (cfg.overlay) state.settings.overlay = cfg.overlay;
+      if (cfg.voiceA) state.settings.voiceA = cfg.voiceA;
+      if (cfg.voiceB) state.settings.voiceB = cfg.voiceB;
+      if (typeof cfg.speakerLabels === 'boolean') state.settings.speakerLabels = cfg.speakerLabels;
+      syncBrandUi();
+      syncIdeaExtras();
+      renderAmbienceChips();
+      saveSettings();
       const dg = document.getElementById('ideaDialogueToggle');
       if (dg && typeof cfg.dialogue === 'boolean') dg.checked = cfg.dialogue;
       const lp = document.getElementById('ideaLoopToggle');
@@ -4883,6 +5992,161 @@ ${clipMetaLines.join('\n')}
       const seedLabel = document.getElementById('ideaSeedLabel');
       if (seedLabel) seedLabel.textContent = String(state.idea.seed);
       pushIdeaToShared();
+    }
+
+    /* ---------- 🎨 브랜드 킷 — 채널 색·폰트·자막·워터마크·환경음 저장/적용 ---------- */
+    const BRAND_KIT_KEY = 'shorts_brand_kits_v1';
+    const BRAND_FONT_LABEL = { sans: '노토 산스', black: '블랙 한 산스', serif: '나눔 명조' };
+    const BRAND_ART_LABEL = { webtoon: '웹툰', cinematic: '시네마', anime: '지브리', noir: '느와르' };
+
+    function readBrandKits() {
+      const v = readJsonStore(BRAND_KIT_KEY, []);
+      return Array.isArray(v) ? v : [];
+    }
+
+    function writeBrandKits(list) {
+      return writeJsonStore(BRAND_KIT_KEY, (list || []).slice(0, 20));
+    }
+
+    function captureBrandKit() {
+      return {
+        accent: brandAccentColor(),
+        font: state.settings.brandFont || 'sans',
+        artStyle: valOf('ideaArtStyleSelect'),
+        captionStyle: valOf('ideaCaptionStyle'),
+        captionY: Number(valOf('ideaCaptionY')) || 75,
+        bgm: valOf('ideaBgmSelect'),
+        particle: valOf('ideaParticleSelect') || 'none',
+        ambience: state.settings.ambience || 'none',
+        engine: state.idea.engine || 'pollinations',
+        mascot: state.settings.mascot || 'none',
+        overlay: state.settings.overlay || 'none',
+        voiceA: state.settings.voiceA || 'ko-KR-SunHiNeural',
+        voiceB: state.settings.voiceB || 'ko-KR-InJoonNeural',
+        speakerLabels: state.settings.speakerLabels !== false,
+        watermark: String(state.settings.watermark || '').trim(),
+        watermarkPos: state.settings.watermarkPos || 'br',
+      };
+    }
+
+    function syncBrandUi() {
+      const acc = document.getElementById('brandAccent');
+      if (acc) acc.value = brandAccentColor();
+      setSel('brandFont', state.settings.brandFont || 'sans');
+      const wm = document.getElementById('brandWatermark');
+      if (wm && document.activeElement !== wm) wm.value = state.settings.watermark || '';
+      const wm2 = document.getElementById('watermarkInput');
+      if (wm2 && document.activeElement !== wm2) wm2.value = state.settings.watermark || '';
+    }
+
+    /* 화자 목소리 · 라벨 · 마스코트 · 오버레이 · 번역 상태를 컨트롤과 맞춘다 */
+    function syncIdeaExtras() {
+      setSel('ideaMascotSelect', state.settings.mascot || 'none');
+      setSel('ideaOverlaySelect', state.settings.overlay || 'none');
+      setSel('ideaVoiceA', state.settings.voiceA || 'ko-KR-SunHiNeural');
+      setSel('ideaVoiceB', state.settings.voiceB || 'ko-KR-InJoonNeural');
+      const sl = document.getElementById('ideaSpeakerLabelToggle');
+      if (sl) sl.checked = state.settings.speakerLabels !== false;
+      renderTranslateState();
+    }
+
+    function applyBrandKit(kit, name) {
+      if (!kit) return;
+      setSel('ideaArtStyleSelect', kit.artStyle);
+      setSel('ideaCaptionStyle', kit.captionStyle);
+      setSel('ideaBgmSelect', kit.bgm);
+      setSel('ideaParticleSelect', kit.particle || 'none');
+      setSel('ideaEngineSelect', kit.engine || state.idea.engine || 'pollinations');
+      const capY = document.getElementById('ideaCaptionY');
+      if (capY && kit.captionY) {
+        capY.value = kit.captionY;
+        const o = document.getElementById('ideaCaptionYVal');
+        if (o) o.textContent = capY.value + '%';
+      }
+      if (kit.accent) state.settings.brandAccent = kit.accent;
+      if (kit.font) state.settings.brandFont = kit.font;
+      if (kit.ambience) state.settings.ambience = kit.ambience;
+      if (kit.mascot) state.settings.mascot = kit.mascot;
+      if (kit.overlay) state.settings.overlay = kit.overlay;
+      if (kit.voiceA) state.settings.voiceA = kit.voiceA;
+      if (kit.voiceB) state.settings.voiceB = kit.voiceB;
+      if (typeof kit.speakerLabels === 'boolean') state.settings.speakerLabels = kit.speakerLabels;
+      if (kit.engine) state.idea.engine = kit.engine;
+      if (kit.particle) state.idea.particle = kit.particle;
+      state.settings.watermark = kit.watermark || '';
+      state.settings.watermarkPos = kit.watermark ? (kit.watermarkPos || 'br') : 'none';
+      saveSettings();
+      loadBrandFont(state.settings.brandFont || 'sans');
+      syncBrandUi();
+      syncIdeaExtras();
+      renderAmbienceChips();
+      pushIdeaToShared();
+      renderIdeaMeta();
+      if (state.isPlaying) startAmbience(state.playDestNode || null);
+      renderPreviewFrame(state.currentTime);
+      saveProjectAutosave();
+      showToast('🎨 브랜드 킷' + (name ? ' “' + name + '”' : '') + '을 적용했습니다. (색·폰트·자막·워터마크·환경음)', 'success');
+    }
+
+    function renderBrandKits(selected) {
+      const list = readBrandKits();
+      state.brandKits = list;
+      const sel = document.getElementById('brandKitSelect');
+      const count = document.getElementById('brandKitCount');
+      if (sel) {
+        const keep = selected != null ? selected : sel.value;
+        sel.innerHTML = list.length
+          ? list.map((k) => '<option value="' + esc(k.name) + '">' + esc(k.name) + '</option>').join('')
+          : '<option value="">저장된 브랜드 킷 없음</option>';
+        if (keep && list.some((k) => k.name === keep)) sel.value = keep;
+      }
+      if (count) count.textContent = list.length + '개';
+    }
+
+    function brandKitSave() {
+      const nameEl = document.getElementById('brandKitName');
+      const wm = String(state.settings.watermark || '').trim();
+      const auto = ((wm || '내 채널') + ' · ' + (BRAND_ART_LABEL[valOf('ideaArtStyleSelect')] || '웹툰')).slice(0, 40);
+      const name = String((nameEl && nameEl.value) || '').trim().slice(0, 40) || auto;
+      const kit = captureBrandKit();
+      const list = readBrandKits();
+      const entry = { name, savedAt: Date.now(), kit };
+      const i = list.findIndex((x) => x.name === name);
+      if (i >= 0) list[i] = entry; else list.unshift(entry);
+      if (!writeBrandKits(list)) {
+        showToast('저장 공간이 부족해 브랜드 킷을 저장하지 못했습니다.', 'error');
+        return;
+      }
+      if (nameEl) nameEl.value = '';
+      renderBrandKits(name);
+      // 기존 채널 프리셋 저장소에도 같은 이름으로 등록 — 편집 탭 [채널 프리셋]에서도 1클릭 적용
+      try {
+        const store = readPresetStore();
+        store.user[name] = Object.assign({}, currentStyleSnapshot(), { brandAccent: kit.accent, brandFont: kit.font });
+        store.removed = (store.removed || []).filter((n) => n !== name);
+        writePresetStore(store);
+        loadPresets();
+        renderPresetOptions(name);
+      } catch (_) {}
+      const note = document.getElementById('brandKitNote');
+      if (note) note.textContent = '저장됨 · ' + name + ' (채널 프리셋에도 함께 등록)';
+      showToast('🎨 브랜드 킷 “' + name + '”을 저장했습니다. 편집 탭 채널 프리셋에도 등록됐습니다.', 'success');
+    }
+
+    function brandKitApply() {
+      const name = valOf('brandKitSelect');
+      const hit = readBrandKits().find((k) => k.name === name);
+      if (!hit) { showToast('적용할 브랜드 킷을 먼저 골라 주세요.', 'warn'); return; }
+      applyBrandKit(hit.kit, name);
+    }
+
+    function brandKitDelete() {
+      const name = valOf('brandKitSelect');
+      if (!name) return;
+      if (!window.confirm('브랜드 킷 “' + name + '”을 삭제할까요? (채널 프리셋은 그대로 남습니다)')) return;
+      writeBrandKits(readBrandKits().filter((k) => k.name !== name));
+      renderBrandKits();
+      showToast('브랜드 킷 “' + name + '”을 삭제했습니다.', 'info');
     }
 
     function renderIdeaStores() {
@@ -5406,7 +6670,7 @@ ${clipMetaLines.join('\n')}
     function registerShortsServiceWorker() {
       if (!('serviceWorker' in navigator)) return;
       // 독립 도메인 사이트 전체(scope '/')를 덮는 전용 SW 하나만 등록한다. 관제탑과는 완전히 다른 오리진이다.
-      navigator.serviceWorker.register('sw.js')
+      navigator.serviceWorker.register('sw.js?v=20261127')
         .then((reg) => { window.__shortsSwReg = reg; })
         .catch((err) => console.warn('[shorts] SW 등록 실패', err));
     }
@@ -5549,6 +6813,8 @@ ${clipMetaLines.join('\n')}
         watermark: state.settings.watermark || '',
         watermarkPos: state.settings.watermarkPos || 'br',
         endFade: state.settings.endFade !== false,
+        brandAccent: brandAccentColor(),
+        brandFont: state.settings.brandFont || 'sans',
       };
     }
 
@@ -5572,8 +6838,11 @@ ${clipMetaLines.join('\n')}
       state.settings.watermark = p.watermark || '';
       state.settings.watermarkPos = p.watermarkPos || (p.watermark ? 'br' : 'none');
       state.settings.endFade = p.endFade !== false;
+      if (p.brandAccent) state.settings.brandAccent = p.brandAccent;
+      if (p.brandFont) { state.settings.brandFont = p.brandFont; loadBrandFont(p.brandFont); }
       saveSettings();
       syncCaptionYValue();
+      syncBrandUi();
       renderPreviewFrame(state.currentTime);
       saveProjectAutosave();
       showToast(`🏷️ '${name}' 프리셋을 불러왔습니다. (자막·색감·성우·볼륨·워터마크)`, 'success');
@@ -5610,7 +6879,7 @@ ${clipMetaLines.join('\n')}
     function normalizeHookOptions(list) {
       if (!Array.isArray(list)) return [];
       return list.map((o) => {
-        const raw = String((o && (o.type || o.kind || o.label)) || '').trim();
+        const raw = String((o && (o.type || o.kind || o.label || o.tag)) || '').trim();
         const type = /호기심|curio/i.test(raw) ? 'curiosity'
           : /반전|twist/i.test(raw) ? 'twist'
             : /직설|direct/i.test(raw) ? 'direct' : 'direct';
@@ -5720,6 +6989,8 @@ ${clipMetaLines.join('\n')}
       document.getElementById('btnDeletePreset').addEventListener('click', deletePresetFromUI);
       document.getElementById('watermarkInput').addEventListener('input', (e) => {
         state.settings.watermark = e.target.value;
+        const bw = document.getElementById('brandWatermark');
+        if (bw && document.activeElement !== bw) bw.value = e.target.value;
         renderPreviewFrame(state.currentTime);
       });
       document.getElementById('watermarkInput').addEventListener('change', () => { saveSettings(); saveProjectAutosave(); });
@@ -5930,7 +7201,17 @@ ${clipMetaLines.join('\n')}
       document.getElementById('btnToggleSafeZone').addEventListener('click', () => {
         state.showSafeZone = !state.showSafeZone;
         document.getElementById('safeZoneOverlay').classList.toggle('hidden', !state.showSafeZone);
+        const b = document.getElementById('btnToggleSafeZone');
+        if (b) {
+          b.style.borderColor = state.showSafeZone ? 'rgba(251,191,36,.85)' : '';
+          b.style.color = state.showSafeZone ? '#fcd34d' : '';
+        }
+        showToast(state.showSafeZone
+          ? '세이프존 ON — 쇼츠·릴스 버튼·설명 영역에 자막이 가리는지 보세요. (녹화 파일에는 들어가지 않습니다)'
+          : '세이프존 OFF', 'info');
       });
+      const trimAllBtn = document.getElementById('btnAutoTrimAll');
+      if (trimAllBtn) trimAllBtn.addEventListener('click', autoTrimAllToScript);
       document.getElementById('toggleAudioDucking').addEventListener('change', (e) => {
         document.getElementById('duckingStatusText').textContent = e.target.checked ? 'BGM 더킹 활성' : 'BGM 더킹 꺼짐';
       });
@@ -6135,12 +7416,119 @@ ${clipMetaLines.join('\n')}
       ideaOn('ideaProjectLoad', 'click', ideaLoadProject);
       ideaOn('ideaProjectDel', 'click', ideaDeleteProject);
 
+      // --- 📊 바이럴 점수 · 🎯 A/B 후킹 · 🎨 브랜드 킷 · 🌧️ 환경음 ---
+      ideaOn('btnViralScore', 'click', () => evaluateViralScore({}));
+      ideaOn('ideaHookRegen', 'click', () => generateAbHooks({}));
+      ideaOn('ideaAmbiencePreview', 'click', toggleAmbiencePreview);
+      const ambVol = document.getElementById('ideaAmbienceVol');
+      if (ambVol) {
+        ambVol.addEventListener('input', () => {
+          state.settings.ambienceVolume = Number(ambVol.value) || 0;
+          const out = document.getElementById('ideaAmbienceVolVal');
+          if (out) out.textContent = ambVol.value + '%';
+          setAmbienceVolume();
+          updateAmbienceStatus();
+        });
+        ambVol.addEventListener('change', () => { saveSettings(); saveProjectAutosave(); });
+      }
+      ideaOn('brandKitSave', 'click', brandKitSave);
+      ideaOn('brandKitApply', 'click', brandKitApply);
+      ideaOn('brandKitDel', 'click', brandKitDelete);
+      ideaOn('ideaTranslateBtn', 'click', ideaTranslateShorts);
+      ideaOn('ideaTranslateUndo', 'click', () => {
+        const sel = document.getElementById('ideaTranslateLang');
+        if (sel) sel.value = 'ko';
+        ideaTranslateShorts();
+      });
+      const mascotSel = document.getElementById('ideaMascotSelect');
+      if (mascotSel) {
+        mascotSel.addEventListener('change', () => {
+          state.settings.mascot = mascotSel.value;
+          saveSettings();
+          renderPreviewFrame(state.currentTime);
+          saveProjectAutosave();
+          if (mascotSel.value !== 'none') showToast('🐱 마스코트가 9:16 캔버스·녹화 영상에 함께 그려집니다.', 'info');
+        });
+      }
+      const overlaySel = document.getElementById('ideaOverlaySelect');
+      if (overlaySel) {
+        overlaySel.addEventListener('change', () => {
+          state.settings.overlay = overlaySel.value;
+          saveSettings();
+          renderPreviewFrame(state.currentTime);
+          saveProjectAutosave();
+          if (overlaySel.value !== 'none') showToast('🔴 바이럴 UI 오버레이를 켰습니다. (녹화에도 들어감)', 'info');
+        });
+      }
+      ['ideaVoiceA', 'ideaVoiceB'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('change', () => {
+          state.settings[id === 'ideaVoiceA' ? 'voiceA' : 'voiceB'] = el.value;
+          saveSettings();
+          saveProjectAutosave();
+          showToast((id === 'ideaVoiceA' ? '🙋 화자 A' : '🧑‍🏫 화자 B') + ' 목소리를 바꿨습니다. [3. 성우]를 다시 누르면 이 목소리로 합성됩니다.', 'info');
+        });
+      });
+      const spkLabelTgl = document.getElementById('ideaSpeakerLabelToggle');
+      if (spkLabelTgl) {
+        spkLabelTgl.addEventListener('change', () => {
+          state.settings.speakerLabels = spkLabelTgl.checked;
+          saveSettings();
+          renderPreviewFrame(state.currentTime);
+          saveProjectAutosave();
+        });
+      }
+      const accEl = document.getElementById('brandAccent');
+      if (accEl) {
+        accEl.addEventListener('input', () => {
+          state.settings.brandAccent = accEl.value;
+          renderPreviewFrame(state.currentTime);
+        });
+        accEl.addEventListener('change', () => { saveSettings(); saveProjectAutosave(); });
+      }
+      const fontEl = document.getElementById('brandFont');
+      if (fontEl) {
+        fontEl.addEventListener('change', () => {
+          state.settings.brandFont = fontEl.value;
+          loadBrandFont(fontEl.value);
+          saveSettings();
+          renderPreviewFrame(state.currentTime);
+          saveProjectAutosave();
+        });
+      }
+      const bwm = document.getElementById('brandWatermark');
+      if (bwm) {
+        bwm.addEventListener('input', () => {
+          state.settings.watermark = bwm.value;
+          state.settings.watermarkPos = bwm.value.trim()
+            ? (state.settings.watermarkPos === 'none' ? 'br' : (state.settings.watermarkPos || 'br'))
+            : 'none';
+          const w2 = document.getElementById('watermarkInput');
+          if (w2 && document.activeElement !== w2) w2.value = bwm.value;
+          renderPreviewFrame(state.currentTime);
+        });
+        bwm.addEventListener('change', () => { saveSettings(); saveProjectAutosave(); });
+      }
+
       // 서버 키 상태를 먼저 확인한다(키 입력 없이 바로 쓸 수 있는지 화면에 정직하게 표시).
       pingServerAI();
 
       loadDemoProject();
       pullSharedToIdea();
       renderIdeaStores();
+      renderBrandKits();
+      syncBrandUi();
+      syncIdeaExtras();
+      renderAmbienceChips();
+      loadBrandFont(state.settings.brandFont || 'sans');
+      try {
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.load('400 38px "Black Han Sans"').catch(() => {});
+          document.fonts.load('700 38px "Nanum Myeongjo"').catch(() => {});
+          document.fonts.ready.then(() => renderPreviewFrame(state.currentTime)).catch(() => {});
+        }
+      } catch (_) {}
       if (restoreAutosaveIfAvailable()) {
         renderStoryArc();
         renderYtMeta();
