@@ -8,13 +8,13 @@
   <meta name="description" content="AI 쇼츠 자동 편집기 — 영상·사진 5개, 9:16 캔버스 프리뷰, 단어별 하이라이트 자막, BGM 더킹, MP4/WebM·SRT 내보내기. 서버 Gemini 키로 바로 동작." />
 
   <!-- ===== 홈 화면 독립 앱 설치(PWA) ===== -->
-  <link rel="manifest" href="/manifest.json" />
+  <link rel="manifest" href="manifest.json" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="쇼츠편집기" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/icons/shorts-apple-180.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icons/shorts-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/shorts-apple-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/shorts-192.png" />
 
   <script>
     /* 독립 도메인(shorts-studio-pro) → API는 관제탑 Vercel 프로젝트의 서버 함수를 크로스 오리진으로 쓴다 */
@@ -5406,7 +5406,7 @@ ${clipMetaLines.join('\n')}
     function registerShortsServiceWorker() {
       if (!('serviceWorker' in navigator)) return;
       // 독립 도메인 사이트 전체(scope '/')를 덮는 전용 SW 하나만 등록한다. 관제탑과는 완전히 다른 오리진이다.
-      navigator.serviceWorker.register('/sw.js', { scope: '/' })
+      navigator.serviceWorker.register('sw.js')
         .then((reg) => { window.__shortsSwReg = reg; })
         .catch((err) => console.warn('[shorts] SW 등록 실패', err));
     }
