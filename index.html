@@ -2489,12 +2489,14 @@ ${clipMetaLines.join('\n')}
 
       const lineH = 52;
       const blockH = lines.length * lineH;
-      const baseY = H * yPercent - ((lines.length - 1) * lineH) / 2;
+      const padY = 15;
+      // 여러 줄일 때 블록이 화면 밖으로 잘리지 않도록 중심을 안쪽으로 당긴다
+      const centerY = Math.max(blockH / 2 + padY, Math.min(H - blockH / 2 - padY, H * yPercent));
+      const baseY = centerY - ((lines.length - 1) * lineH) / 2;
 
       // 자막 배경 가림막 — 원본 영상에 이미 박힌 자막을 전체 폭 반투명/진한 검정 밴드로 덮는다
       if (bgMode !== 'none') {
-        const padY = 15;
-        const bandTop = Math.max(0, H * yPercent - blockH / 2 - padY);
+        const bandTop = Math.max(0, centerY - blockH / 2 - padY);
         const bandH = Math.min(H - bandTop, blockH + padY * 2);
         ctx.fillStyle = bgMode === 'solid' ? 'rgba(0,0,0,0.85)' : 'rgba(0,0,0,0.48)';
         ctx.fillRect(0, bandTop, W, bandH);
