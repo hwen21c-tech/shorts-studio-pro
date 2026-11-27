@@ -668,6 +668,18 @@
             <span id="bgmVolVal" class="text-[10px] font-mono text-slate-400">100%</span>
           </div>
           <input id="bgmVolumeRange" type="range" min="0" max="100" step="5" value="100" class="se-range w-full" />
+          <div class="border-t border-slate-800 pt-2 mt-1 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] text-slate-300">원본 현장음 (ASMR)</span>
+              <span id="origVolVal" class="text-[10px] font-mono text-slate-400">20%</span>
+            </div>
+            <input id="origVolumeRange" type="range" min="0" max="100" step="5" value="20" class="se-range w-full" />
+            <label class="flex items-center justify-between gap-1.5 text-[11px] text-slate-300 cursor-pointer">
+              <span>J-Cut <span class="text-[9.5px] text-slate-500">다음 컷 소리 먼저 (0.35초)</span></span>
+              <input id="toggleJCut" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-blue-500" />
+            </label>
+            <div class="text-[9.5px] text-slate-500 leading-relaxed">컷 카드에서 [원본 현장음]을 켜 둔 컷에만 깔립니다. J-Cut은 장면은 그대로 두고 다음 컷 목소리만 살짝 먼저 시작합니다.</div>
+          </div>
           <label class="flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer pt-1">
             <input id="toggleEndFade" type="checkbox" checked class="rounded border-slate-600 bg-slate-900 text-blue-500" />
             <span>엔딩 BGM 페이드아웃 (마지막 1.2초)</span>
@@ -804,6 +816,24 @@
               <option value="rain">감성 빗줄기</option>
               <option value="snow">눈송이</option>
             </select>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 space-y-1">
+          <div class="text-[10.5px] text-slate-300">🎛️ 화면 효과 <span class="text-[9px] text-slate-500">켜면 프리뷰·녹화에 함께 들어감</span></div>
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <label class="flex items-center gap-1 text-[10.5px] text-slate-300 cursor-pointer">
+              <input id="ideaWaveformToggle" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-amber-500" />
+              <span>실시간 음파 파형</span>
+            </label>
+            <label class="flex items-center gap-1 text-[10.5px] text-slate-300 cursor-pointer">
+              <input id="ideaBeatPulseToggle" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-amber-500" />
+              <span>BGM 비트 펄스</span>
+            </label>
+            <label class="flex items-center gap-1 text-[10.5px] text-slate-300 cursor-pointer">
+              <input id="ideaEndcardToggle" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-amber-500" />
+              <span>마지막 1.5초 구독 엔드카드</span>
+            </label>
           </div>
         </div>
 
@@ -1520,6 +1550,8 @@
           <p>오른쪽 <b>타임라인 세그먼트 편집</b>에서 컷마다 직접 손볼 수 있습니다.</p>
           <ul class="list-disc pl-4 mt-1 space-y-0.5">
             <li><b>가로 영상 좌·우 위치</b>: 슬라이더를 밀면 9:16 안에서 피사체를 가운데로 맞출 수 있습니다.</li>
+            <li><b>⏱️ 대본 맞춤</b>: 컷 카드의 <b>⏱️ 대본 맞춤</b>을 누르면 그 컷 <b>길이(초)</b>가 대본·성우 분량에 맞춰지고, 패널 오른쪽 위 <b>⏱️ 전체 대본 맞춤</b>은 모든 컷을 한 번에 맞춥니다.</li>
+            <li><b>🔊 원본 현장음</b>: 컷 카드의 <b>🔊 원본 현장음</b>을 켜면 그 컷 현장 소리가 왼쪽 <b>원본 현장음 (ASMR)</b> 볼륨(기본 20%)으로 깔리고 녹화 오디오에도 들어갑니다. <b>J-Cut</b>을 켜면 다음 컷 목소리가 0.35초 먼저 시작해 컷이 부드러워집니다.</li>
             <li><b>시작·끝(초)</b>: 영상에서 쓸 구간을 초 단위로 직접 지정합니다. <b>배속</b>과 함께 즉시 프리뷰에 반영됩니다.</li>
             <li><b>✨ AI 다시쓰기</b>: 마음에 안 드는 한 컷의 대본·자막만 다시 씁니다.</li>
             <li><b>성우 속도</b>: 1.0x ~ 1.3x. 왼쪽 <b>채널 프리셋 · 볼륨</b> 카드에서 전역으로, 컷 카드에서 컷별로 바꿀 수 있고, 컷 길이도 음성 길이에 맞춰 자동 조정됩니다.</li>
@@ -1554,11 +1586,12 @@
             <li><b>🔁 루프 연결 1초</b> — 마지막 1초 → 첫 1초를 이어 재생해 무한 루프가 자연스러운지 확인합니다.</li>
             <li><b>📌 시리즈 · 💾 프로젝트</b> — 시리즈는 장르·화풍·연출 설정을, 프로젝트는 대본·그림까지 여러 개 저장·불러오기합니다.</li>
             <li><b>📱 실제 UI</b> — 프리뷰 위에 유튜브·릴스 버튼과 제목을 엎어 보여 줍니다. 자막이 버튼에 가리는지 확인용이고, 녹화 파일에는 들어가지 않습니다.</li>
+            <li><b>🛡️ 세이프존</b> — 프리뷰 아래 <b>세이프존</b>을 누르면 쇼츠·릴스 우측 버튼 영역과 하단 설명 영역이 표시됩니다. 미리보기 전용이고 녹화에는 들어가지 않습니다.</li>
           </ul>
         </div>
 
         <div class="guide-step" style="border-color: rgba(56,189,248,.45); background: rgba(8,47,73,.18);">
-          <h4>📊 아이디어 탭 새 도구 7가지</h4>
+          <h4>📊 아이디어 탭 새 도구 10가지</h4>
           <ul class="list-disc pl-4 mt-1 space-y-0.5">
             <li><b>📊 바이럴 점수 진단</b> — 대본의 3초 후킹·전개 리듬·CTA·사운드를 100점으로 채점하고, 고칠 곳을 카드로 알려 줍니다. 스토리보드를 만들면 기기 안 규칙 점수가 먼저 뜨고, <b>🔍 AI 진단</b>을 누르면 Gemini가 대본을 읽고 다시 채점합니다(실패하면 로컬 점수로 안내).</li>
             <li><b>🎯 A/B 후킹 3안</b> — 오프닝 첫 줄을 궁금증·숫자·반전 같은 다른 톤으로 3안 보여 줍니다. 카드를 누르면 <b>1번 컷 자막·대사와 상단 배너</b>에 바로 적용되고, <b>🎲 다시 뽑기</b>로 새 3안을 받습니다.</li>
@@ -1567,6 +1600,7 @@
             <li><b>🗣️ 화자 A/B 티키타카</b> — 컷 카드에서 화자를 A(질문자)·B(전문가)로 바꾸면 <b>화자별 목소리</b>로 성우가 갈라지고, 자막 위에 <b>A/B 라벨</b>이 붙습니다. 왼쪽에서 A·B 목소리와 라벨 켜기를 고르세요.</li>
             <li><b>🌐 1클릭 다국어 복제</b> — 제목·자막·대사를 영어·일본어·스페인어·중국어로 바꿔 글로벌 쇼츠로 내보냅니다. <b>↩</b>를 누르면 원본으로 돌아가고, 번역본 성우는 기기 음성(그 언어)로 읽습니다(서버 무료 성우는 한국어 전용).</li>
             <li><b>🐱 마스코트 · 🔴 바이럴 오버레이</b> — 9:16 캔버스에 고양이·로봇·여우·곰 아바타와 뉴스 속보바·카톡 말풍선·베댓 카드를 그립니다. 프리뷰뿐 아니라 <b>녹화 영상에도 함께 들어갑니다</b>.</li>
+            <li><b>🎛️ 화면 효과 3종</b> — <b>실시간 음파 파형</b>(BGM 에너지가 막대로), <b>BGM 비트 펄스</b>(저역에 맞춰 테두리가 울림), <b>마지막 1.5초 구독 엔드카드</b>(구독·좋아요 유도 카드)를 각각 켜고 끕니다. 켜면 프리뷰·녹화에 함께 들어가고, 기본은 모두 꺼짐입니다.</li>
           </ul>
         </div>
 
@@ -1647,6 +1681,11 @@
         speakerLabels: true,     // 자막 위 A/B 화자 라벨
         mascot: 'none',          // none | cat | robot | fox | bear
         overlay: 'none',         // none | news | kakao | comment
+        origVolume: 20,          // 원본 현장음(ASMR) 볼륨 %
+        jCut: false,             // J-Cut — 다음 컷 목소리 선행
+        waveform: false,         // 실시간 음파 파형
+        beatPulse: false,        // BGM 비트 펄스
+        endcard: false,          // 마지막 1.5초 구독 엔드카드
       },
       server: { checked: false, keyConfigured: false, model: '' },
       undoStack: [],
@@ -1668,6 +1707,10 @@
       ambienceNodes: [],
       ambiencePlaying: false,
       playDestNode: null,
+      jcutVoiceSegId: null,
+      origDestLinks: [],
+      bgmAnalyser: null,
+      bgmFreqData: null,
       viral: { status: 'idle', score: 0, grade: '', summary: '', metrics: [], fixes: [], strengths: [], source: '', note: '', at: 0 },
       abHooks: { status: 'idle', list: [], source: '', note: '', at: 0 },
       translateBackup: null,
@@ -2985,13 +3028,18 @@ ${clipMetaLines.join('\n')}
       const ctx = getAudioContext();
       const masterGain = ctx.createGain();
       const fadeGain = ctx.createGain();
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 128;
       const ducking = document.getElementById('toggleAudioDucking').checked;
       masterGain.gain.value = (ducking ? 0.05 : 0.18) * bgmUserVolume();
-      masterGain.connect(fadeGain);
+      masterGain.connect(analyser);
+      analyser.connect(fadeGain);
       fadeGain.connect(ctx.destination);
       if (destNode) fadeGain.connect(destNode);
       state.bgmGainNode = masterGain;
       state.bgmFadeNode = fadeGain;
+      state.bgmAnalyser = analyser;
+      state.bgmFreqData = new Uint8Array(analyser.frequencyBinCount);
       scheduleEndFade(ctx, fadeGain, getTotalDuration() - state.currentTime);
 
       if (mood === 'custom' && state.customBgmBuffer) {
@@ -3042,6 +3090,52 @@ ${clipMetaLines.join('\n')}
       state.activeBgmNodes = [];
       state.bgmGainNode = null;
       state.bgmFadeNode = null;
+      state.bgmAnalyser = null;
+      state.bgmFreqData = null;
+    }
+
+    /* 🔊 원본 현장음 — 볼륨(기본 20%)을 요소 볼륨·Web Audio 게인으로 함께 적용 */
+    function origVolumeValue() {
+      const v = Number(state.settings.origVolume == null ? 20 : state.settings.origVolume);
+      return Math.max(0, Math.min(1, (isFinite(v) ? v : 20) / 100));
+    }
+
+    function applyOrigVolume() {
+      const v = origVolumeValue();
+      state.clips.forEach((c) => {
+        if (!c.videoEl) return;
+        if (c.audioGain) {
+          c.videoEl.volume = 1;
+          c.audioGain.gain.value = v;
+        } else {
+          c.videoEl.volume = v;
+        }
+      });
+    }
+
+    /* 영상 원본 소리를 Web Audio로 태워야 녹화 오디오 믹서에도 섮인다 */
+    function connectOrigAudio(clip, destNode) {
+      if (!clip || !clip.videoEl) return;
+      try {
+        const ctx = getAudioContext();
+        if (!clip.audioSrc) {
+          clip.audioSrc = ctx.createMediaElementSource(clip.videoEl);
+          clip.audioGain = ctx.createGain();
+          clip.audioGain.gain.value = origVolumeValue();
+          clip.audioSrc.connect(clip.audioGain);
+          clip.audioGain.connect(ctx.destination);
+        }
+        clip.videoEl.volume = 1;
+        clip.audioGain.gain.value = origVolumeValue();
+        if (destNode) {
+          try {
+            clip.audioGain.connect(destNode);
+            state.origDestLinks.push({ gain: clip.audioGain, dest: destNode });
+          } catch (_) {}
+        }
+      } catch (_) {
+        clip.videoEl.volume = origVolumeValue();
+      }
     }
 
     // =========================================================================
@@ -3582,6 +3676,97 @@ ${clipMetaLines.join('\n')}
       ctx.restore();
     }
 
+    /* 🎧 BGM 에너지(비트 펄스·파형 공통) */
+    function bgmEnergy() {
+      const a = state.bgmAnalyser;
+      const d = state.bgmFreqData;
+      if (!a || !d) return 0;
+      try {
+        a.getByteFrequencyData(d);
+        let s = 0;
+        for (let i = 0; i < 8; i++) s += d[i] || 0;
+        return s / 8 / 255;
+      } catch (_) { return 0; }
+    }
+
+    /* 🎵 실시간 음파 파형 — 플레이 중 BGM 에너지를 바로 반영 */
+    function drawWaveform(ctx, W, H) {
+      const tgl = document.getElementById('ideaWaveformToggle');
+      if (!tgl || !tgl.checked) return;
+      const d = state.bgmFreqData;
+      const bars = 17;
+      const bw = 5;
+      const gap = 4;
+      const totalW = bars * bw + (bars - 1) * gap;
+      const x0 = (W - totalW) / 2;
+      const baseY = H - 54;
+      const accent = brandAccentColor();
+      ctx.save();
+      ctx.globalAlpha = 0.9;
+      for (let i = 0; i < bars; i++) {
+        let v = 0.14;
+        if (d && state.bgmAnalyser) {
+          try { v = Math.max(0.1, (d[i * 2 + 2] || 0) / 255); } catch (_) {}
+        }
+        const h = 4 + v * 30;
+        ctx.fillStyle = i % 2 ? withAlpha(accent, 0.9) : 'rgba(255,255,255,.92)';
+        ctx.beginPath();
+        ctx.roundRect(x0 + i * (bw + gap), baseY - h / 2, bw, h, 2.5);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    /* 💓 BGM 비트 펄스 — 저역 에너지에 맞춰 테두리가 울린다 */
+    function drawBeatPulse(ctx, W, H) {
+      const tgl = document.getElementById('ideaBeatPulseToggle');
+      if (!tgl || !tgl.checked) return;
+      const e = bgmEnergy();
+      ctx.save();
+      ctx.strokeStyle = withAlpha(brandAccentColor(), 0.12 + e * 0.5);
+      ctx.lineWidth = 5 + e * 10;
+      ctx.beginPath();
+      ctx.roundRect(5, 5, W - 10, H - 10, 20);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    /* 🔔 마지막 1.5초 구독 엔드카드 */
+    function drawSubscribeEndcard(ctx, W, H, timeSec) {
+      const tgl = document.getElementById('ideaEndcardToggle');
+      if (!tgl || !tgl.checked || !state.segments.length) return;
+      const total = getTotalDuration();
+      if (!(total > 0) || timeSec < total - 1.5) return;
+      const p = Math.min(1, Math.max(0, (timeSec - (total - 1.5)) / 0.35));
+      const channel = String(state.settings.watermark || '폭스시그널').replace(/^@/, '');
+      const accent = brandAccentColor();
+      const w = W - 120;
+      const h = 112;
+      const x = 60;
+      const y = H * 0.3;
+      ctx.save();
+      ctx.globalAlpha = 0.5 + 0.5 * p;
+      ctx.fillStyle = 'rgba(9,13,22,.84)';
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, 18);
+      ctx.fill();
+      ctx.strokeStyle = withAlpha(accent, 0.75);
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '900 25px "Noto Sans KR", sans-serif';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('구독 · 좋아요', W / 2, y + 38);
+      ctx.font = '700 14px "Noto Sans KR", sans-serif';
+      ctx.fillStyle = accent;
+      ctx.fillText('@' + channel, W / 2, y + 72);
+      ctx.font = '500 11.5px "Noto Sans KR", sans-serif';
+      ctx.fillStyle = 'rgba(226,232,240,.88)';
+      ctx.fillText('다음 편도 놓치지 마세요 🔔', W / 2, y + 94);
+      ctx.restore();
+    }
+
     /* 🔴 바이럴 UI 오버레이 — 뉴스 속보바 · 카톡 말풍선 · 베댓 카드 */
     function measureWrappedLines(ctx, text, maxWidth, maxLines) {
       const chars = String(text || '').split('');
@@ -3841,6 +4026,9 @@ ${clipMetaLines.join('\n')}
       drawTopTitleBanner(ctx, W);
       drawWordHighlightCaption(ctx, W, H, seg, localTime, progress);
       drawWatermark(ctx, W, H);
+      drawSubscribeEndcard(ctx, W, H, timeSec);
+      drawWaveform(ctx, W, H);
+      drawBeatPulse(ctx, W, H);
       drawMascot(ctx, W, H, localTime);
 
       // Top progress bar inside preview
@@ -3865,6 +4053,7 @@ ${clipMetaLines.join('\n')}
       state.isPlaying = true;
       state.lastTickMs = performance.now();
       state.lastPlayedSegId = null;
+      state.jcutVoiceSegId = null;
       state.ideaSfxDone = new Set();
       document.getElementById('playBtnLabel').textContent = '일시정지';
 
@@ -3913,11 +4102,27 @@ ${clipMetaLines.join('\n')}
           if (clip && clip.videoEl) {
             clip.videoEl.muted = Boolean(hit.seg.muteOrig);
             clip.videoEl.playbackRate = Number(hit.seg.speed) || 1.0;
+            if (!hit.seg.muteOrig) connectOrigAudio(clip, destNode);
             clip.videoEl.currentTime = Math.min(clip.duration - 0.05, hit.seg.startSec + hit.localTime * (Number(hit.seg.speed) || 1.0));
             clip.videoEl.play().catch(() => {});
           }
 
-          playSegmentVoice(hit.seg, destNode);
+          if (state.jcutVoiceSegId !== hit.seg.id) playSegmentVoice(hit.seg, destNode);
+          state.jcutVoiceSegId = null;
+        }
+
+        // 🎧 J-Cut — 다음 컷 장면은 그대로 두고 목소리만 0.35초 먼저 시작
+        const jcutBox = document.getElementById('toggleJCut');
+        if (hit && jcutBox && jcutBox.checked) {
+          const lead = 0.35;
+          const nxt = findSegmentAtTime(Math.min(totalDur - 0.01, state.currentTime + lead));
+          if (nxt && nxt.index === hit.index + 1 && nxt.seg.id !== hit.seg.id
+            && state.jcutVoiceSegId !== nxt.seg.id
+            && (nxt.segStart - state.currentTime) <= lead + 0.02
+            && (nxt.segStart - state.currentTime) > 0.02) {
+            state.jcutVoiceSegId = nxt.seg.id;
+            playSegmentVoice(nxt.seg, destNode);
+          }
         }
 
         // 🔔 강조 단어 발화 시점에 Pop/Ding 효과음 자동 트리거
@@ -3951,6 +4156,11 @@ ${clipMetaLines.join('\n')}
       stopBgm();
       stopAmbience();
       state.playDestNode = null;
+      state.jcutVoiceSegId = null;
+      (state.origDestLinks || []).forEach((l) => {
+        try { l.gain.disconnect(l.dest); } catch (_) {}
+      });
+      state.origDestLinks = [];
       if (state.activeTtsSource) {
         try { state.activeTtsSource.stop(); } catch (_) {}
         state.activeTtsSource = null;
@@ -4466,6 +4676,13 @@ ${clipMetaLines.join('\n')}
               <label class="block text-[10px] text-slate-400 mb-0.5">성우(TTS) 내레이션 대본</label>
               <textarea rows="2" data-field="narration" data-id="${seg.id}" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs text-slate-200">${esc(seg.narration)}</textarea>
             </div>
+
+            <div class="flex items-center justify-between gap-2 rounded-lg bg-slate-950/60 border border-slate-800 px-2 py-1.5">
+              <label class="flex items-center gap-1.5 text-[10.5px] text-slate-300 cursor-pointer">
+                <input type="checkbox" data-field="origAudio" data-id="${seg.id}" ${seg.muteOrig ? '' : 'checked'} class="rounded border-slate-600 bg-slate-900 text-blue-500" />
+                <span>🔊 원본 현장음 <span class="text-[9px] text-slate-500">왼쪽 볼륨으로 깔림</span></span>
+              </label>
+            </div>
           </div>
         `;
       }).join('');
@@ -4511,6 +4728,15 @@ ${clipMetaLines.join('\n')}
             seg[field] = Math.max(field === 'durationSec' ? 0.5 : 0, Number(el.value) || (field === 'speed' ? 1 : 0));
             document.getElementById('totalDurationBadge').textContent = `총 ${getTotalDuration().toFixed(1)}초`;
             renderVisualTracks();
+          } else if (field === 'origAudio') {
+            seg.muteOrig = !el.checked;
+            const oc = state.clips.find((c) => c.id === seg.clipId);
+            if (oc && oc.videoEl) {
+              oc.videoEl.muted = Boolean(seg.muteOrig);
+              if (!seg.muteOrig) connectOrigAudio(oc, null);
+              else applyOrigVolume();
+            }
+            saveProjectAutosave();
           } else if (field === 'cropX') {
             seg.cropX = Math.max(0, Math.min(100, Number(el.value) || 0));
             seg.cropFocus = seg.cropX <= 2 ? 'left' : seg.cropX >= 98 ? 'right' : 'custom';
@@ -6047,6 +6273,12 @@ ${clipMetaLines.join('\n')}
       setSel('ideaVoiceB', state.settings.voiceB || 'ko-KR-InJoonNeural');
       const sl = document.getElementById('ideaSpeakerLabelToggle');
       if (sl) sl.checked = state.settings.speakerLabels !== false;
+      const wf = document.getElementById('ideaWaveformToggle');
+      if (wf) wf.checked = !!state.settings.waveform;
+      const bp = document.getElementById('ideaBeatPulseToggle');
+      if (bp) bp.checked = !!state.settings.beatPulse;
+      const ec = document.getElementById('ideaEndcardToggle');
+      if (ec) ec.checked = !!state.settings.endcard;
       renderTranslateState();
     }
 
@@ -7210,8 +7442,43 @@ ${clipMetaLines.join('\n')}
           ? '세이프존 ON — 쇼츠·릴스 버튼·설명 영역에 자막이 가리는지 보세요. (녹화 파일에는 들어가지 않습니다)'
           : '세이프존 OFF', 'info');
       });
-      const trimAllBtn = document.getElementById('btnAutoTrimAll');
-      if (trimAllBtn) trimAllBtn.addEventListener('click', autoTrimAllToScript);
+      const jcut = document.getElementById('toggleJCut');
+      if (jcut) {
+        jcut.checked = !!state.settings.jCut;
+        jcut.addEventListener('change', () => {
+          state.settings.jCut = jcut.checked;
+          saveSettings();
+          showToast(jcut.checked ? 'J-Cut ON — 다음 컷 목소리가 0.35초 먼저 시작해 컷이 부드러워집니다.' : 'J-Cut OFF', 'info');
+        });
+      }
+      ['ideaWaveformToggle', 'ideaBeatPulseToggle', 'ideaEndcardToggle'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const key = id === 'ideaWaveformToggle' ? 'waveform' : id === 'ideaBeatPulseToggle' ? 'beatPulse' : 'endcard';
+        el.checked = !!state.settings[key];
+        el.addEventListener('change', () => {
+          state.settings[key] = el.checked;
+          saveSettings();
+          renderPreviewFrame(state.currentTime);
+          saveProjectAutosave();
+          showToast((el.checked ? 'ON' : 'OFF') + ' · ' + (key === 'waveform' ? '음파 파형' : key === 'beatPulse' ? 'BGM 비트 펄스' : '구독 엔드카드') + ' (프리뷰·녹화에 함께 반영)', 'info');
+        });
+      });
+      const origVol = document.getElementById('origVolumeRange');
+      if (origVol) {
+        origVol.value = String(Number(state.settings.origVolume == null ? 20 : state.settings.origVolume));
+        const ov = document.getElementById('origVolVal');
+        if (ov) ov.textContent = origVol.value + '%';
+        origVol.addEventListener('input', () => {
+          state.settings.origVolume = Number(origVol.value) || 0;
+          if (ov) ov.textContent = origVol.value + '%';
+          applyOrigVolume();
+        });
+        origVol.addEventListener('change', () => { saveSettings(); saveProjectAutosave(); });
+      }
+      applyOrigVolume();
+      const trimAllBtn2 = document.getElementById('btnAutoTrimAll');
+      if (trimAllBtn2) trimAllBtn2.addEventListener('click', autoTrimAllToScript);
       document.getElementById('toggleAudioDucking').addEventListener('change', (e) => {
         document.getElementById('duckingStatusText').textContent = e.target.checked ? 'BGM 더킹 활성' : 'BGM 더킹 꺼짐';
       });
