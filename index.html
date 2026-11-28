@@ -215,6 +215,32 @@
     html.light .idea-topic { background: #f8fafc; border-color: #e2e8f0; color: #0f172a; }
     html.light .idea-topic:hover { background: #fffbeb; border-color: #f59e0b; }
 
+    /* ===== 🧭 아이디어 탭 3단계 진행 바 ===== */
+    .idea-steps { display: flex; align-items: stretch; gap: 6px; }
+    .idea-step {
+      flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+      padding: 6px 4px; border-radius: 10px; border: 1px solid rgba(148,163,184,.22);
+      background: rgba(2,6,23,.45); transition: border-color .2s ease, background .2s ease;
+    }
+    .idea-step-n {
+      width: 18px; height: 18px; border-radius: 9999px; display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 800; background: rgba(148,163,184,.22); color: #cbd5e1;
+    }
+    .idea-step-t { font-size: 10.5px; font-weight: 800; color: #cbd5e1; white-space: nowrap; }
+    .idea-step-s { font-size: 8.5px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .idea-step.is-done { border-color: rgba(16,185,129,.55); background: rgba(6,78,59,.28); }
+    .idea-step.is-done .idea-step-n { background: #10b981; color: #052e16; }
+    .idea-step.is-done .idea-step-t { color: #6ee7b7; }
+    .idea-step.is-active { border-color: rgba(245,158,11,.8); background: rgba(120,53,15,.3); }
+    .idea-step.is-active .idea-step-n { background: #f59e0b; color: #451a03; }
+    .idea-step.is-active .idea-step-t { color: #fcd34d; }
+    html.light .idea-step { background: #f8fafc; border-color: #e2e8f0; }
+    html.light .idea-step-t { color: #334155; }
+    html.light .idea-step.is-done { background: #ecfdf5; border-color: #6ee7b7; }
+    html.light .idea-step.is-done .idea-step-t { color: #047857; }
+    html.light .idea-step.is-active { background: #fffbeb; border-color: #f59e0b; }
+    html.light .idea-step.is-active .idea-step-t { color: #b45309; }
+
     /* ===== 📱 실제 UI 겹침 미리보기 (프리뷰 위에만, 녹화에는 안 들어감) ===== */
     #realUiOverlay { display: none; }
     #realUiOverlay.show { display: block; }
@@ -491,6 +517,38 @@
         <div id="clipList" class="mt-2.5 space-y-1.5 max-h-44 overflow-y-auto pr-1"></div>
       </div>
 
+      <!-- 🔇 무음 자동 컷 (Auto Silence Cut) — 업로드 클립 오디오 분석 -->
+      <div class="glass-panel rounded-2xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
+            <i data-lucide="audio-waveform" class="w-4 h-4 text-emerald-400"></i>
+            무음 자동 컷
+          </h2>
+          <label class="flex items-center gap-1 text-[10.5px] text-slate-300 cursor-pointer">
+            <input id="toggleAutoSilence" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-emerald-500" />
+            <span>켜기</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <div class="flex items-center justify-between text-[10px] text-slate-400 mb-0.5"><span>무음 기준</span><span id="silenceThresholdVal" class="font-mono text-emerald-300">-38dB</span></div>
+            <input id="silenceThreshold" type="range" min="-60" max="-20" step="1" value="-38" class="se-range w-full" />
+          </div>
+          <div>
+            <div class="flex items-center justify-between text-[10px] text-slate-400 mb-0.5"><span>최소 무음</span><span id="silenceMinGapVal" class="font-mono text-emerald-300">0.5초</span></div>
+            <input id="silenceMinGap" type="range" min="0.2" max="1.5" step="0.1" value="0.5" class="se-range w-full" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-1.5">
+          <button id="btnDetectSilence" type="button" class="py-1.5 rounded-lg text-[11px] font-semibold bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/35 transition">무음 구간 찾기</button>
+          <button id="btnApplySilence" type="button" class="py-1.5 rounded-lg text-[11px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition">컷 분할·압축</button>
+        </div>
+
+        <div id="silenceReport" class="text-[10px] leading-relaxed text-slate-500">영상 클립의 소리를 브라우저에서 분석해 무음 구간을 찾습니다(사진은 제외). 찾은 뒤 [컷 분할·압축]을 누르면 무음이 빠지고 발화 구간만 컷으로 남습니다.</div>
+      </div>
+
       <!-- AI Story & Visual/Audio Styling Card -->
       <div class="glass-panel rounded-2xl p-4 space-y-3">
         <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
@@ -540,6 +598,7 @@
             <select id="transitionSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-blue-500">
               <option value="fade">0.2초 크로스페이드</option>
               <option value="flash">화이트 플래시 컷</option>
+              <option value="glitch">글리치 (RGB 분리)</option>
               <option value="zoom">줌 펀치 전환</option>
               <option value="cut">하드 컷</option>
             </select>
@@ -559,11 +618,19 @@
           </div>
           <div>
             <label for="sfxSelect" class="block text-xs text-slate-400 mb-1">전환 효과음 (SFX)</label>
-            <select id="sfxSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-blue-500">
-              <option value="whoosh">Whoosh (바람 컷)</option>
-              <option value="pop">Pop (경쾌한 팝)</option>
-              <option value="none">효과음 없음</option>
-            </select>
+            <div class="flex items-center gap-1">
+              <select id="sfxSelect" class="flex-1 min-w-0 rounded-lg bg-slate-900 border border-slate-700 px-1.5 py-1.5 text-[11px] text-slate-100 focus:outline-none focus:border-blue-500">
+                <option value="whoosh">Whoosh (바람 컷)</option>
+                <option value="pop">Pop (경쾌한 팝)</option>
+                <option value="heartbeat">심장박동</option>
+                <option value="glitch">글리치</option>
+                <option value="shutter">셔터</option>
+                <option value="riser">라이저</option>
+                <option value="swoosh">스우시</option>
+                <option value="none">효과음 없음</option>
+              </select>
+              <button id="btnPreviewSfx" type="button" class="px-1.5 py-1.5 rounded-lg text-[10px] font-semibold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition shrink-0" title="지금 고른 효과음 미리듣기">▶</button>
+            </div>
           </div>
         </div>
 
@@ -690,6 +757,32 @@
 
     <!-- ===== 💡 아이디어로 제작 — 왼쪽 패널 (아이디어·엔진·시리즈/프로젝트) ===== -->
     <section id="panelLeftIdea" class="lg:col-span-3 flex flex-col gap-4" style="display: none;">
+      <!-- 🧭 3단계 진행 바 (1. 기획 → 2. 이미지·음성 → 3. 렌더링) -->
+      <div id="ideaStepCard" class="glass-panel rounded-2xl p-3 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-[12.5px] font-bold text-white flex items-center gap-1.5"><span>🧭</span> 제작 3단계</h2>
+          <span id="ideaStepStatus" class="text-[9.5px] text-amber-300">1. 기획부터</span>
+        </div>
+        <div class="idea-steps">
+          <div class="idea-step" data-step="1">
+            <span class="idea-step-n">1</span>
+            <span class="idea-step-t">기획</span>
+            <span class="idea-step-s" id="ideaStepNote1">아이디어 → 5컷</span>
+          </div>
+          <div class="idea-step" data-step="2">
+            <span class="idea-step-n">2</span>
+            <span class="idea-step-t">이미지·음성</span>
+            <span class="idea-step-s" id="ideaStepNote2">그림·성우</span>
+          </div>
+          <div class="idea-step" data-step="3">
+            <span class="idea-step-n">3</span>
+            <span class="idea-step-t">렌더링</span>
+            <span class="idea-step-s" id="ideaStepNote3">내보내기</span>
+          </div>
+        </div>
+        <div class="rec-bar"><i id="ideaStepBar"></i></div>
+      </div>
+
       <!-- 1) 아이디어 입력 -->
       <div class="glass-panel rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
@@ -717,6 +810,12 @@
               <option value="story">흥미진진 썰·반전</option>
               <option value="history">미스터리·역사 비화</option>
               <option value="finance">재테크·생활 꿀팁</option>
+              <option value="horror">공포·도시괴담</option>
+              <option value="economy">경제·증시 인사이트</option>
+              <option value="truecrime">사건·실화 다큐</option>
+              <option value="motivation">동기부여·명언</option>
+              <option value="science">과학·우주 상식</option>
+              <option value="health">건강·생활 루틴</option>
             </select>
           </div>
           <div>
@@ -726,6 +825,12 @@
               <option value="cinematic">시네마틱 3D 실사</option>
               <option value="anime">감성 지브리풍 애니</option>
               <option value="noir">다크 미스터리 느와르</option>
+              <option value="photo8k">8K 실사 포토</option>
+              <option value="cyberpunk">네온 사이버펑크</option>
+              <option value="oilpainting">유화·고전 명화</option>
+              <option value="infographic">미니멀 인포그래픽</option>
+              <option value="pixel">픽셀·레트로</option>
+              <option value="watercolor">수채화·동화 일러스트</option>
             </select>
           </div>
         </div>
@@ -747,6 +852,16 @@
             <input id="ideaLoopToggle" type="checkbox" checked class="rounded border-slate-600 bg-slate-900 text-amber-500" />
             <span>무한 루프 구조</span>
           </label>
+        </div>
+
+        <!-- 🤖 탈 AI 자연 말투 -->
+        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 space-y-1.5">
+          <label class="flex items-center justify-between gap-2 text-[11px] text-slate-300 cursor-pointer">
+            <span>🤖 탈 AI 자연 말투 <span class="text-[9.5px] text-slate-500">상투어 제거·구어체</span></span>
+            <input id="ideaAntiAi" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-amber-500" />
+          </label>
+          <input id="ideaToneSample" type="text" placeholder="내 말투 복제 샘플 (예: “…거든요, 진짜 별거 아닌데 해보면 달라요”)" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2 py-1.5 text-[10.5px] text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+          <div class="text-[9.5px] text-slate-500 leading-relaxed">켜면 AI 대본을 한 번 더 사람 말투로 다듬고, 샘플 문장의 말버릇을 생성 지시에 넣습니다.</div>
         </div>
 
         <!-- 🗣️ 화자 A/B 티키타카 — 목소리·라벨 -->
@@ -817,6 +932,22 @@
               <option value="snow">눈송이</option>
             </select>
           </div>
+        </div>
+
+        <!-- ⚡ Pollinations 모델 · 병렬 동시 생성 -->
+        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10.5px] text-slate-300">⚡ 생성 모델</span>
+            <label class="flex items-center gap-1 text-[10px] text-slate-300 cursor-pointer">
+              <input id="ideaTurboParallel" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-amber-500" />
+              <span>병렬 동시 생성</span>
+            </label>
+          </div>
+          <select id="ideaImageModel" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-[11px] text-slate-100 focus:outline-none focus:border-amber-500">
+            <option value="flux">flux (기본 · 느리지만 그림 풍부)</option>
+            <option value="turbo">turbo (빠름)</option>
+          </select>
+          <div class="text-[9.5px] text-slate-500 leading-relaxed">병렬을 켜면 무료 서버(Pollinations)에 직접 연결해 여러 컷을 동시에 뽑습니다. 막히면 서버 45초 순차 방식으로 자동 대체합니다.</div>
         </div>
 
         <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 space-y-1">
@@ -1094,6 +1225,22 @@
                 <span>실제 UI</span>
               </button>
             </div>
+          </div>
+
+          <!-- 🆕 화면 연출 토글 — 프리뷰·녹화(내보내기) 공통 -->
+          <div class="grid grid-cols-3 gap-1.5">
+            <label class="flex items-center justify-center gap-1 text-[10.5px] text-slate-300 cursor-pointer bg-slate-800/80 px-1.5 py-1 rounded-lg border border-slate-700" title="영상 최상단 0→100% 얇은 진행 게이지">
+              <input id="toggleProgressBar" type="checkbox" checked class="rounded border-slate-600 bg-slate-900 text-blue-500" />
+              <span>진행 바</span>
+            </label>
+            <label class="flex items-center justify-center gap-1 text-[10.5px] text-slate-300 cursor-pointer bg-slate-800/80 px-1.5 py-1 rounded-lg border border-slate-700" title="상하 검은 띠(시네마 레터박스)">
+              <input id="toggleLetterbox" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-blue-500" />
+              <span>레터박스</span>
+            </label>
+            <label class="flex items-center justify-center gap-1 text-[10.5px] text-slate-300 cursor-pointer bg-slate-800/80 px-1.5 py-1 rounded-lg border border-slate-700" title="강조 단어 타이밍에 1.0x→1.08x 줌인 후 복귀">
+              <input id="togglePunchIn" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-blue-500" />
+              <span>강조 줌인</span>
+            </label>
           </div>
         </div>
 
@@ -1601,6 +1748,21 @@
             <li><b>🌐 1클릭 다국어 복제</b> — 제목·자막·대사를 영어·일본어·스페인어·중국어로 바꿔 글로벌 쇼츠로 내보냅니다. <b>↩</b>를 누르면 원본으로 돌아가고, 번역본 성우는 기기 음성(그 언어)로 읽습니다(서버 무료 성우는 한국어 전용).</li>
             <li><b>🐱 마스코트 · 🔴 바이럴 오버레이</b> — 9:16 캔버스에 고양이·로봇·여우·곰 아바타와 뉴스 속보바·카톡 말풍선·베댓 카드를 그립니다. 프리뷰뿐 아니라 <b>녹화 영상에도 함께 들어갑니다</b>.</li>
             <li><b>🎛️ 화면 효과 3종</b> — <b>실시간 음파 파형</b>(BGM 에너지가 막대로), <b>BGM 비트 펄스</b>(저역에 맞춰 테두리가 울림), <b>마지막 1.5초 구독 엔드카드</b>(구독·좋아요 유도 카드)를 각각 켜고 끕니다. 켜면 프리뷰·녹화에 함께 들어가고, 기본은 모두 꺼짐입니다.</li>
+          </ul>
+        </div>
+
+        <div class="guide-step" style="border-color: rgba(16,185,129,.45); background: rgba(6,78,59,.18);">
+          <h4>🆕 이번에 추가된 기능 8가지</h4>
+          <ul class="list-disc pl-4 mt-1 space-y-0.5">
+            <li><b>🔇 무음 자동 컷</b> — 업로드한 영상의 소리를 브라우저가 분석해(무음 기준·최소 무음 조절) 발화 구간만 찾아 줍니다. <b>[무음 구간 찾기] → [컷 분할·압축]</b>을 누르면 무음이 빠지고 발화 구간만 컷으로 남습니다. 대본·성우는 각 발화 구간의 첫 조각에 남아 있으니 필요하면 <b>[성우 생성]</b>으로 다시 맞춰 주세요.</li>
+            <li><b>🎯 강조 키워드 자동 줌인</b> — 컷의 강조 단어가 나오는 타이밍에 화면이 1.0x→1.08x로 부드럽게 줌인했다가 돌아옵니다. 프리뷰 아래 <b>[강조 줌인]</b>으로 켜고 끕니다.</li>
+            <li><b>📊 상단 진행 바 + 🎬 레터박스</b> — 영상 맨 위 0→100% 게이지와 상하 검은 띠를 각각 토글로 켭니다. 상단 타이틀 배너와 함께 켜면 배너가 띠 아래로 내려가 겹치지 않습니다.</li>
+            <li><b>⏸ 컷별 배속·1초 정지</b> — 컷 카드에서 배속(1.0x·1.15x·1.25x·1.5x)과 <b>[⏸ 1초 정지]</b>를 고릅니다. 정지는 그 컷의 결정적 순간(강조 단어 타이밍)을 같은 프레임으로 1초 붙잡습니다.</li>
+            <li><b>🎨 장르 10 · 화풍 10</b> — 장르를 고르면 어울리는 화풍·파티클·환경음·BGM이 자동으로 맞춰집니다. 화풍은 8K 실사·사이버펑크·유화·인포그래픽·픽셀·수채화까지 늘었습니다.</li>
+            <li><b>⚡ turbo 병렬 생성</b> — 비주얼 카드에서 모델(turbo)과 <b>[병렬 동시 생성]</b>을 켜면 여러 컷을 동시에 뽑습니다. 막히면 45초 순차 방식으로 자동 대체합니다.</li>
+            <li><b>🎥 카메라 무빙 5종 · 글리치 전환 · SFX 6종</b> — 컷마다 줌인·줌아웃·좌 패닝·우 패닝·충격 흔들림을 지정하고, 전환 효과에 <b>[글리치]</b>를 더했습니다. 효과음은 심장박동·글리치·셔터·라이저·팝·스우시를 전환/컷별로 고르고 ▶로 미리 듣습니다.</li>
+            <li><b>🤖 탈 AI 말투 · 🎲 컷별 재생성</b> — 내 말투 샘플을 넣으면 생성 지시에 반영되고, 토글을 켜면 받은 대본을 한 번 더 사람 말투로 다듬습니다. 컷 카드에서 <b>[🎲 이 컷만 다시 뽑기]</b>(시드 유지)와 <b>[📷 내 사진/클립]</b>으로 한 컷만 바꿀 수 있습니다.</li>
+            <li><b>🧭 3단계 진행 바</b> — 아이디어 탭 맨 위에서 1. 기획 → 2. 이미지·음성 → 3. 렌더링 진행률을 한눈에 봅니다.</li>
           </ul>
         </div>
 
@@ -2353,6 +2515,173 @@
           : `${toProcess.length}개의 클립을 불러왔습니다.`,
         'success'
       );
+      const autoSil = document.getElementById('toggleAutoSilence');
+      if (autoSil && autoSil.checked) detectSilenceForClips();
+    }
+
+    /* ==================== 🔇 무음 자동 컷 (Auto Silence Cut) ==================== */
+    async function decodeClipAudio(file) {
+      const ctx = getAudioContext();
+      const arr = await file.arrayBuffer();
+      return await new Promise((resolve, reject) => {
+        const copy = arr.slice(0);
+        let settled = false;
+        const ok = (b) => { if (!settled) { settled = true; resolve(b); } };
+        const bad = (e) => { if (!settled) { settled = true; reject(e || new Error('decode audio failed')); } };
+        try {
+          const p = ctx.decodeAudioData(copy, ok, bad);
+          if (p && typeof p.then === 'function') p.then(ok).catch(bad);
+        } catch (e) { bad(e); }
+      });
+    }
+
+    function silenceThresholdDb() {
+      const el = document.getElementById('silenceThreshold');
+      return el ? Number(el.value) || -38 : -38;
+    }
+
+    function silenceMinGapSec() {
+      const el = document.getElementById('silenceMinGap');
+      return el ? Number(el.value) || 0.5 : 0.5;
+    }
+
+    async function analyzeClipSilence(clip) {
+      if (!clip || !clip.file || !/^video\//.test(clip.file.type || '')) return null;
+      const buf = await decodeClipAudio(clip.file);
+      const data = buf.getChannelData(0);
+      const rate = buf.sampleRate;
+      const win = Math.max(1, Math.floor(rate * 0.02));
+      const th = Math.pow(10, silenceThresholdDb() / 20);
+      const step = win / rate;
+      const voiced = [];
+      for (let i = 0; i < data.length; i += win) {
+        let sum = 0;
+        const end = Math.min(data.length, i + win);
+        for (let j = i; j < end; j++) sum += data[j] * data[j];
+        voiced.push(Math.sqrt(sum / Math.max(1, end - i)) > th);
+      }
+      const ranges = [];
+      let cur = null;
+      for (let k = 0; k < voiced.length; k++) {
+        const t = k * step;
+        if (!voiced[k]) continue;
+        if (cur && t - cur.end <= 0.12) cur.end = t + step;
+        else { cur = { start: t, end: t + step }; ranges.push(cur); }
+      }
+      const clean = ranges
+        .filter((r) => r.end - r.start >= 0.18)
+        .map((r) => ({ start: Number(Math.max(0, r.start - 0.05).toFixed(2)), end: Number(Math.min(buf.duration, r.end + 0.05).toFixed(2)) }));
+      // 최소 무음 길이보다 짧은 틈은 메운다(발화 구간을 합친다)
+      const minGap = silenceMinGapSec();
+      const merged = [];
+      clean.forEach((r) => {
+        const last = merged[merged.length - 1];
+        if (last && r.start - last.end < minGap) last.end = r.end;
+        else merged.push({ start: r.start, end: r.end });
+      });
+      const duration = Math.min(Number(clip.duration) || buf.duration, buf.duration);
+      const voicedTotal = merged.reduce((s, r) => s + (r.end - r.start), 0);
+      clip.silence = { ranges: merged, duration, voiced: voicedTotal, thresholdDb: silenceThresholdDb(), at: Date.now() };
+      return clip.silence;
+    }
+
+    function silenceReportHtml(clips) {
+      const rows = clips.filter((c) => c.silence).map((c) => {
+        const r = c.silence.ranges;
+        const preview = r.slice(0, 6).map((x) => x.start.toFixed(1) + '~' + x.end.toFixed(1)).join(', ');
+        return '<div>· ' + esc(String(c.name || '').slice(0, 18)) + ' — 발화 ' + r.length + '구간' +
+          (r.length ? ' (' + preview + (r.length > 6 ? ' …' : '') + '초)' : '') + '</div>';
+      });
+      const total = clips.filter((c) => c.silence).reduce((s, c) => s + c.silence.duration, 0);
+      const voiced = clips.filter((c) => c.silence).reduce((s, c) => s + c.silence.voiced, 0);
+      const head = '<div class="text-emerald-300 font-semibold mb-0.5">발화 ' + voiced.toFixed(1) + '초 / 전체 ' + total.toFixed(1) + '초 → ' +
+        (total > 0 ? Math.round((voiced / total) * 100) : 0) + '%로 압축 (무음 ' + Math.max(0, total - voiced).toFixed(1) + '초)</div>';
+      return head + rows.join('');
+    }
+
+    async function detectSilenceForClips() {
+      const box = document.getElementById('silenceReport');
+      const clips = state.clips.filter((c) => c.file && /^video\//.test(c.file.type || ''));
+      if (!clips.length) {
+        if (box) box.textContent = '분석할 영상 클립이 없습니다 — 사진에는 소리가 없습니다. 영상(MP4·MOV·WebM)을 올리면 브라우저에서 바로 분석합니다.';
+        return;
+      }
+      let done = 0;
+      let fail = 0;
+      for (const c of clips) {
+        if (box) box.textContent = '오디오 분석 중… (' + done + '/' + clips.length + ') ' + c.name;
+        try {
+          const res = await analyzeClipSilence(c);
+          if (res) done++; else fail++;
+        } catch (err) {
+          console.warn('silence decode failed', err);
+          fail++;
+        }
+      }
+      if (!done) {
+        if (box) box.textContent = '이 영상의 소리를 브라우저에서 읽지 못했습니다(코덱·DRM 문제). MP4(AAC)로 다시 올려 보세요.';
+        showToast('무음 분석에 실패했습니다.', 'warn');
+        return;
+      }
+      if (box) box.innerHTML = silenceReportHtml(clips) + (fail ? '<div class="text-amber-300 mt-0.5">' + fail + '개는 소리를 읽지 못해 제외했습니다.</div>' : '');
+      showToast('무음 분석 완료 — [컷 분할·압축]을 누르면 무음이 빠집니다.', 'success');
+    }
+
+    async function applySilenceCut() {
+      const withSil = state.clips.filter((c) => c.silence && Array.isArray(c.silence.ranges) && c.silence.ranges.length);
+      if (!withSil.length) {
+        showToast('먼저 [무음 구간 찾기]를 눌러 분석해 주세요.', 'warn');
+        return;
+      }
+      pushHistory();
+      const before = getTotalDuration();
+      const out = [];
+      let removedSegs = 0;
+      let splitSegs = 0;
+      state.segments.forEach((seg) => {
+        const clip = state.clips.find((c) => c.id === seg.clipId);
+        if (!clip || !clip.silence || !Array.isArray(clip.silence.ranges) || !clip.silence.ranges.length) {
+          out.push(seg);
+          return;
+        }
+        const sp = Number(seg.speed) || 1;
+        const s0 = Number(seg.startSec) || 0;
+        const s1 = s0 + (Number(seg.durationSec) || 0) * sp;
+        const pieces = [];
+        clip.silence.ranges.forEach((r) => {
+          const a = Math.max(s0, r.start);
+          const b = Math.min(s1, r.end);
+          if (b - a >= 0.3) pieces.push({ a, b });
+        });
+        if (!pieces.length) { removedSegs++; return; }
+        if (pieces.length > 1) splitSegs++;
+        pieces.forEach((r, i) => {
+          out.push({
+            ...seg,
+            id: i === 0 ? seg.id : 'seg_' + Math.random().toString(36).slice(2, 8),
+            startSec: Number(r.a.toFixed(2)),
+            durationSec: Number(((r.b - r.a) / sp).toFixed(2)),
+            narration: i === 0 ? seg.narration : '',
+            subtitle: i === 0 ? seg.subtitle : '',
+            emphasizeWord: i === 0 ? seg.emphasizeWord : '',
+            ttsStatus: i === 0 ? seg.ttsStatus : 'idle',
+            ttsAudioUrl: i === 0 ? seg.ttsAudioUrl : null,
+            ttsAudioBuffer: i === 0 ? seg.ttsAudioBuffer : null,
+            wordTimings: i === 0 ? seg.wordTimings : null,
+          });
+        });
+      });
+      state.segments = out;
+      state.selectedSegmentId = out[0] ? out[0].id : null;
+      renderSegments();
+      renderVisualTracks();
+      renderPreviewFrame(0);
+      saveProjectAutosave();
+      const after = getTotalDuration();
+      const msg = '무음 자동 컷 — ' + before.toFixed(1) + '초 → ' + after.toFixed(1) + '초 (' + Math.max(0, before - after).toFixed(1) + '초 압축 · 발화 컷 ' + out.length + '개' + (removedSegs ? ' · 전부 무음 ' + removedSegs + '개 제외' : '') + ')';
+      showToast(msg, 'success');
+      const box = document.getElementById('silenceReport');
+      if (box) box.innerHTML = '<div class="text-emerald-300 font-semibold">' + esc(msg) + '</div><div class="mt-0.5 text-slate-500">대본·성우는 각 발화 구간의 첫 조각에 남습니다. 조각이 나뉜 컷은 [성우 생성]으로 다시 맞춰 주세요.</div>';
     }
 
     function loadDemoProject() {
@@ -2381,7 +2710,7 @@
           clipId: 'demo_1',
           startSec: 1.0,
           durationSec: 3.6,
-          speed: 1.1,
+          speed: 1.15,
           cropFocus: 'center',
           narration: '성수동에서 요즘 줄 제일 길다는 카페, 직접 가봤습니다.',
           subtitle: '성수동 1시간 웨이팅 카페 실화?',
@@ -2396,7 +2725,7 @@
           clipId: 'demo_2',
           startSec: 2.0,
           durationSec: 3.8,
-          speed: 1.2,
+          speed: 1.25,
           cropFocus: 'center',
           narration: '시그니처 크림 라떼는 한 모금 마시자마자 고소함이 확 퍼지는데요.',
           subtitle: '미친 비주얼 시그니처 크림 라떼',
@@ -2970,40 +3299,43 @@ ${clipMetaLines.join('\n')}
       } catch (_) {}
     }
 
-    function playTransitionSfx(destNode) {
-      const sfx = document.getElementById('sfxSelect').value;
-      if (sfx === 'none') return;
+    /* 🔊 Web Audio 효과음 엔진 — 기존 whoosh·pop + 확장 6종(심장박동·글리치·셔터·라이저·스우시) */
+    const SFX_LABEL = { whoosh: 'Whoosh', pop: '팝', heartbeat: '심장박동', glitch: '글리치', shutter: '셔터', riser: '라이저', swoosh: '스우시', none: '없음' };
+    function playSfxKind(kind, destNode) {
+      if (!kind || kind === 'none') return;
       const ctx = getAudioContext();
       const now = ctx.currentTime;
-
-      if (sfx === 'whoosh') {
-        const dur = 0.22;
-        const bufSize = Math.floor(ctx.sampleRate * dur);
-        const noiseBuf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
-        const data = noiseBuf.getChannelData(0);
-        for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
-
+      const wire = (node) => {
+        node.connect(ctx.destination);
+        if (destNode) node.connect(destNode);
+      };
+      const makeNoise = (dur) => {
+        const buf = ctx.createBuffer(1, Math.max(1, Math.floor(ctx.sampleRate * dur)), ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
         const src = ctx.createBufferSource();
-        src.buffer = noiseBuf;
+        src.buffer = buf;
+        return src;
+      };
 
+      if (kind === 'whoosh' || kind === 'swoosh') {
+        const dur = kind === 'swoosh' ? 0.38 : 0.22;
+        const src = makeNoise(dur);
         const filter = ctx.createBiquadFilter();
         filter.type = 'bandpass';
-        filter.Q.value = 2.2;
-        filter.frequency.setValueAtTime(280, now);
-        filter.frequency.exponentialRampToValueAtTime(2400, now + dur * 0.5);
-        filter.frequency.exponentialRampToValueAtTime(350, now + dur);
-
+        filter.Q.value = kind === 'swoosh' ? 1.3 : 2.2;
+        filter.frequency.setValueAtTime(kind === 'swoosh' ? 420 : 280, now);
+        filter.frequency.exponentialRampToValueAtTime(kind === 'swoosh' ? 3200 : 2400, now + dur * 0.55);
+        filter.frequency.exponentialRampToValueAtTime(kind === 'swoosh' ? 240 : 350, now + dur);
         const gain = ctx.createGain();
         gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.24, now + dur * 0.4);
+        gain.gain.linearRampToValueAtTime(kind === 'swoosh' ? 0.2 : 0.24, now + dur * 0.45);
         gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-
         src.connect(filter);
         filter.connect(gain);
-        gain.connect(ctx.destination);
-        if (destNode) gain.connect(destNode);
+        wire(gain);
         src.start(now);
-      } else if (sfx === 'pop') {
+      } else if (kind === 'pop') {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sine';
@@ -3011,13 +3343,100 @@ ${clipMetaLines.join('\n')}
         osc.frequency.exponentialRampToValueAtTime(180, now + 0.11);
         gain.gain.setValueAtTime(0.22, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-
         osc.connect(gain);
-        gain.connect(ctx.destination);
-        if (destNode) gain.connect(destNode);
+        wire(gain);
         osc.start(now);
         osc.stop(now + 0.13);
+      } else if (kind === 'heartbeat') {
+        [0, 0.23].forEach((off, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(74, now + off);
+          osc.frequency.exponentialRampToValueAtTime(42, now + off + 0.17);
+          gain.gain.setValueAtTime(0.0001, now + off);
+          gain.gain.exponentialRampToValueAtTime(i ? 0.16 : 0.26, now + off + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + off + 0.2);
+          osc.connect(gain);
+          wire(gain);
+          osc.start(now + off);
+          osc.stop(now + off + 0.22);
+        });
+      } else if (kind === 'glitch') {
+        for (let i = 0; i < 3; i++) {
+          const at = now + i * 0.055;
+          const src = makeNoise(0.045);
+          const f = ctx.createBiquadFilter();
+          f.type = 'bandpass';
+          f.frequency.value = 900 + i * 700;
+          f.Q.value = 6;
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(0.18, at);
+          g.gain.exponentialRampToValueAtTime(0.001, at + 0.045);
+          src.connect(f);
+          f.connect(g);
+          wire(g);
+          src.start(at);
+        }
+        const sq = ctx.createOscillator();
+        const g2 = ctx.createGain();
+        sq.type = 'square';
+        sq.frequency.setValueAtTime(1200, now);
+        sq.frequency.setValueAtTime(320, now + 0.06);
+        sq.frequency.setValueAtTime(900, now + 0.1);
+        g2.gain.setValueAtTime(0.07, now);
+        g2.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        sq.connect(g2);
+        wire(g2);
+        sq.start(now);
+        sq.stop(now + 0.18);
+      } else if (kind === 'shutter') {
+        const src = makeNoise(0.09);
+        const hp = ctx.createBiquadFilter();
+        hp.type = 'highpass';
+        hp.frequency.value = 1800;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.3, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        src.connect(hp);
+        hp.connect(g);
+        wire(g);
+        src.start(now);
+        const click = ctx.createOscillator();
+        const gc = ctx.createGain();
+        click.type = 'square';
+        click.frequency.value = 2200;
+        gc.gain.setValueAtTime(0.12, now);
+        gc.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+        click.connect(gc);
+        wire(gc);
+        click.start(now);
+        click.stop(now + 0.04);
+      } else if (kind === 'riser') {
+        const dur = 0.85;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        const f = ctx.createBiquadFilter();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(180, now);
+        osc.frequency.exponentialRampToValueAtTime(1400, now + dur);
+        f.type = 'lowpass';
+        f.frequency.setValueAtTime(700, now);
+        f.frequency.exponentialRampToValueAtTime(6000, now + dur);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.14, now + dur * 0.9);
+        g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(f);
+        f.connect(g);
+        wire(g);
+        osc.start(now);
+        osc.stop(now + dur);
       }
+    }
+
+    function playTransitionSfx(destNode) {
+      const sel = document.getElementById('sfxSelect');
+      playSfxKind(sel ? sel.value : 'none', destNode);
     }
 
     function startBgm(destNode) {
@@ -3614,15 +4033,18 @@ ${clipMetaLines.join('\n')}
       ctx.restore();
     }
 
-    function drawTopTitleBanner(ctx, W) {
+    function drawTopTitleBanner(ctx, W, H) {
       if (!document.getElementById('toggleTitleBanner').checked) return;
       const title = (state.topHook || state.ytMeta.title || state.storyArc.hook || '').replace(/#\S+/g, '').trim();
       if (!title) return;
       ctx.save();
+      const lbOn = document.getElementById('toggleLetterbox');
+      const barH = (lbOn && lbOn.checked) ? Math.round((Number(H) || 960) * 0.09) : 0;
+      const top = 42 + (barH ? barH - 30 : 0);
       const accent = brandAccentColor();
       ctx.fillStyle = 'rgba(9, 13, 22, 0.72)';
       ctx.beginPath();
-      ctx.roundRect(24, 42, W - 48, 64, 16);
+      ctx.roundRect(24, top, W - 48, 64, 16);
       ctx.fill();
       ctx.strokeStyle = withAlpha(accent, 0.6);
       ctx.lineWidth = 2;
@@ -3633,7 +4055,7 @@ ${clipMetaLines.join('\n')}
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       const clipped = title.length > 24 ? title.slice(0, 24) + '…' : title;
-      ctx.fillText(clipped, W / 2, 74);
+      ctx.fillText(clipped, W / 2, top + 32);
       ctx.restore();
     }
 
@@ -3900,31 +4322,44 @@ ${clipMetaLines.join('\n')}
       const { seg, localTime, segDuration } = hit;
       const clip = state.clips.find((c) => c.id === seg.clipId);
       const progress = segDuration > 0 ? Math.min(1, Math.max(0, localTime / segDuration)) : 0;
+
+      /* ⏸ 순간 정지(Freeze) — 결정적 1초를 같은 프레임으로 붙잡는다 */
+      const fz = freezeWindow(seg);
+      const frozen = !!(fz && localTime >= fz.at && localTime < fz.at + fz.dur);
+      const sceneLocal = frozen ? fz.at : localTime;
+      const sceneProgress = segDuration > 0 ? Math.min(1, Math.max(0, sceneLocal / segDuration)) : 0;
+
       const useZoom = document.getElementById('toggleKenBurns').checked;
       const trans = document.getElementById('transitionSelect').value;
 
-      // 🎥 컷별 카메라 모션 (아이디어 탭) — 줌인/줌아웃/좌우패닝/임팩트 흔들림
+      // 🎥 컷별 카메라 모션 (아이디어 탭) — 줌인·줌아웃·좌/우 패닝·임팩트 흔들림
       const motion = seg.cameraMotion || '';
-      let zoom = useZoom ? 1 + progress * 0.07 : 1;
+      let zoom = useZoom ? 1 + sceneProgress * 0.07 : 1;
       let panX = 0;
       let panY = 0;
       if (motion === 'zoom_in') {
-        zoom = 1 + progress * 0.12;
+        zoom = 1 + sceneProgress * 0.12;
       } else if (motion === 'zoom_out') {
-        zoom = 1.14 - progress * 0.10;
-      } else if (motion === 'pan_lr') {
+        zoom = 1.14 - sceneProgress * 0.10;
+      } else if (motion === 'pan_left') {
         zoom = 1.12;
-        panX = (progress - 0.5) * W * 0.09;
+        panX = (0.5 - sceneProgress) * W * 0.09;
+      } else if (motion === 'pan_right' || motion === 'pan_lr') {
+        zoom = 1.12;
+        panX = (sceneProgress - 0.5) * W * 0.09;
       } else if (motion === 'shake') {
         zoom = 1.06;
-        if (localTime < 0.45) {
-          panX = Math.sin(localTime * 55) * 9 * (1 - localTime / 0.45);
-          panY = Math.cos(localTime * 48) * 7 * (1 - localTime / 0.45);
+        if (sceneLocal < 0.45) {
+          panX = Math.sin(sceneLocal * 55) * 9 * (1 - sceneLocal / 0.45);
+          panY = Math.cos(sceneLocal * 48) * 7 * (1 - sceneLocal / 0.45);
         }
       }
       if (trans === 'zoom' && hit.index > 0 && localTime < 0.2) {
         zoom += (1 - localTime / 0.2) * 0.16;
       }
+
+      /* 🎯 강조 키워드 자동 줌인 (1.0x → 1.08x → 복귀) */
+      zoom *= punchInScale(seg, localTime);
 
       const isCardScene = seg.cardType === 'card' && seg.cardData;
 
@@ -3944,22 +4379,29 @@ ${clipMetaLines.join('\n')}
         ctx.filter = [lut === 'none' ? '' : lut, extraFilter || ''].filter(Boolean).join(' ') || 'none';
         if (maskShiftY) ctx.translate(0, maskShiftY);
         if (clip && clip.isDemo) {
-          drawDemoBackground(ctx, W, H, clip, zoom, localTime);
+          drawDemoBackground(ctx, W, H, clip, zoom, sceneLocal);
         } else if (clip && clip.isIdea && !(clip.imgEl && clip.imgEl.complete && clip.imgEl.naturalWidth)) {
           // AI 그림이 없거나 실패한 아이디어 컷 → 내장 모션 그래픽
-          drawIdeaCanvasArt(ctx, W, H, seg, clip, zoom, panX, panY, localTime, hit.index);
+          drawIdeaCanvasArt(ctx, W, H, seg, clip, zoom, panX, panY, sceneLocal, hit.index);
         } else if (clip && clip.isImage && clip.imgEl && clip.imgEl.complete && clip.imgEl.naturalWidth) {
           // 사진 컷 — 켄번스(미세 줌인 + 좌우 패닝) 또는 컷별 카메라 모션
           const iw = clip.imgEl.naturalWidth || clip.width || 1080;
           const ih = clip.imgEl.naturalHeight || clip.height || 1920;
-          const imgPan = motion ? panX : (useZoom ? (progress - 0.5) * W * 0.035 : 0);
+          const imgPan = motion ? panX : (useZoom ? (sceneProgress - 0.5) * W * 0.035 : 0);
           drawCoverFrame(ctx, clip.imgEl, iw, ih, seg, W, H, zoom, imgPan, panY);
         } else if (clip && clip.videoEl && clip.videoEl.readyState >= 2) {
           const v = clip.videoEl;
           const speed = Number(seg.speed) || 1.0;
-          const targetVTime = seg.startSec + localTime * speed;
-          if (!state.isPlaying && Math.abs(v.currentTime - targetVTime) > 0.15) {
-            v.currentTime = Math.min(clip.duration - 0.05, targetVTime);
+          const targetVTime = seg.startSec + sceneLocal * speed;
+          if (frozen) {
+            try { v.pause(); } catch (_) {}
+            if (Math.abs(v.currentTime - targetVTime) > 0.04) v.currentTime = Math.min(clip.duration - 0.05, targetVTime);
+          } else {
+            if (!state.isPlaying && Math.abs(v.currentTime - targetVTime) > 0.15) {
+              v.currentTime = Math.min(clip.duration - 0.05, targetVTime);
+            } else if (state.isPlaying && v.paused) {
+              v.play().catch(() => {});
+            }
           }
 
           const vw = v.videoWidth || 1080;
@@ -4010,6 +4452,8 @@ ${clipMetaLines.join('\n')}
           ? `rgba(255, 255, 255, ${(alpha * 0.85).toFixed(2)})`
           : `rgba(9, 13, 22, ${(alpha * 0.9).toFixed(2)})`;
         ctx.fillRect(0, 0, W, H);
+      } else if (trans === 'glitch' && hit.index > 0 && localTime < 0.26) {
+        drawGlitchOverlay(ctx, canvas, W, H, localTime);
       }
 
       // Bottom gradient vignette for caption legibility
@@ -4023,7 +4467,17 @@ ${clipMetaLines.join('\n')}
       if (state.mode === 'idea') drawParticles(ctx, W, H, timeSec);
 
       drawViralOverlay(ctx, W, H, seg);
-      drawTopTitleBanner(ctx, W);
+
+      // 🎬 시네마 레터박스 (상하 검은 띠) — 타이틀·자막보다 먼저 깔아 글자가 띠 위에 놓인다
+      const lbBox = document.getElementById('toggleLetterbox');
+      if (lbBox && lbBox.checked) {
+        const barH = Math.round(H * 0.09);
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(0, 0, W, barH);
+        ctx.fillRect(0, H - barH, W, barH);
+      }
+
+      drawTopTitleBanner(ctx, W, H);
       drawWordHighlightCaption(ctx, W, H, seg, localTime, progress);
       drawWatermark(ctx, W, H);
       drawSubscribeEndcard(ctx, W, H, timeSec);
@@ -4031,11 +4485,14 @@ ${clipMetaLines.join('\n')}
       drawBeatPulse(ctx, W, H);
       drawMascot(ctx, W, H, localTime);
 
-      // Top progress bar inside preview
-      ctx.fillStyle = 'rgba(255,255,255,0.22)';
-      ctx.fillRect(18, 16, W - 36, 4);
-      ctx.fillStyle = '#3B82F6';
-      ctx.fillRect(18, 16, (W - 36) * (total > 0 ? timeSec / total : 0), 4);
+      // 🆕 상단 진행 바 (0→100%) — 토글로 켜고 끕니다
+      const pbBox = document.getElementById('toggleProgressBar');
+      if (!pbBox || pbBox.checked) {
+        ctx.fillStyle = 'rgba(255,255,255,0.22)';
+        ctx.fillRect(18, 8, W - 36, 5);
+        ctx.fillStyle = brandAccentColor() || '#3B82F6';
+        ctx.fillRect(18, 8, (W - 36) * (total > 0 ? Math.min(1, timeSec / total) : 0), 5);
+      }
     }
 
     // =========================================================================
@@ -4091,7 +4548,11 @@ ${clipMetaLines.join('\n')}
           state.selectedSegmentId = hit.seg.id;
           highlightSelectedSegment();
 
-          if (isCutChange) playTransitionSfx(destNode);
+          if (isCutChange) {
+            const cutSfx = hit.seg && hit.seg.sfx && hit.seg.sfx !== 'inherit' ? hit.seg.sfx : '';
+            if (cutSfx) playSfxKind(cutSfx, destNode);
+            else playTransitionSfx(destNode);
+          }
 
           const clip = state.clips.find((c) => c.id === hit.seg.clipId);
           state.clips.forEach((c) => {
@@ -4579,6 +5040,12 @@ ${clipMetaLines.join('\n')}
         const rateOpts = [['', '전역'], ['1', '1.0x'], ['1.1', '1.1x'], ['1.15', '1.15x'], ['1.2', '1.2x'], ['1.25', '1.25x'], ['1.3', '1.3x']]
           .map(([v, l]) => `<option value="${v}" ${String(rateSel) === v ? 'selected' : ''}>${l}</option>`).join('');
         const outVal = segOutSec(seg);
+        /* 배속 — 기본 4단계(1.0/1.15/1.25/1.5) + 기존 프로젝트 값은 유지 */
+        const speedVal = Number(seg.speed) || 1;
+        const speedBase = [1.0, 1.15, 1.25, 1.5];
+        const speedList = speedBase.indexOf(speedVal) >= 0 ? speedBase : speedBase.concat([speedVal]).sort((a, b) => a - b);
+        const speedOpts = speedList.map((v) =>
+          `<option value="${v}" ${Math.abs(speedVal - v) < 0.001 ? 'selected' : ''}>${Number.isInteger(v) ? v.toFixed(1) : String(v)}x</option>`).join('');
 
         return `
           <div data-seg-card="${seg.id}" class="rounded-xl bg-slate-900/80 border border-slate-800 p-3 space-y-2 transition ${seg.id === state.selectedSegmentId ? 'seg-active' : ''}">
@@ -4617,11 +5084,7 @@ ${clipMetaLines.join('\n')}
               <div class="col-span-3">
                 <label class="block text-[10px] text-slate-400 mb-0.5">배속</label>
                 <select data-field="speed" data-id="${seg.id}" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-1 py-1 text-[11px] font-mono text-slate-200">
-                  <option value="0.8" ${seg.speed === 0.8 ? 'selected' : ''}>0.8x</option>
-                  <option value="1" ${seg.speed === 1 ? 'selected' : ''}>1.0x</option>
-                  <option value="1.1" ${seg.speed === 1.1 ? 'selected' : ''}>1.1x</option>
-                  <option value="1.2" ${seg.speed === 1.2 ? 'selected' : ''}>1.2x</option>
-                  <option value="1.5" ${seg.speed === 1.5 ? 'selected' : ''}>1.5x</option>
+                  ${speedOpts}
                 </select>
               </div>
               <div class="col-span-4">
@@ -4636,6 +5099,32 @@ ${clipMetaLines.join('\n')}
                   <option value="right" ${cropXValue(seg) === 100 ? 'selected' : ''}>오른쪽</option>
                   <option value="custom" ${seg.cropFocus === 'custom' ? 'selected' : ''}>직접</option>
                 </select>
+              </div>
+            </div>
+
+            <!-- ⏸ 순간 정지 + 🔊 컷별 효과음 -->
+            <div class="grid grid-cols-12 gap-1.5 items-end">
+              <div class="col-span-5">
+                <label class="flex items-center gap-1.5 text-[10.5px] text-slate-300 cursor-pointer rounded-lg bg-slate-950/60 border border-slate-800 px-2 py-1.5" title="결정적 순간을 1초 같은 프레임으로 멈춰 강조합니다">
+                  <input type="checkbox" data-field="freeze" data-id="${seg.id}" ${seg.freeze ? 'checked' : ''} class="rounded border-slate-600 bg-slate-900 text-blue-500" />
+                  <span>⏸ 1초 정지</span>
+                </label>
+              </div>
+              <div class="col-span-7">
+                <label class="block text-[10px] text-slate-400 mb-0.5">컷 효과음</label>
+                <div class="flex items-center gap-1">
+                  <select data-field="sfx" data-id="${seg.id}" class="flex-1 min-w-0 rounded-lg bg-slate-950 border border-slate-700 px-1 py-1 text-[10.5px] text-slate-200">
+                    <option value="inherit" ${(!seg.sfx || seg.sfx === 'inherit') ? 'selected' : ''}>전체 따름</option>
+                    <option value="none" ${seg.sfx === 'none' ? 'selected' : ''}>없음</option>
+                    <option value="heartbeat" ${seg.sfx === 'heartbeat' ? 'selected' : ''}>심장박동</option>
+                    <option value="glitch" ${seg.sfx === 'glitch' ? 'selected' : ''}>글리치</option>
+                    <option value="shutter" ${seg.sfx === 'shutter' ? 'selected' : ''}>셔터</option>
+                    <option value="riser" ${seg.sfx === 'riser' ? 'selected' : ''}>라이저</option>
+                    <option value="pop" ${seg.sfx === 'pop' ? 'selected' : ''}>팝</option>
+                    <option value="swoosh" ${seg.sfx === 'swoosh' ? 'selected' : ''}>스우시</option>
+                  </select>
+                  <button type="button" data-sfx-preview data-id="${seg.id}" class="px-1.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 text-[10px] shrink-0" title="이 컷 효과음 미리듣기">▶</button>
+                </div>
               </div>
             </div>
 
@@ -4728,6 +5217,11 @@ ${clipMetaLines.join('\n')}
             seg[field] = Math.max(field === 'durationSec' ? 0.5 : 0, Number(el.value) || (field === 'speed' ? 1 : 0));
             document.getElementById('totalDurationBadge').textContent = `총 ${getTotalDuration().toFixed(1)}초`;
             renderVisualTracks();
+          } else if (field === 'freeze') {
+            seg.freeze = !!el.checked;
+            showToast(seg.freeze ? '⏸ 컷 ' + (state.segments.indexOf(seg) + 1) + ' — 결정적 순간 1초 정지 (프리뷰·녹화 반영)' : '순간 정지 해제', 'info');
+          } else if (field === 'sfx') {
+            seg.sfx = el.value;
           } else if (field === 'origAudio') {
             seg.muteOrig = !el.checked;
             const oc = state.clips.find((c) => c.id === seg.clipId);
@@ -4785,6 +5279,15 @@ ${clipMetaLines.join('\n')}
         });
       });
 
+      container.querySelectorAll('[data-sfx-preview]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const seg = state.segments.find((s) => s.id === btn.getAttribute('data-id'));
+          const kind = seg && seg.sfx && seg.sfx !== 'inherit' ? seg.sfx : (valOf('sfxSelect') || 'none');
+          playSfxKind(kind, null);
+          showToast('🔊 ' + (SFX_LABEL[kind] || kind) + ' 미리듣기', 'info');
+        });
+      });
+
       container.querySelectorAll('[data-action]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const action = btn.getAttribute('data-action');
@@ -4836,11 +5339,65 @@ ${clipMetaLines.join('\n')}
       cinematic: 'Photorealistic cinematic film still, 35mm lens, shallow depth of field, dramatic lighting, vertical 9:16 composition, no text',
       anime: 'Warm Studio Ghibli inspired anime art style, painterly background, soft sunlight, expressive mood, vertical 9:16 composition, no text',
       noir: 'Dark mystery neo-noir aesthetic, high contrast shadows, moody neon rim light, vertical 9:16 composition, no text',
+      photo8k: 'Ultra sharp 8K editorial photograph, natural skin texture, realistic lighting, shallow depth of field, vertical 9:16 composition, no text',
+      cyberpunk: 'Neon cyberpunk scene, magenta and cyan neon glow, rain-slick reflections, futuristic city, vertical 9:16 composition, no text',
+      oilpainting: 'Classical oil painting, visible brush strokes, chiaroscuro lighting, museum masterpiece tone, vertical 9:16 composition, no text',
+      infographic: 'Minimal flat infographic illustration, bold geometric shapes, clean negative space, limited accent colors, vertical 9:16 composition, no text',
+      pixel: 'Retro 16-bit pixel art, limited palette, dithering, arcade game look, vertical 9:16 composition, no text',
+      watercolor: 'Soft watercolor storybook illustration, gentle washes, paper texture, warm fairy-tale mood, vertical 9:16 composition, no text',
+    };
+    const IDEA_STYLE_LABEL = {
+      webtoon: '한국 웹툰 일러스트', cinematic: '시네마틱 3D 실사', anime: '감성 지브리풍 애니', noir: '다크 미스터리 느와르',
+      photo8k: '8K 실사 포토', cyberpunk: '네온 사이버펑크', oilpainting: '유화·고전 명화', infographic: '미니멀 인포그래픽',
+      pixel: '픽셀·레트로', watercolor: '수채화·동화 일러스트',
     };
     const IDEA_VOICE_LABEL = { A: 'A · 여성(질문)', B: 'B · 남성(전문가)' };
     const IDEA_SERIES_KEY = 'shorts_idea_series_v1';
     const IDEA_PROJECT_KEY = 'shorts_idea_projects_v1';
-    const IDEA_CAMERA_LABEL = { zoom_in: '줌인', zoom_out: '줌아웃', pan_lr: '좌우 패닝', shake: '임팩트 흔들림' };
+    const IDEA_CAMERA_LABEL = {
+      zoom_in: '줌인', zoom_out: '줌아웃', pan_left: '좌 패닝', pan_right: '우 패닝',
+      pan_lr: '좌우 패닝', shake: '충격 흔들림',
+    };
+    /* 컷 카드 드롭다운에 노출하는 카메라 무빙 5종 */
+    const IDEA_CAMERA_KEYS = ['zoom_in', 'zoom_out', 'pan_left', 'pan_right', 'shake'];
+
+    /* 장르 10종 — 라벨 · 서버 톤 키 · 생성 지시문 · 화풍/파티클/환경음/BGM 자동 연동 */
+    const IDEA_GENRE_LABEL = {
+      psychology: '심리·뇌과학 팩트', story: '흥미진진 썰·반전', history: '미스터리·역사 비화', finance: '재테크·생활 꿀팁',
+      horror: '공포·도시괴담', economy: '경제·증시 인사이트', truecrime: '사건·실화 다큐', motivation: '동기부여·명언',
+      science: '과학·우주 상식', health: '건강·생활 루틴',
+    };
+    /* 서버(idea_story)가 아는 톤 라벨은 4종 — 새 장르는 가장 가까운 톤으로 보내고,
+       세부 장르 지시는 아래 IDEA_GENRE_BRIEF 로 prompt 에 함께 넣는다. */
+    const IDEA_GENRE_SERVER = {
+      psychology: 'psychology', story: 'story', history: 'history', finance: 'finance',
+      horror: 'story', economy: 'finance', truecrime: 'history', motivation: 'psychology',
+      science: 'psychology', health: 'finance',
+    };
+    const IDEA_GENRE_BRIEF = {
+      psychology: '일상의 익숙한 행동을 뇌과학·심리 실험으로 설명하고 "왜 그런지"를 짚어 준다. 단정적 연구 수치를 지어내지 않는다.',
+      story: '친구에게 이야기하듯 사건을 풀어가고, 중반에 한 번 크게 뒤집는 반전을 둔다.',
+      history: '구체적 연도·장소·인물을 앞세운 실제 역사·미스터리 비화. 확인되지 않은 기록은 "전해진다"로 표현한다.',
+      finance: '생활 속 돈 관리·소비 판단을 실전 예시로 알려 준다. 수익률·금액을 확정적으로 말하지 않는다.',
+      horror: '서늘한 1인칭 증언체. 소리·온도·냄새 같은 감각 묘사로 불안을 쌓고, 마지막 한 줄에서 소름 돋는 반전을 남긴다.',
+      economy: '증시·환율·금리 같은 경제 흐름을 "그래서 내 돈은 어떻게 되나" 관점으로 풀어 준다. 실시간 수치를 단정하지 않는다.',
+      truecrime: '실화 다큐 톤. 시간·장소·행동을 차분히 재구성하고 감정 과장 없이 사실의 무게로 끌고 간다. 피해자·미확인 사실을 함부로 단정하지 않는다.',
+      motivation: '짧고 단호한 명언체. 추상어 대신 오늘 바로 할 수 있는 한 가지 행동으로 끝맺는다. 과장된 성공담은 쓰지 않는다.',
+      science: '우주·물리·생물 상식을 "이게 사실이었다고?" 하는 규모감으로 보여 준다. 비유 하나로 핵심을 잡아 준다.',
+      health: '수면·식사·자세 같은 생활 루틴을 아침부터 밤까지 시간 순서로 알려 준다. 의학적 진단·치료 효과를 보장하지 않는다.',
+    };
+    const GENRE_PRESETS = {
+      psychology: { style: 'webtoon', particle: 'dust', ambience: 'cafe', bgm: 'chill' },
+      story: { style: 'anime', particle: 'grain', ambience: 'cafe', bgm: 'chill' },
+      history: { style: 'oilpainting', particle: 'grain', ambience: 'wind', bgm: 'tense' },
+      finance: { style: 'infographic', particle: 'none', ambience: 'city', bgm: 'upbeat' },
+      horror: { style: 'noir', particle: 'rain', ambience: 'rain', bgm: 'tense' },
+      economy: { style: 'cinematic', particle: 'none', ambience: 'city', bgm: 'upbeat' },
+      truecrime: { style: 'cinematic', particle: 'grain', ambience: 'city', bgm: 'tense' },
+      motivation: { style: 'photo8k', particle: 'dust', ambience: 'wind', bgm: 'chill' },
+      science: { style: 'cyberpunk', particle: 'dust', ambience: 'wind', bgm: 'chill' },
+      health: { style: 'watercolor', particle: 'snow', ambience: 'cafe', bgm: 'chill' },
+    };
 
     function ideaLangIcon(msg) { return msg; }
 
@@ -4897,6 +5454,194 @@ ${clipMetaLines.join('\n')}
     function ideaEstimateDur(text) {
       const n = String(text || '').replace(/\s+/g, '').length;
       return Number(Math.max(2.0, Math.min(7.0, n / 5.0 + 0.5)).toFixed(1));
+    }
+
+    /* ---------- 🧭 3단계 진행 바 · 장르 연동 · 탈 AI 말투 ---------- */
+    function renderIdeaSteps() {
+      const card = document.getElementById('ideaStepCard');
+      const total = state.segments.length;
+      const visualReady = state.segments.filter((s) => s.visualStatus === 'ready' || s.visualStatus === 'card' || s.visualStatus === 'canvas').length;
+      const ttsReady = state.segments.filter((s) => s.ttsStatus === 'ready' || s.ttsStatus === 'webspeech').length;
+      const step1 = total > 0;
+      const step2 = total > 0 && (visualReady + ttsReady) > 0;
+      const step3 = total > 0 && visualReady === total && ttsReady === total;
+      const nodes = document.querySelectorAll('.idea-step');
+      nodes.forEach((n) => {
+        const i = Number(n.getAttribute('data-step'));
+        const done = i === 1 ? step1 : i === 2 ? step2 : step3;
+        const active = !done && ((i === 1) || (i === 2 && step1) || (i === 3 && visualReady === total && ttsReady < total));
+        n.classList.toggle('is-done', done);
+        n.classList.toggle('is-active', active);
+      });
+      const n1 = document.getElementById('ideaStepNote1');
+      const n2 = document.getElementById('ideaStepNote2');
+      const n3 = document.getElementById('ideaStepNote3');
+      if (n1) n1.textContent = step1 ? total + '컷 대본 완료' : '아이디어 → 5컷';
+      if (n2) n2.textContent = total ? '그림 ' + visualReady + '/' + total + ' · 성우 ' + ttsReady + '/' + total : '그림·성우';
+      if (n3) n3.textContent = step3 ? '내보내기 가능' : '내보내기';
+      const st = document.getElementById('ideaStepStatus');
+      if (st) {
+        st.textContent = step3
+          ? '3. 렌더링 — [내보내기]를 누르면 됩니다'
+          : step1
+            ? (visualReady === total && ttsReady === total ? '3. 렌더링' : '2. 이미지·음성 — 그림·성우를 채우세요')
+            : '1. 기획부터';
+      }
+      const bar = document.getElementById('ideaStepBar');
+      if (bar) {
+        const p2 = total ? (visualReady + ttsReady) / (2 * total) : 0;
+        const pct = ((step1 ? 1 : 0) + p2 + (step3 ? 1 : 0)) / 3 * 100;
+        bar.style.width = Math.max(2, Math.min(100, pct)).toFixed(1) + '%';
+      }
+    }
+
+    /* 장르를 고르면 어울리는 화풍·파티클·환경음·BGM을 자동으로 맞춘다 */
+    function applyGenrePreset(genreKey) {
+      const p = GENRE_PRESETS[genreKey];
+      if (!p) return;
+      setSel('ideaArtStyleSelect', p.style);
+      setSel('ideaParticleSelect', p.particle);
+      setSel('ideaBgmSelect', p.bgm);
+      state.idea.particle = p.particle;
+      state.settings.ambience = p.ambience;
+      pushIdeaToShared();
+      renderAmbienceChips();
+      saveSettings();
+      renderPreviewFrame(state.currentTime);
+      saveProjectAutosave();
+      showToast('🎬 ' + (IDEA_GENRE_LABEL[genreKey] || genreKey) + ' — 어울리는 화풍·파티클·환경음·BGM을 맞췄습니다. 직접 바꿔도 됩니다.', 'info');
+    }
+
+    /* AI 생성 지시문 — 서버 톤 라벨에 없는 새 장르·말투 지시를 함께 넣는다 */
+    function ideaToneBrief(genreKey, opts) {
+      const o = opts || {};
+      const lines = ['[작성 지침 — 아래는 내용이 아니라 글쓰기 지시입니다]'];
+      lines.push('장르: ' + (IDEA_GENRE_LABEL[genreKey] || genreKey) + ' — ' + (IDEA_GENRE_BRIEF[genreKey] || ''));
+      if (o.antiAi) {
+        lines.push('말투: AI 티 나는 표현(결론적으로, 다음과 같습니다, "~라는 사실 알고 계셨나요", "여러분" 남발)을 쓰지 말고, 사람이 옆에서 말하듯 자연스러운 구어체로 쓴다.');
+      }
+      if (o.toneSample) {
+        lines.push('내 말투 샘플(문장 끝맺음·호흡·단어 선택을 닮게): "' + String(o.toneSample).slice(0, 220) + '"');
+      }
+      return lines.join('\n');
+    }
+
+    /* 탈 AI 말투 — 생성된 대본을 한 번 더 사람 말투로 다듬는 국소 치환 */
+    const AI_CLICHE_RULES = [
+      [/결론적으로,?\s*/g, ''],
+      [/다음과 같습니다\.?/g, '이래요.'],
+      [/라는 사실,?\s*알고 계셨나요\?/g, '는 거 알고 있었어요?'],
+      [/여러분,?\s*/g, ''],
+      [/지금부터\s*/g, ''],
+      [/이는\s*/g, '이건 '],
+      [/\s{2,}/g, ' '],
+    ];
+    function deAiPolish(text) {
+      let t = String(text || '');
+      AI_CLICHE_RULES.forEach(([re, to]) => { t = t.replace(re, to); });
+      return t.replace(/^[,·\s]+/, '').trim();
+    }
+    function applyAntiAiToStory(story) {
+      if (!story || !Array.isArray(story.scenes)) return;
+      story.scenes.forEach((sc) => {
+        if (sc.narration) sc.narration = deAiPolish(sc.narration);
+        if (sc.subtitle) sc.subtitle = deAiPolish(sc.subtitle);
+      });
+      if (story.arc) {
+        Object.keys(story.arc).forEach((k) => {
+          if (typeof story.arc[k] === 'string') story.arc[k] = deAiPolish(story.arc[k]);
+        });
+      }
+      if (typeof story.title === 'string') story.title = deAiPolish(story.title);
+    }
+
+    /* ---------- 🖼️ Pollinations 직접 연결 — turbo·병렬 동시 생성 ---------- */
+    function ideaDirectImageUrl(prompt, style, seed, model) {
+      const full = style ? prompt + ', ' + style : prompt;
+      return 'https://image.pollinations.ai/prompt/' + encodeURIComponent(full) +
+        '?width=540&height=960&seed=' + Math.max(1, Math.trunc(seed) || 4200) +
+        '&nologo=true&enhance=false&model=' + encodeURIComponent(model || 'flux');
+    }
+
+    function ideaImageModelValue() {
+      const el = document.getElementById('ideaImageModel');
+      return el && el.value ? el.value : 'flux';
+    }
+
+    async function ideaGenerateVisualDirect(seg, opts) {
+      const o = opts || {};
+      const clip = ideaClipFor(seg);
+      const styleKey = valOf('ideaArtStyleSelect') || 'webtoon';
+      const character = (document.getElementById('ideaCharacterInput').value || '').trim();
+      let prompt = String(o.prompt || seg.visualPrompt || seg.subtitle || '').trim();
+      if (character) prompt += ', ' + character;
+      if (o.extraPrompt) prompt += '. Additional direction: ' + o.extraPrompt;
+      if (!prompt) prompt = String(seg.narration || 'cinematic scene').slice(0, 500);
+      const seed = (state.idea.seed || 4200) + state.segments.indexOf(seg) * 17 + (o.reseed ? Math.floor(Math.random() * 997) : 0);
+      const model = o.model || ideaImageModelValue();
+      seg.visualStatus = 'loading';
+      seg.visualEngine = 'pollinations-' + model;
+      renderIdeaScenes();
+      const url = ideaDirectImageUrl(prompt, IDEA_STYLE_PROMPT[styleKey] || '', seed, model);
+      try {
+        const img = await ideaLoadImage(url);
+        clip.imgEl = img;
+        clip.isImage = true;
+        seg.imageUrl = url;
+        seg.visualStatus = 'ready';
+        return true;
+      } catch (_) {
+        seg.visualStatus = 'idle';
+        return false;
+      }
+    }
+
+    /* 내 사진·클립을 이 컷만 교체 */
+    async function ideaReplaceCutMedia(seg, file) {
+      if (!seg || !file) return;
+      const clip = ideaClipFor(seg);
+      const url = URL.createObjectURL(file);
+      if (file.type.startsWith('image/')) {
+        const img = new Image();
+        img.decoding = 'sync';
+        img.src = url;
+        await new Promise((res2) => { img.onload = () => res2(); img.onerror = () => res2(); });
+        clip.imgEl = img;
+        clip.videoEl = null;
+        clip.isImage = true;
+        clip.isIdea = false;
+        clip.width = img.naturalWidth || 1080;
+        clip.height = img.naturalHeight || 1920;
+        clip.duration = 5;
+        seg.imageUrl = url;
+        seg.visualStatus = 'ready';
+        seg.visualEngine = 'user';
+        seg.cardType = 'image';
+      } else {
+        const v = document.createElement('video');
+        v.src = url;
+        v.muted = true;
+        v.playsInline = true;
+        v.preload = 'auto';
+        await new Promise((res2) => { v.onloadedmetadata = () => res2(); v.onerror = () => res2(); });
+        clip.videoEl = v;
+        clip.imgEl = null;
+        clip.isImage = false;
+        clip.isIdea = false;
+        clip.width = v.videoWidth || 1080;
+        clip.height = v.videoHeight || 1920;
+        clip.duration = isFinite(v.duration) && v.duration > 0 ? v.duration : 5;
+        clip.name = file.name;
+        seg.imageUrl = null;
+        seg.visualStatus = 'ready';
+        seg.visualEngine = 'user';
+        seg.startSec = 0;
+        seg.durationSec = Math.min(4, Math.max(1.5, Number((clip.duration / (Number(seg.speed) || 1)).toFixed(1))));
+      }
+      renderIdeaScenes();
+      renderPreviewFrame(state.currentTime);
+      saveProjectAutosave();
+      showToast('📷 이 컷을 내 ' + (file.type.startsWith('image/') ? '사진' : '클립') + '으로 교체했습니다.', 'success');
     }
 
     /* ---------- 모드 탭 ---------- */
@@ -4993,7 +5738,7 @@ ${clipMetaLines.join('\n')}
       ideaSetStatus('조회수가 나오는 주제 3안을 찾고 있습니다…', 'busy');
       try {
         const json = await ideaApi('idea_topics', {
-          genre: valOf('ideaGenreSelect'),
+          genre: IDEA_GENRE_SERVER[valOf('ideaGenreSelect')] || 'psychology',
           keyword: (document.getElementById('ideaInput').value || '').trim(),
         });
         if (!json.ok) {
@@ -5087,15 +5832,23 @@ ${clipMetaLines.join('\n')}
         btn.innerHTML = '<span>…</span><span>아이디어 분석 · 스토리보드 작성 중</span>';
       }
       ideaSetStatus('Gemini가 5컷 대본·자막·그림 프롬프트를 쓰고 있습니다…', 'busy');
+      const genreKey = valOf('ideaGenreSelect') || 'psychology';
+      const antiAi = !!(document.getElementById('ideaAntiAi') || {}).checked;
+      const toneSampleEl = document.getElementById('ideaToneSample');
+      const toneSample = toneSampleEl ? (toneSampleEl.value || '').trim().slice(0, 220) : '';
+      const brief = ideaToneBrief(genreKey, { antiAi, toneSample });
       try {
         const json = await ideaApi('idea_story', {
-          idea,
+          idea: brief ? (idea + '\n\n' + brief) : idea,
           sourceText: state.idea.sourceText || '',
-          genre: valOf('ideaGenreSelect'),
+          genre: IDEA_GENRE_SERVER[genreKey] || 'psychology',
+          genreLabel: IDEA_GENRE_LABEL[genreKey] || '',
           artStyle: valOf('ideaArtStyleSelect'),
           character: (document.getElementById('ideaCharacterInput').value || '').trim(),
           dialogue: !!document.getElementById('ideaDialogueToggle').checked,
           loop: !!document.getElementById('ideaLoopToggle').checked,
+          antiAi,
+          toneSample,
         });
         if (!json.ok) {
           // AI 실패 — 기본 4컷 템플릿으로도 화면이 비지 않게 한다(정직하게 알린다)
@@ -5106,6 +5859,7 @@ ${clipMetaLines.join('\n')}
           showToast(why + ' 기본 템플릿으로 대신 만들었습니다.', 'warn');
           return;
         }
+        if (antiAi) applyAntiAiToStory(json.story);
         applyIdeaStory(json.story);
         ideaSetStatus(json.story.scenes.length + '컷 스토리보드를 만들었습니다. 이제 [2. 그림 생성]을 누르세요.', 'ok');
         showToast(json.story.scenes.length + '컷 스토리보드 완성 — 2번 그림 생성을 눌러 주세요.', 'success');
@@ -5262,6 +6016,11 @@ ${clipMetaLines.join('\n')}
         seg.visualEngine = 'canvas_art';
         return;
       }
+      // ⚡ 병렬 모드에서 직접 뽑기를 먼저 시도하고, 막히면 서버 순차로 내려온다
+      if (engine === 'pollinations' && o.preferDirect) {
+        const ok = await ideaGenerateVisualDirect(seg, o);
+        if (ok) return true;
+      }
       const styleKey = valOf('ideaArtStyleSelect') || 'webtoon';
       const character = (document.getElementById('ideaCharacterInput').value || '').trim();
       let prompt = String(o.prompt || seg.visualPrompt || seg.subtitle || '').trim();
@@ -5280,6 +6039,7 @@ ${clipMetaLines.join('\n')}
         width: 540,
         height: 960,
         seed,
+        model: ideaImageModelValue(),
       };
       await ideaWaitForImageSlot((t) => ideaSetStatus('무료 이미지 서버는 45초에 1장 — 다음 컷까지 ' + t + '초…', 'busy'));
       state.idea.lastImageAt = Date.now();
@@ -5334,35 +6094,69 @@ ${clipMetaLines.join('\n')}
       let made = 0;
       let failed = 0;
       const list = state.segments.slice();
-      const pending = list.filter((s) => !(s.cardType === 'card' && s.cardData)).length;
-      if (pending > 1) {
-        const mins = Math.ceil(((pending - 1) * IDEA_IMG_GAP_MS) / 60000);
-        ideaSetStatus('무료 엔진은 45초에 1장입니다 — ' + pending + '컷이면 약 ' + mins + '분 걸립니다. (내 Gemini 키를 쓰면 더 빠릅니다)', 'busy');
-      }
-      for (let i = 0; i < list.length; i++) {
-        const seg = list[i];
-        if (seg.cardType === 'card' && seg.cardData) {
-          seg.visualStatus = 'card';
+      const pendingList = list.filter((s) => !(s.cardType === 'card' && s.cardData));
+      const pending = pendingList.length;
+      const parallelBox = document.getElementById('ideaTurboParallel');
+      const useParallel = !!(parallelBox && parallelBox.checked) && (state.idea.engine || 'pollinations') === 'pollinations';
+
+      if (useParallel) {
+        /* ⚡ turbo 병렬 — 여러 컷을 동시에 직접 뽑고, 실패한 컷만 서버 순차로 폴백 */
+        list.forEach((s) => { if (s.cardType === 'card' && s.cardData) s.visualStatus = 'card'; });
+        ideaSetStatus('⚡ ' + ideaImageModelValue() + ' 병렬 동시 생성 — ' + pending + '컷을 한꺼번에 뽑습니다…', 'busy');
+        const queue = pendingList.slice();
+        let done = 0;
+        const worker = async () => {
+          while (queue.length) {
+            const seg = queue.shift();
+            const idxNum = list.indexOf(seg) + 1;
+            if (btn) btn.innerHTML = '<span>⚡</span><span>' + done + ' / ' + pending + ' 완료</span>';
+            let ok = false;
+            try {
+              ok = await ideaGenerateVisualDirect(seg, {});
+              if (!ok) ok = await ideaGenerateVisual(seg, { quiet: true });
+            } catch (err) {
+              console.error(err);
+              seg.visualStatus = 'failed';
+            }
+            if (ok) made++; else failed++;
+            done++;
+            renderIdeaScenes();
+            renderPreviewFrame(state.currentTime);
+            ideaSetStatus('⚡ 병렬 생성 ' + done + ' / ' + pending + ' — 컷 ' + idxNum + (ok ? ' 완료' : ' 실패(모션그래픽 대체)'), 'busy');
+          }
+        };
+        await Promise.all([worker(), worker(), worker()]);
+      } else {
+        if (pending > 1) {
+          const mins = Math.ceil(((pending - 1) * IDEA_IMG_GAP_MS) / 60000);
+          ideaSetStatus('무료 엔진은 45초에 1장입니다 — ' + pending + '컷이면 약 ' + mins + '분 걸립니다. (내 Gemini 키를 쓰면 더 빠릅니다)', 'busy');
+        }
+        for (let i = 0; i < list.length; i++) {
+          const seg = list[i];
+          if (seg.cardType === 'card' && seg.cardData) {
+            seg.visualStatus = 'card';
+            renderIdeaScenes();
+            continue;
+          }
+          ideaSetStatus('컷 ' + (i + 1) + ' / ' + list.length + ' 그림을 그리고 있습니다…', 'busy');
+          if (btn) btn.innerHTML = '<span>…</span><span>' + (i + 1) + ' / ' + list.length + ' 그림 생성 중</span>';
+          try {
+            const ok = await ideaGenerateVisual(seg, { quiet: true });
+            if (ok) made++; else failed++;
+          } catch (err) {
+            console.error(err);
+            seg.visualStatus = 'failed';
+            failed++;
+          }
           renderIdeaScenes();
-          continue;
+          renderPreviewFrame(state.currentTime);
         }
-        ideaSetStatus('컷 ' + (i + 1) + ' / ' + list.length + ' 그림을 그리고 있습니다…', 'busy');
-        if (btn) btn.innerHTML = '<span>…</span><span>' + (i + 1) + ' / ' + list.length + ' 그림 생성 중</span>';
-        try {
-          const ok = await ideaGenerateVisual(seg, { quiet: true });
-          if (ok) made++; else failed++;
-        } catch (err) {
-          console.error(err);
-          seg.visualStatus = 'failed';
-          failed++;
-        }
-        renderIdeaScenes();
-        renderPreviewFrame(state.currentTime);
       }
       if (btn) { btn.disabled = false; btn.innerHTML = orig; }
       const msg = '컷 그림 ' + made + '장 완성' + (failed ? ' · ' + failed + '장은 실패(모션그래픽 대체)' : '') + ' — 이제 3번 성우를 눌러 주세요.';
       ideaSetStatus(msg, failed ? 'error' : 'ok');
       showToast(msg, failed ? 'warn' : 'success');
+      renderIdeaScenes();
       saveProjectAutosave();
     }
 
@@ -5630,7 +6424,7 @@ ${clipMetaLines.join('\n')}
         idea: String((ideaInput && ideaInput.value) || '').slice(0, 400),
         title: state.ytMeta.title || '',
         hook: state.topHook || '',
-        genre: valOf('ideaGenreSelect'),
+        genre: IDEA_GENRE_SERVER[valOf('ideaGenreSelect')] || 'psychology',
         dialogue: !!(dlg && dlg.checked),
         totalSec: Number(getTotalDuration().toFixed(1)),
         bgm: valOf('ideaBgmSelect'),
@@ -5767,7 +6561,7 @@ ${clipMetaLines.join('\n')}
         const json = await ideaApi('idea_hooks', {
           idea: abIdeaSeed().slice(0, 300),
           title: state.ytMeta.title || '',
-          genre: valOf('ideaGenreSelect'),
+          genre: IDEA_GENRE_SERVER[valOf('ideaGenreSelect')] || 'psychology',
           dialogue: !!(dlg && dlg.checked),
           hook: state.topHook || '',
           scenes: state.segments.slice(0, 3).map((s, i) => ({ index: i + 1, subtitle: s.subtitle || '', narration: s.narration || '' })),
@@ -5976,6 +6770,7 @@ ${clipMetaLines.join('\n')}
       const badge = document.getElementById('ideaTotalBadge');
       if (badge) badge.textContent = '총 ' + getTotalDuration().toFixed(1) + '초 · ' + state.segments.length + '컷';
       const segs = state.segments;
+      renderIdeaSteps();
       if (!segs.length) {
         box.innerHTML = `<div class="text-center py-10 text-xs text-slate-500 leading-relaxed">왼쪽에 아이디어를 적고<br /><b class="text-amber-300">1. 스토리보드</b> → <b class="text-pink-300">2. 그림</b> → <b class="text-emerald-300">3. 성우</b> 순서로 누르면 5컷 쇼츠가 완성됩니다.</div>`;
         return;
@@ -5985,8 +6780,11 @@ ${clipMetaLines.join('\n')}
         const thumb = seg.imageUrl
           ? `<img class="idea-thumb" src="${seg.imageUrl}" alt="컷 ${idx + 1}" />`
           : `<div class="idea-thumb flex items-center justify-center" style="background:linear-gradient(135deg,${(seg.palette || ['#0f172a', '#1e3a8a'])[0]},${(seg.palette || ['#0f172a', '#1e3a8a'])[1]})"><span style="font-size:22px">${seg.cardType === 'card' ? '📊' : (seg.icon || '✨')}</span></div>`;
-        const camOpts = Object.keys(IDEA_CAMERA_LABEL).map((k) =>
-          `<option value="${k}" ${seg.cameraMotion === k ? 'selected' : ''}>${IDEA_CAMERA_LABEL[k]}</option>`).join('');
+        const camKeys = IDEA_CAMERA_KEYS.indexOf(seg.cameraMotion) >= 0
+          ? IDEA_CAMERA_KEYS
+          : IDEA_CAMERA_KEYS.concat([seg.cameraMotion || 'zoom_in']);
+        const camOpts = camKeys.map((k) =>
+          `<option value="${k}" ${seg.cameraMotion === k ? 'selected' : ''}>${IDEA_CAMERA_LABEL[k] || k}</option>`).join('');
         const spkOpts = ['A', 'B'].map((k) =>
           `<option value="${k}" ${seg.speaker === k ? 'selected' : ''}>${IDEA_VOICE_LABEL[k]}</option>`).join('');
         const tts = seg.ttsStatus === 'ready'
@@ -6039,6 +6837,11 @@ ${clipMetaLines.join('\n')}
             <div class="flex items-center gap-1 flex-wrap">
               <input type="text" data-idea-reprompt="${seg.id}" placeholder="수정 요청 (예: 더 밝게, 비 오는 밤)" class="flex-1 min-w-[110px] rounded-lg bg-slate-950 border border-slate-700 px-1.5 py-1 text-[10px] text-slate-200 placeholder-slate-500" />
               <button type="button" data-idea-action="redraw" data-id="${seg.id}" class="px-1.5 py-1 rounded bg-pink-600/25 hover:bg-pink-600/40 text-pink-200 text-[10px] font-semibold transition whitespace-nowrap">🎨 다시 그리기</button>
+              <button type="button" data-idea-action="reseed" data-id="${seg.id}" class="px-1.5 py-1 rounded bg-fuchsia-600/20 hover:bg-fuchsia-600/35 text-fuchsia-200 text-[10px] font-semibold transition whitespace-nowrap" title="같은 시드로 이 컷만 다시 뽑기 (인물·분위기 유지)">🎲 이 컷만 다시 뽑기</button>
+              <label class="px-1.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[10px] font-medium cursor-pointer whitespace-nowrap" title="이 컷만 내 사진·영상으로 교체">
+                📷 내 사진/클립
+                <input type="file" accept="image/*,video/*" data-idea-media="${seg.id}" class="hidden" />
+              </label>
               <button type="button" data-idea-action="tts" data-id="${seg.id}" class="px-1.5 py-1 rounded bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-300 text-[10px] font-medium transition">성우</button>
               <button type="button" data-idea-action="up" data-id="${seg.id}" class="px-1 py-1 rounded hover:bg-slate-800 text-slate-400" title="위로">↑</button>
               <button type="button" data-idea-action="down" data-id="${seg.id}" class="px-1 py-1 rounded hover:bg-slate-800 text-slate-400" title="아래로">↓</button>
@@ -6101,6 +6904,13 @@ ${clipMetaLines.join('\n')}
           const action = btn.getAttribute('data-idea-action');
           if (action === 'redraw') {
             await ideaRedrawCut(seg);
+          } else if (action === 'reseed') {
+            ideaSetStatus('시드를 유지한 채 이 컷만 다시 뽑습니다…', 'busy');
+            const ok = await ideaGenerateVisual(seg, { reseed: false, preferDirect: !!(document.getElementById('ideaTurboParallel') || {}).checked });
+            renderIdeaScenes();
+            renderPreviewFrame(state.currentTime);
+            saveProjectAutosave();
+            ideaSetStatus(ok ? '이 컷만 다시 뽑았습니다.' : '다시 뽑기에 실패했습니다.', ok ? 'ok' : 'error');
           } else if (action === 'tts') {
             await generateTtsForSegment(seg);
             renderIdeaScenes();
@@ -6131,10 +6941,19 @@ ${clipMetaLines.join('\n')}
         });
       });
 
+      box.querySelectorAll('[data-idea-media]').forEach((inp) => {
+        inp.addEventListener('change', async (e) => {
+          const id = inp.getAttribute('data-idea-media');
+          const seg = state.segments.find((s) => s.id === id);
+          const file = e.target.files && e.target.files[0];
+          inp.value = '';
+          if (seg && file) await ideaReplaceCutMedia(seg, file);
+        });
+      });
+
+      renderIdeaSteps();
       if (typeof lucide !== 'undefined') lucide.createIcons();
     }
-
-    /* ---------- 📌 시리즈 · 💾 프로젝트 저장 ---------- */
     function readJsonStore(key, fb) {
       try {
         const raw = localStorage.getItem(key);
@@ -6175,6 +6994,10 @@ ${clipMetaLines.join('\n')}
         autoTrim: state.idea.autoTrim,
         keywordSfx: state.idea.keywordSfx,
         loopPlay: !!document.getElementById('ideaLoopPlay').checked,
+        antiAi: !!(document.getElementById('ideaAntiAi') || {}).checked,
+        toneSample: (document.getElementById('ideaToneSample') || {}).value || '',
+        imageModel: ideaImageModelValue(),
+        turboParallel: !!(document.getElementById('ideaTurboParallel') || {}).checked,
       };
     }
 
@@ -6213,6 +7036,14 @@ ${clipMetaLines.join('\n')}
       if (ks && typeof cfg.keywordSfx === 'boolean') ks.checked = cfg.keywordSfx;
       const lpl = document.getElementById('ideaLoopPlay');
       if (lpl && typeof cfg.loopPlay === 'boolean') lpl.checked = cfg.loopPlay;
+      const aai = document.getElementById('ideaAntiAi');
+      if (aai && typeof cfg.antiAi === 'boolean') aai.checked = cfg.antiAi;
+      const ts = document.getElementById('ideaToneSample');
+      if (ts && typeof cfg.toneSample === 'string') ts.value = cfg.toneSample;
+      const im = document.getElementById('ideaImageModel');
+      if (im && cfg.imageModel) im.value = cfg.imageModel;
+      const tp = document.getElementById('ideaTurboParallel');
+      if (tp && typeof cfg.turboParallel === 'boolean') tp.checked = cfg.turboParallel;
       setSel('ideaEngineSelect', state.idea.engine);
       setSel('ideaParticleSelect', state.idea.particle);
       const seedLabel = document.getElementById('ideaSeedLabel');
@@ -6223,7 +7054,11 @@ ${clipMetaLines.join('\n')}
     /* ---------- 🎨 브랜드 킷 — 채널 색·폰트·자막·워터마크·환경음 저장/적용 ---------- */
     const BRAND_KIT_KEY = 'shorts_brand_kits_v1';
     const BRAND_FONT_LABEL = { sans: '노토 산스', black: '블랙 한 산스', serif: '나눔 명조' };
-    const BRAND_ART_LABEL = { webtoon: '웹툰', cinematic: '시네마', anime: '지브리', noir: '느와르' };
+    const BRAND_ART_LABEL = {
+      webtoon: '웹툰', cinematic: '시네마', anime: '지브리', noir: '느와르',
+      photo8k: '8K 실사', cyberpunk: '사이버펑크', oilpainting: '유화', infographic: '인포그래픽',
+      pixel: '픽셀', watercolor: '수채화',
+    };
 
     function readBrandKits() {
       const v = readJsonStore(BRAND_KIT_KEY, []);
@@ -6742,6 +7577,60 @@ ${clipMetaLines.join('\n')}
       if (idx < 0) return null;
       const ratio = (idx + 0.5) / words.length;
       return (Number(seg.durationSec) || 2) * ratio * 0.94;
+    }
+
+    /* 🎯 줌인이 들어갈 순간 — 강조 단어가 있으면 그 타이밍, 없으면 자막 중반부 */
+    function segEmphasisMoment(seg) {
+      const t = emphasisTimeInSeg(seg);
+      if (t != null) return t;
+      const d = Number(seg && seg.durationSec) || 0;
+      if (d < 0.9) return null;
+      if (!String((seg && seg.subtitle) || '').trim()) return null;
+      return d * 0.55;
+    }
+
+    /* 🎬 강조 키워드 자동 줌인 — 1.0x → 1.08x → 1.0x 부드럽게 */
+    function punchInScale(seg, localTime) {
+      const tgl = document.getElementById('togglePunchIn');
+      if (!tgl || !tgl.checked) return 1;
+      const center = segEmphasisMoment(seg);
+      if (center == null) return 1;
+      const half = 0.45;
+      const p = (localTime - (center - half)) / (half * 2);
+      if (p <= 0 || p >= 1) return 1;
+      return 1 + 0.08 * Math.sin(Math.PI * p);
+    }
+
+    /* ⏸ 순간 정지(Freeze) — 컷 안 결정적 순간 1초를 한 프레임으로 붙잡는다 */
+    function freezeWindow(seg) {
+      if (!seg || !seg.freeze) return null;
+      const total = Number(seg.durationSec) || 0;
+      if (total < 1.6) return null;
+      const center = segEmphasisMoment(seg);
+      const at = Math.max(0, Math.min(total - 1.0, (center == null ? total * 0.5 : center) - 0.15));
+      return { at, dur: Math.min(1.0, total - at) };
+    }
+
+    /* 🌈 글리치 전환 — 캔버스 가로 조각 어긋남 + RGB 분리 + 스캔라인 */
+    function drawGlitchOverlay(ctx, canvas, W, H, t) {
+      const k = Math.max(0, 1 - t / 0.26);
+      const slices = 7;
+      ctx.save();
+      for (let i = 0; i < slices; i++) {
+        const sy = Math.floor((i / slices) * H + ((i * 97) % 37));
+        const sh = Math.max(6, Math.floor((H / slices) * 0.55));
+        const dx = Math.round(Math.sin(t * 42 + i * 2.3) * 26 * k);
+        try { ctx.drawImage(canvas, 0, sy, W, sh, dx, sy, W, sh); } catch (_) {}
+      }
+      ctx.globalCompositeOperation = 'screen';
+      ctx.fillStyle = 'rgba(255,40,90,' + (0.18 * k).toFixed(3) + ')';
+      ctx.fillRect(-8 * k, 0, W, H);
+      ctx.fillStyle = 'rgba(20,220,255,' + (0.16 * k).toFixed(3) + ')';
+      ctx.fillRect(8 * k, 0, W, H);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = 'rgba(255,255,255,' + (0.12 * k).toFixed(3) + ')';
+      for (let y = Math.floor(t * 900) % 40; y < H; y += 40) ctx.fillRect(0, y, W, 2);
+      ctx.restore();
     }
 
     /* 무음 트림 — 성우 앞뒤 공백 컷 */
@@ -7618,6 +8507,66 @@ ${clipMetaLines.join('\n')}
       ideaOn('ideaTtsBtn', 'click', ideaGenerateAllTts);
       ideaOn('ideaSeamBtn', 'click', ideaPreviewSeam);
       ideaOn('ideaSendBtn', 'click', ideaSendToEditor);
+
+      // --- 🆕 화면 연출 토글 · 전환 SFX 미리듣기 · 무음 자동 컷 ---
+      [['toggleProgressBar', '상단 진행 바'], ['toggleLetterbox', '시네마 레터박스'], ['togglePunchIn', '강조 키워드 줌인']].forEach(([id, label]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('change', () => {
+          renderPreviewFrame(state.currentTime);
+          showToast((el.checked ? 'ON' : 'OFF') + ' · ' + label + ' (프리뷰·녹화에 반영)', 'info');
+        });
+      });
+      const sfxPrevBtn = document.getElementById('btnPreviewSfx');
+      if (sfxPrevBtn) {
+        sfxPrevBtn.addEventListener('click', () => {
+          const kind = valOf('sfxSelect') || 'none';
+          playSfxKind(kind, null);
+          showToast('🔊 ' + (SFX_LABEL[kind] || kind) + ' 미리듣기', 'info');
+        });
+      }
+      const silTh = document.getElementById('silenceThreshold');
+      if (silTh) {
+        const out = document.getElementById('silenceThresholdVal');
+        const paint = () => { if (out) out.textContent = Number(silTh.value) + 'dB'; };
+        paint();
+        silTh.addEventListener('input', paint);
+      }
+      const silGap = document.getElementById('silenceMinGap');
+      if (silGap) {
+        const out = document.getElementById('silenceMinGapVal');
+        const paint = () => { if (out) out.textContent = Number(silGap.value).toFixed(1) + '초'; };
+        paint();
+        silGap.addEventListener('input', paint);
+      }
+      const silTgl = document.getElementById('toggleAutoSilence');
+      if (silTgl) {
+        silTgl.addEventListener('change', () => {
+          if (silTgl.checked) detectSilenceForClips();
+          else showToast('무음 자동 컷 OFF', 'info');
+        });
+      }
+      const silFind = document.getElementById('btnDetectSilence');
+      if (silFind) silFind.addEventListener('click', detectSilenceForClips);
+      const silApply = document.getElementById('btnApplySilence');
+      if (silApply) silApply.addEventListener('click', applySilenceCut);
+
+      // --- 🆕 장르 연동 · 탈 AI 말투 · turbo 병렬 ---
+      ideaOn('ideaGenreSelect', 'change', () => applyGenrePreset(valOf('ideaGenreSelect')));
+      ideaOn('ideaAntiAi', 'change', () => {
+        saveProjectAutosave();
+        showToast(document.getElementById('ideaAntiAi').checked
+          ? '🤖 탈 AI 말투 ON — 대본 생성 지시에 반영하고, 받은 대본을 한 번 더 사람 말투로 다듬습니다.'
+          : '탈 AI 말투 OFF', 'info');
+      });
+      ideaOn('ideaToneSample', 'change', () => saveProjectAutosave());
+      ideaOn('ideaImageModel', 'change', () => saveProjectAutosave());
+      ideaOn('ideaTurboParallel', 'change', (e) => {
+        saveProjectAutosave();
+        showToast(e.target.checked
+          ? '⚡ 병렬 동시 생성 ON — 무료 서버에 직접 연결해 여러 컷을 한꺼번에 뽑습니다. 막히면 45초 순차로 자동 대체합니다.'
+          : '병렬 OFF — 45초 순차 생성으로 돌아갑니다.', 'info');
+      });
       ideaOn('ideaSeedBtn', 'click', () => {
         state.idea.seed = 1000 + Math.floor(Math.random() * 8999);
         document.getElementById('ideaSeedLabel').textContent = String(state.idea.seed);
