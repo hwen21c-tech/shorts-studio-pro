@@ -913,12 +913,12 @@
       <div class="glass-panel rounded-2xl p-4 space-y-2.5">
         <h2 class="text-sm font-bold text-white flex items-center gap-1.5"><span>🎨</span> 비주얼 · 사운드 연출</h2>
 
-        <div class="grid grid-cols-2 gap-2">
+        <div class="space-y-2">
           <div>
             <label for="ideaEngineSelect" class="block text-[10.5px] text-slate-400 mb-1">이미지 엔진</label>
             <select id="ideaEngineSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-[11px] text-slate-100 focus:outline-none focus:border-amber-500">
               <option value="pollinations">무료 Pollinations Turbo 병렬</option>
-              <option value="huggingface">🤗 HF FLUX.1-schnell (무료 토큰)</option>
+              <option value="huggingface">🤗 Hugging Face FLUX.1-schnell (무료 토큰)</option>
               <option value="gemini_image">Gemini Image (내 키)</option>
               <option value="canvas_art">내장 모션그래픽</option>
             </select>
@@ -945,8 +945,8 @@
             </label>
           </div>
           <select id="ideaImageModel" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-[11px] text-slate-100 focus:outline-none focus:border-amber-500">
-            <option value="flux">flux (기본 · 느리지만 그림 풍부)</option>
-            <option value="turbo">turbo (빠름)</option>
+            <option value="turbo" selected>turbo (빠름 · 기본)</option>
+            <option value="flux">flux (느리지만 그림 풍부)</option>
           </select>
           <label class="flex items-center justify-between gap-2 text-[10.5px] text-slate-300 cursor-pointer">
             <span>⚡ 고속 해상도 <span class="text-[9px] text-slate-500">576×1024 · 끄면 768×1344</span></span>
@@ -5591,7 +5591,7 @@ ${clipMetaLines.join('\n')}
 
     function ideaImageModelValue() {
       const el = document.getElementById('ideaImageModel');
-      return el && el.value ? el.value : 'flux';
+      return el && el.value ? el.value : 'turbo';
     }
 
     async function ideaGenerateVisualDirect(seg, opts) {
