@@ -6080,7 +6080,12 @@ ${clipMetaLines.join('\n')}
         ttsStatus: 'idle',
         speaker: sc.speaker === 'B' ? 'B' : 'A',
         voice: sc.speaker === 'B' ? 'male' : 'female',
-        cameraMotion: IDEA_CAMERA_LABEL[sc.cameraMotion] ? sc.cameraMotion : 'zoom_in',
+        cameraMotion: (function () {
+          const m = sc.cameraMotion;
+          if (IDEA_CAMERA_KEYS.indexOf(m) >= 0) return m;
+          if (m === 'pan_lr') return idx % 2 ? 'pan_right' : 'pan_left';
+          return 'zoom_in';
+        })(),
         cardType: sc.cardType === 'card' ? 'card' : 'image',
         cardData: sc.cardData || null,
         emphasizeWord: sc.emphasizeWord || '',
