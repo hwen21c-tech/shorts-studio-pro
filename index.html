@@ -3088,7 +3088,12 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
         if ((out + ' ' + w).trim().length > 14) break;
         out = (out + ' ' + w).trim();
       }
-      return out || first.slice(0, 14);
+      // "못/안/더" 처럼 끝에 남은 한 글자 부사는 덜어 낸다(자라 보이지 않게)
+      const tail = ['못', '안', '더', '잘', '좀', '또', '그', '왜', '뭐', '다'];
+      let parts = out.split(' ');
+      while (parts.length > 1 && tail.indexOf(parts[parts.length - 1]) >= 0) parts.pop();
+      const trimmed = parts.join(' ').replace(/[,·]+$/, '');
+      return trimmed || first.slice(0, 14);
     }
 
     function contentMakeStory(payload) {
