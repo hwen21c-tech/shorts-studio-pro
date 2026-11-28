@@ -4791,6 +4791,42 @@ ${clipMetaLines.join('\n')}
       }).filter((v) => v.title && (v.url || v.videoId));
     }
 
+    /* ================= 🦁 유튜브 링크 → 안드로이드 Brave 브라우저 =================
+       갤럭시(Android)에서 youtube.com 링크를 누르면 YouTube 앱이 열린다.
+       영상 확인은 브라우저가 편하므로 intent:// 로 com.brave.browser 를 지정해 연다.
+       · Android 이외(PC·iOS)는 원래 URL 그대로 — target="_blank" 유지
+       · Brave 미설치 단말은 browser_fallback_url 로 기본 브라우저가 받는다
+       ================= */
+    function isAndroidUA() {
+      return /Android/i.test((navigator && navigator.userAgent) || '');
+    }
+
+    function toBraveYoutubeUrl(rawUrl) {
+      const raw = String(rawUrl == null ? '' : rawUrl);
+      if (!raw) return '';
+      if (!isAndroidUA()) return raw;
+      try {
+        const u = new URL(raw, location.href);
+        if (!/^https?:$/i.test(u.protocol)) return raw;
+        /* intent URI 의 # 뒤는 Intent 명세 자리이므로 원본 #조각은 %23 으로 바꿔 붙인다 */
+        const frag = u.hash ? u.hash.replace('#', '%23') : '';
+        return 'intent://' + u.host + u.pathname + u.search + frag +
+          '#Intent;scheme=https;package=com.brave.browser;S.browser_fallback_url=' +
+          encodeURIComponent(raw) + ';end';
+      } catch (_) {
+        return raw;
+      }
+    }
+
+    /* Android: 현재 창에서 intent 실행(target 생략 — 빈 탭 방지) / PC: 새 탭 */
+    function ytOpenLinkHtml(rawUrl, cls) {
+      const href = toBraveYoutubeUrl(rawUrl);
+      if (!href) return '';
+      const label = isAndroidUA() ? '🦁 Brave로 열기 ↗' : '원본 열기 ↗';
+      const attrs = isAndroidUA() ? '' : ' target="_blank" rel="noopener"';
+      return '<a class="' + cls + '" href="' + esc(href) + '"' + attrs + '>' + label + '</a>';
+    }
+
     function renderYtResults(items) {
       const box = document.getElementById('ytSearchResults');
       const note = document.getElementById('ytSearchNote');
@@ -4813,7 +4849,7 @@ ${clipMetaLines.join('\n')}
               (v.published ? ' · ' + esc(v.published) : '') + '</div>' +
             '<div class="flex items-center gap-2 mt-1">' +
               '<button type="button" class="yt-act" data-yt-use="' + i + '">이 스토리로 대본 →</button>' +
-              (v.url ? '<a class="text-[9px] text-slate-400 hover:text-slate-200" href="' + esc(v.url) + '" target="_blank" rel="noopener">원본 열기 ↗</a>' : '') +
+              (v.url ? ytOpenLinkHtml(v.url, 'text-[9px] text-slate-400 hover:text-slate-200') : '') +
             '</div>' +
           '</div>' +
         '</div>'
@@ -4835,7 +4871,7 @@ ${clipMetaLines.join('\n')}
         note.innerHTML = (is404
           ? '유튜브 검색 API가 아직 배포 전입니다(HTTP 404). 검색 서버가 준비되면 여기에 실제 유사 영상 3~5개가 표시됩니다.'
           : '유튜브 검색에 실패했습니다' + (msg ? ' (' + esc(msg) + ')' : '') + '. 잠시 뒤 다시 시도해 주세요.')
-          + '<br>지금은 <a class="text-rose-300 hover:text-rose-200 font-semibold" href="' + direct + '" target="_blank" rel="noopener">유튜브에서 직접 검색 ↗</a>해서 제목·구성을 참고하세요.';
+          + '<br>지금은 ' + ytOpenLinkHtml(direct, 'text-rose-300 hover:text-rose-200 font-semibold') + '해서 제목·구성을 참고하세요.';
       }
     }
 
