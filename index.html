@@ -290,8 +290,113 @@
       if (unlocked === false) document.documentElement.className += ' pin-locked';
     })();
   </script>
+
+<!-- ===== 🎨 프리미엄 한글 웹폰트 통일 (전부 무료 상업용 — Pretendard · 지마켓산스 · 주아체 · 나눔손글씨펜) ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap">
+<style id="krFontKit">
+  @font-face{font-family:'Gmarket Sans';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansLight.woff') format('woff');font-weight:300;font-style:normal;font-display:swap}
+  @font-face{font-family:'Gmarket Sans';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');font-weight:500;font-style:normal;font-display:swap}
+  @font-face{font-family:'Gmarket Sans';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');font-weight:700 900;font-style:normal;font-display:swap}
+  @font-face{font-family:'BMJUA';src:url('https://cdn.jsdelivr.net/npm/@noonnu/bmjua@0.1.0/fonts/bmjua-normal.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+  :root{
+    --kr-sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+    --kr-display:'Gmarket Sans','Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    --kr-jua:'BMJUA','Gmarket Sans','Pretendard Variable',sans-serif;
+    --kr-pen:'Nanum Pen Script','BMJUA','Pretendard Variable',cursive;
+  }
+</style>
+<script>
+/* 🎨 Canvas도 첫 획부터 한글 프리미엄 폰트로 그리도록 미리 받아 둔다 */
+(function () {
+  if (!document.fonts || !document.fonts.load) return;
+  var sample = '다람쥐 헌 챗바퀴에 타고파 가나다라마바사 0123';
+  var fams = ['"Pretendard Variable"', '"Gmarket Sans"', '"BMJUA"', '"Nanum Pen Script"'];
+  try {
+    window.__krFontsReady = Promise.all(fams.map(function (f) {
+      return document.fonts.load('900 40px ' + f, sample).catch(function () {});
+    }));
+  } catch (e) { window.__krFontsReady = Promise.resolve(); }
+  window.krFontFamily = function (family, weight) {
+    var f = String(family || '');
+    var map = { 'sans': 'var(--kr-sans)', 'gmarket': '"Gmarket Sans"', 'jua': '"BMJUA"', 'pen': '"Nanum Pen Script"' };
+    if (map[f]) return map[f];
+    if (f === 'Gmarket Sans' || f === 'BMJUA' || f === 'Nanum Pen Script' || f === 'Pretendard Variable') return '"' + f + '"';
+    return '"' + f + '", var(--kr-sans)';
+  };
+})();
+</script>
+<style id="studioSwitchCSS">
+/* ===== 🧭 스튜디오 통합 이동 바 (4대 스튜디오 공통 디자인) ===== */
+.ss-nav{
+  display:flex;align-items:center;gap:5px;flex-wrap:nowrap;
+  padding:5px 8px;margin:0;
+  background:linear-gradient(90deg,#070c14 0%,#0a1424 45%,#0d1126 100%);
+  border-bottom:1px solid rgba(148,163,184,.20);
+  font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  font-size:11.5px;line-height:1;letter-spacing:-.01em;
+  overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  position:relative;z-index:45;box-sizing:border-box;
+}
+.ss-nav::-webkit-scrollbar{display:none}
+.ss-nav .ss-lead{flex:0 0 auto;font-size:9.5px;font-weight:800;letter-spacing:.06em;color:#64748b;margin:0 1px 0 0;padding-right:6px;border-right:1px solid rgba(148,163,184,.22);text-transform:uppercase}
+.ss-nav .ss-item{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;
+  padding:5px 8px;border-radius:999px;
+  border:1px solid rgba(148,163,184,.22);
+  background:rgba(30,41,59,.70);color:#cbd5e1;
+  font-weight:800;font-size:11.5px;text-decoration:none;white-space:nowrap;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.ss-nav a.ss-item:hover{background:rgba(56,189,248,.16);border-color:rgba(56,189,248,.5);color:#e0f2fe}
+.ss-nav a.ss-item:active{transform:translateY(1px)}
+.ss-nav .ss-item.is-on{background:linear-gradient(135deg,rgba(56,189,248,.24),rgba(168,85,247,.24));border-color:rgba(56,189,248,.60);color:#f0f9ff}
+.ss-nav .ss-item.ss-money{border-color:rgba(245,158,11,.38);color:#fcd34d}
+.ss-nav .ss-item.ss-money.is-on{background:linear-gradient(135deg,rgba(245,158,11,.30),rgba(244,63,94,.20));border-color:rgba(245,158,11,.66);color:#fde68a}
+.ss-nav .ss-live{font-size:8.5px;font-weight:900;letter-spacing:.04em;padding:1px 4px;border-radius:4px;background:#22c55e;color:#04140a}
+.ss-nav .ss-alt{border-style:dashed;opacity:.9}
+</style>
+<style id="shortsDietCSS">
+/* ===== 📱 폴드8(412px) UI 다이어트 — 상단 ⋯ 툴 + 카드 아코디언 ===== */
+.se-more{display:flex;align-items:center;gap:8px}
+.se-more>summary{display:none}
+.se-more>.se-more-panel{display:flex;align-items:center;gap:8px}
+.se-fold-sum{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;justify-content:space-between;width:100%}
+.se-fold-sum::-webkit-details-marker{display:none}
+.se-fold-sum h2{margin:0}
+.se-fold-arw{font-size:10px;line-height:1;color:#64748b;transition:transform .18s;flex:0 0 auto}
+.se-fold[open] .se-fold-arw{transform:rotate(180deg)}
+.se-fold-badge{font-size:9px;font-weight:800;letter-spacing:.01em;color:#94a3b8;border:1px solid rgba(148,163,184,.32);border-radius:999px;padding:1px 6px;flex:0 0 auto}
+details.se-fold{display:block}
+details.se-fold>summary{position:relative;z-index:2}
+@media (max-width: 639px){
+  .se-actions{max-width:calc(100vw - 150px);overflow:visible}
+  .se-more{display:block;position:relative;gap:0}
+  .se-more>summary{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:#1e293b;border:1px solid #334155;color:#e2e8f0;font-size:16px;font-weight:900;cursor:pointer;list-style:none}
+  .se-more>summary::-webkit-details-marker{display:none}
+  .se-more[open]>summary{background:#0ea5e9;border-color:#0ea5e9;color:#04121f}
+  .se-more>.se-more-panel{display:none}
+  .se-more[open]>.se-more-panel{display:flex;flex-direction:column;align-items:stretch;gap:6px;position:absolute;right:0;top:calc(100% + 8px);z-index:80;min-width:200px;padding:8px;border-radius:14px;background:#0b1220;border:1px solid rgba(148,163,184,.26);box-shadow:0 22px 44px -18px #000}
+  .se-more-panel>button, .se-more-panel>div{width:100%;justify-content:flex-start}
+  .se-more-panel>button span.hidden{display:inline !important}
+  .se-more-panel #autosaveBadge{display:inline-flex !important}
+  .se-more-panel .flex.items-center.bg-slate-900{width:100%;justify-content:space-between}
+}
+</style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col" style="font-family:var(--kr-sans)">
+
+<!-- ===== 🧭 스튜디오 통합 이동 바 — 쇼츠 · 이모티콘 · 작곡 · 수익화 ===== -->
+<nav class="ss-nav" id="studioSwitch" aria-label="스튜디오 이동">
+  <span class="ss-lead">Studio</span>
+  <span class="ss-item is-on" aria-current="page" title="쇼츠">🎬 쇼츠</span>
+  <a class="ss-item" href="https://hwen21c-tech.github.io/emoticon-studio-pro/" target="_blank" rel="noopener" title="이모티콘">🎨 이모티콘</a>
+  <a class="ss-item" href="https://hwen21c-tech.github.io/aura-studio-pro/" target="_blank" rel="noopener" title="작곡">🎵 작곡</a>
+  <a class="ss-item ss-money" href="https://hwen21c-tech.github.io/stock-dashboard/preview-content-v2.html" target="_blank" rel="noopener" title="수익화">💰 수익화</a>
+</nav>
+
 
   <!-- ===== 가족 PIN 0623 잠금 오버레이 (서버 Gemini 키 보호) ===== -->
   <div id="pinLockOverlay" style="position: fixed; inset: 0; width: 100vw; height: 100vh; background: #070c14; z-index: 999999; display: none; flex-direction: column; justify-content: center; align-items: center; padding: 20px; box-sizing: border-box;">
@@ -422,9 +527,10 @@
   })();
   </script>
 
+
   <!-- Top Navigation Bar -->
   <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
-    <div class="max-w-[1480px] mx-auto px-4 sm:px-6 min-h-14 py-2 flex items-center justify-between gap-2 sm:gap-3 flex-wrap sm:flex-nowrap">
+    <div class="max-w-[1480px] mx-auto px-3 sm:px-6 min-h-14 py-2 flex items-center justify-between gap-2 sm:gap-3 flex-nowrap">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-600 flex items-center justify-center shrink-0 shadow-lg shadow-blue-500/20">
           <i data-lucide="clapperboard" class="w-4 h-4 text-white"></i>
@@ -440,11 +546,14 @@
         <button id="btnThemeToggle" type="button" class="se-tool" title="밝게 / 어둡게 전환" aria-label="테마 전환">
           <span id="themeIcon">☀️</span><span id="themeLabel" class="hidden sm:inline">밝게</span>
         </button>
+        <details id="seMore" class="se-more" open>
+          <summary title="도구 더보기" aria-label="도구 더보기">⋯</summary>
+          <div class="se-more-panel">
         <button id="btnOpenGuide" type="button" class="se-tool" title="초보자용 사용설명서">
           <span>📖</span><span class="hidden sm:inline">사용법</span>
         </button>
         <button id="btnInstallApp" type="button" class="se-tool se-tool-install" title="홈 화면에 앱으로 설치">
-          <span>📲</span><span id="installLabel">앱 설치</span>
+          <span>📲</span><span id="installLabel" class="hidden sm:inline">앱 설치</span>
         </button>
         <span id="autosaveBadge" class="hidden xl:inline-flex items-center gap-1 text-[11px] text-slate-400 mr-1">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>자동 저장됨
@@ -459,7 +568,7 @@
         </div>
         <button id="btnLoadDemo" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5">
           <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
-          <span>데모 체험</span>
+          <span class="hidden sm:inline">데모 체험</span>
         </button>
         <button id="btnCaptureThumb" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5" title="현재 화면으로 9:16 썸네일 PNG 저장">
           <i data-lucide="image" class="w-3.5 h-3.5 text-pink-400"></i>
@@ -467,9 +576,11 @@
         </button>
         <button id="btnOpenSettings" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5">
           <i data-lucide="key-round" class="w-3.5 h-3.5 text-blue-400"></i>
-          <span>API 설정</span>
+          <span class="hidden sm:inline">API 설정</span>
           <span id="apiStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
         </button>
+          </div>
+        </details>
         <button id="btnOpenExport" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-600/25 transition flex items-center gap-1.5">
           <i data-lucide="download" class="w-3.5 h-3.5"></i>
           <span>내보내기</span>
@@ -480,6 +591,30 @@
       </div>
     </div>
   </header>
+
+  <script>
+  /* 📱 폴드8 다이어트 — 상단 ⋯ 툴 패널 + 접힌 카드 아이콘 재렌더 */
+  (function () {
+    var more = document.getElementById('seMore');
+    if (more) {
+      var mq = window.matchMedia('(max-width: 639px)');
+      function sync() { if (mq.matches) more.removeAttribute('open'); else more.setAttribute('open', ''); }
+      sync();
+      if (mq.addEventListener) mq.addEventListener('change', sync);
+      document.addEventListener('click', function (e) {
+        if (!mq.matches || !more.open) return;
+        if (!more.contains(e.target)) more.removeAttribute('open');
+      }, true);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') more.removeAttribute('open'); });
+    }
+    document.addEventListener('toggle', function (e) {
+      var t = e.target;
+      if (t && t.tagName === 'DETAILS' && t.open && window.lucide && lucide.createIcons) {
+        try { lucide.createIcons(); } catch (err) {}
+      }
+    }, true);
+  })();
+  </script>
 
   <!-- ===== 💡 상단 2탭 — 내 클립 편집 / 아이디어로 제작 ===== -->
   <div class="mode-tabs-wrap z-20 border-b border-slate-800/80 backdrop-blur-md">
@@ -639,9 +774,10 @@
           <div class="flex items-center justify-between gap-2">
             <label for="bgmFileInput" class="cursor-pointer text-[11px] font-medium text-blue-300 hover:text-blue-200 flex items-center gap-1">
               <i data-lucide="music" class="w-3.5 h-3.5"></i>
-              <span id="customBgmLabel" class="truncate max-w-[140px]">내 BGM MP3 올리기</span>
+              <span id="customBgmLabel" class="truncate max-w-[120px]">내 BGM MP3 올리기</span>
               <input id="bgmFileInput" type="file" accept="audio/*" class="hidden" />
             </label>
+            <button id="btnAuraBgm" type="button" class="px-1.5 py-1 rounded-lg text-[10px] font-bold bg-fuchsia-600/20 hover:bg-fuchsia-600/30 text-fuchsia-200 border border-fuchsia-500/40 transition shrink-0" title="AURA 작곡 스튜디오에서 넘긴 BGM 불러오기">🎵 AURA</button>
             <div class="flex items-center gap-1.5 shrink-0">
               <span class="text-[10px] text-slate-400">자막 위치</span>
               <input id="captionYSlider" type="range" min="15" max="92" value="75" class="w-20 accent-blue-500 h-1 bg-slate-800 rounded" />
@@ -681,7 +817,7 @@
       </div>
 
       <!-- 채널 프리셋 · 워터마크 · 성우/BGM 볼륨 -->
-      <div class="glass-panel rounded-2xl p-4 space-y-2.5">
+      <details class="se-fold glass-panel rounded-2xl p-4 space-y-2.5"><summary class="se-fold-sum"><h2 class="text-sm font-bold text-white flex items-center gap-1.5"><i data-lucide="sliders-horizontal" class="w-4 h-4 text-emerald-400"></i>채널 프리셋 · 워터마크 · 볼륨</h2><span class="se-fold-badge">고급</span><span class="se-fold-arw">▾</span></summary>
         <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
           <i data-lucide="sliders-horizontal" class="w-4 h-4 text-emerald-400"></i>
           채널 프리셋 · 워터마크 · 볼륨
@@ -752,7 +888,7 @@
             <span>엔딩 BGM 페이드아웃 (마지막 1.2초)</span>
           </label>
         </div>
-      </div>
+      </details>
     </section>
 
     <!-- ===== 💡 아이디어로 제작 — 왼쪽 패널 (아이디어·엔진·시리즈/프로젝트) ===== -->
@@ -936,7 +1072,7 @@
         </div>
 
         <!-- ⚡ Pollinations 모델 · 병렬 동시 생성 -->
-        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 space-y-1.5">
+        <details class="se-fold rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 space-y-1.5"><summary class="se-fold-sum"><span class="text-[10.5px] font-bold text-slate-200">⚡ 생성 모델 · 병렬</span><span class="se-fold-badge">고급</span><span class="se-fold-arw">▾</span></summary>
           <div class="flex items-center justify-between gap-2">
             <span class="text-[10.5px] text-slate-300">⚡ 생성 모델</span>
             <label class="flex items-center gap-1 text-[10px] text-slate-300 cursor-pointer">
@@ -953,7 +1089,7 @@
             <input id="ideaFastRes" type="checkbox" checked class="rounded border-slate-600 bg-slate-900 text-amber-500" />
           </label>
           <div class="text-[9.5px] text-slate-500 leading-relaxed">병렬을 켜면 무료 서버(Pollinations)에 직접 연결해 여러 컷을 동시에 뽑습니다. 막히면 서버 45초 순차 방식으로 자동 대체합니다. 576×1024는 9:16 캔버스를 꽉 채우는 최소 고속 크기이고, 내보내기 영상 해상도는 그대로 유지됩니다.</div>
-        </div>
+        </details>
 
         <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 space-y-1">
           <div class="text-[10.5px] text-slate-300">🎛️ 화면 효과 <span class="text-[9px] text-slate-500">켜면 프리뷰·녹화에 함께 들어감</span></div>
@@ -1024,7 +1160,7 @@
         </div>
 
         <!-- 🌧️ 배경 환경음 (BGM과 별도 볼륨 · 녹화 오디오에도 함께) -->
-        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 space-y-1.5">
+        <details class="se-fold rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 space-y-1.5"><summary class="se-fold-sum"><span class="text-[10.5px] font-bold text-slate-200">🌧️ 환경음 · 미리듣기</span><span class="se-fold-badge">고급</span><span class="se-fold-arw">▾</span></summary>
           <div class="flex items-center justify-between gap-2">
             <span class="text-[10.5px] text-slate-300">🌧️ 환경음 <span class="text-[9px] text-slate-500">BGM과 따로 깔림</span></span>
             <button id="ideaAmbiencePreview" type="button" class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">▶ 미리듣기</button>
@@ -1035,7 +1171,7 @@
             <span id="ideaAmbienceVolVal" class="text-[10px] font-mono text-amber-300 tabular-nums w-8 text-right">45%</span>
           </div>
           <div id="ideaAmbienceNote" class="text-[9.5px] leading-relaxed text-slate-500">빗소리·카페·모닥불을 BGM과 따로 깔고, 녹화 오디오에도 함께 넣습니다.</div>
-        </div>
+        </details>
 
         <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 space-y-1.5">
           <label class="flex items-center justify-between gap-2 text-[11px] text-slate-300 cursor-pointer">
@@ -1068,7 +1204,7 @@
       </div>
 
       <!-- 2-1) 🎨 브랜드 킷 -->
-      <div class="glass-panel rounded-2xl p-4 space-y-2.5">
+      <details class="se-fold glass-panel rounded-2xl p-4 space-y-2.5"><summary class="se-fold-sum"><h2 class="text-sm font-bold text-white flex items-center gap-1.5"><span>🎨</span> 브랜드 킷</h2><span class="se-fold-badge">캐릭터 · 자막</span><span class="se-fold-arw">▾</span></summary>
         <div class="flex items-center justify-between gap-2">
           <h2 class="text-sm font-bold text-white flex items-center gap-1.5"><span>🎨</span> 브랜드 킷</h2>
           <span id="brandKitCount" class="idea-badge bg-slate-800 text-slate-400">0개</span>
@@ -1091,8 +1227,11 @@
           <div>
             <label for="brandFont" class="block text-[10.5px] text-slate-400 mb-1">자막 폰트</label>
             <select id="brandFont" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-1.5 py-1.5 text-[11px] text-slate-100 focus:outline-none focus:border-amber-500">
-              <option value="sans">노토 산스 (기본)</option>
+              <option value="sans">프리텐다드 (기본)</option>
+              <option value="gmarket">지마켓 산스 (깔끔 굵은 제목)</option>
               <option value="black">블랙 한 산스 (임팩트)</option>
+              <option value="jua">배민 주아체 (말랑한 손글씨)</option>
+              <option value="pen">나눔 손글씨 펜 (낙서 감성)</option>
               <option value="serif">나눔 명조 (차분)</option>
             </select>
           </div>
@@ -1108,10 +1247,10 @@
           <button id="brandKitSave" type="button" class="px-2 py-1.5 rounded-lg text-[10.5px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">저장</button>
         </div>
         <div id="brandKitNote" class="text-[10px] text-slate-500 leading-relaxed">저장은 이 브라우저(localStorage)에만 됩니다 · 같은 이름으로 채널 프리셋에도 등록됩니다.</div>
-      </div>
+      </details>
 
       <!-- 3) 시리즈 템플릿 · 프로젝트 저장 -->
-      <div class="glass-panel rounded-2xl p-4 space-y-2.5">
+      <details class="se-fold glass-panel rounded-2xl p-4 space-y-2.5"><summary class="se-fold-sum"><h2 class="text-sm font-bold text-white flex items-center gap-1.5"><span>📌</span> 시리즈 · 프로젝트</h2><span class="se-fold-badge">템플릿</span><span class="se-fold-arw">▾</span></summary>
         <h2 class="text-sm font-bold text-white flex items-center gap-1.5"><span>📌</span> 시리즈 · 프로젝트</h2>
 
         <div>
@@ -1140,7 +1279,7 @@
           </div>
           <div id="ideaStoreNote" class="text-[10px] text-slate-500 mt-1 leading-relaxed">저장은 이 브라우저(localStorage)에만 됩니다.</div>
         </div>
-      </div>
+      </details>
     </section>
 
     <section class="lg:col-span-4 flex flex-col gap-4 items-center">
@@ -2386,8 +2525,8 @@
         + (n < state.segments.length ? ' (대본이 없는 ' + (state.segments.length - n) + '컷은 그대로)' : ''), 'success');
     }
 
-    async function handleBgmUpload(file) {
-      if (!file) return;
+    async function handleBgmUpload(file, opts) {
+      if (!file) return false;
       try {
         const buf = await file.arrayBuffer();
         const ctx = getAudioContext();
@@ -2395,11 +2534,191 @@
         state.customBgmName = file.name;
         document.getElementById('customBgmLabel').textContent = file.name;
         document.getElementById('bgmMoodSelect').value = 'custom';
-        showToast(`커스텀 BGM '${file.name}'을 불러왔습니다.`, 'success');
+        if (!(opts && opts.silent)) showToast(`커스텀 BGM '${file.name}'을 불러왔습니다.`, 'success');
+        return true;
       } catch (err) {
         console.error(err);
         showToast('오디오 파일을 디코딩하지 못했습니다. MP3/WAV 파일을 사용해 주세요.', 'error');
+        return false;
       }
+    }
+
+    /* ===================================================================
+       🎵 AURA Studio Pro → 쇼츠 BGM 자동 수신 (넘김 계약 v1)
+       · AURA 가 같은 오리진(hwen21c-tech.github.io)의 localStorage + IndexedDB
+         (db 'aura_studio' / store 'handoff' / key 'aura_handoff_bgm')에 BGM 을 남기고
+         ?from=aura&t=<ms> 로 보내면, 여기서 받아 BGM 트랙에 자동 장착한다.
+       · 장착이 끝나면 두 저장값을 반드시 지워 다음 실행에서 중복 로드되지 않게 한다.
+       =================================================================== */
+    const AURA_HANDOFF_KEY = 'aura_handoff_bgm';
+    const AURA_IDB_NAME = 'aura_studio';
+    const AURA_IDB_STORE = 'handoff';
+    const AURA_FRESH_MS = 10 * 60 * 1000;   // 10분 이내만 유효
+
+    function auraReadLocal() {
+      try {
+        const raw = localStorage.getItem(AURA_HANDOFF_KEY);
+        if (!raw) return null;
+        const o = JSON.parse(raw);
+        if (!o || typeof o !== 'object') return null;
+        return o;
+      } catch (e) { return null; }
+    }
+
+    function auraDataUrlToBlob(dataUrl) {
+      try {
+        const str = String(dataUrl || '');
+        const comma = str.indexOf(',');
+        if (comma < 0) return null;
+        const head = str.slice(0, comma), body = str.slice(comma + 1);
+        const mime = (head.match(/data:([^;]+)/) || [])[1] || 'audio/wav';
+        const bin = atob(body);
+        const arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        return new Blob([arr], { type: mime });
+      } catch (e) { return null; }
+    }
+
+    /* IndexedDB — DB 가 없으면 절대 새로 만들지 않는다(AURA 저장소를 오염시키지 않기 위해).
+       upgrade 가 필요해지는 순간 트랜잭션을 abort 해서 빈 DB 도 남기지 않는다. */
+    async function auraDbExists() {
+      try {
+        if (!window.indexedDB) return false;
+        if (indexedDB.databases) {
+          const dbs = await indexedDB.databases();
+          return dbs.some((d) => d.name === AURA_IDB_NAME);
+        }
+      } catch (e) {}
+      return true; // databases() 를 못 쓰는 브라우저는 open 결과로 판단
+    }
+
+    async function auraIdbGet() {
+      if (!(await auraDbExists())) return null;
+      return new Promise((resolve) => {
+        let settled = false;
+        const done = (v) => { if (!settled) { settled = true; resolve(v || null); } };
+        let req;
+        try { req = indexedDB.open(AURA_IDB_NAME); } catch (e) { return done(null); }
+        req.onupgradeneeded = (ev) => {
+          try { ev.target.transaction.abort(); } catch (e) {}
+          done(null);
+        };
+        req.onerror = () => done(null);
+        req.onblocked = () => done(null);
+        req.onsuccess = () => {
+          const db = req.result;
+          try {
+            if (!db.objectStoreNames.contains(AURA_IDB_STORE)) { db.close(); return done(null); }
+            const tx = db.transaction(AURA_IDB_STORE, 'readonly');
+            const g = tx.objectStore(AURA_IDB_STORE).get(AURA_HANDOFF_KEY);
+            g.onsuccess = () => { const v = g.result; db.close(); done(v); };
+            g.onerror = () => { db.close(); done(null); };
+          } catch (e) { try { db.close(); } catch (_) {} done(null); }
+        };
+      });
+    }
+
+    /* 장착 후 정리 — localStorage + IndexedDB 둘 다 */
+    async function auraClearHandoff() {
+      try { localStorage.removeItem(AURA_HANDOFF_KEY); } catch (e) {}
+      if (!window.indexedDB) return;
+      if (!(await auraDbExists())) return;
+      return new Promise((resolve) => {
+        let req;
+        try { req = indexedDB.open(AURA_IDB_NAME); } catch (e) { return resolve(); }
+        req.onupgradeneeded = (ev) => { try { ev.target.transaction.abort(); } catch (e) {} resolve(); };
+        req.onerror = () => resolve();
+        req.onsuccess = () => {
+          const db = req.result;
+          try {
+            if (!db.objectStoreNames.contains(AURA_IDB_STORE)) { db.close(); return resolve(); }
+            const tx = db.transaction(AURA_IDB_STORE, 'readwrite');
+            tx.objectStore(AURA_IDB_STORE).delete(AURA_HANDOFF_KEY);
+            tx.oncomplete = () => { db.close(); resolve(); };
+            tx.onerror = () => { db.close(); resolve(); };
+          } catch (e) { try { db.close(); } catch (_) {} resolve(); }
+        };
+      });
+    }
+
+    function auraStripQuery() {
+      try {
+        const u = new URL(location.href);
+        if (u.searchParams.get('from') === 'aura') {
+          u.searchParams.delete('from');
+          u.searchParams.delete('t');
+          history.replaceState(null, '', u.pathname + (u.search ? u.search : '') + u.hash);
+        }
+      } catch (e) {}
+    }
+
+    function auraFileName(name) {
+      let n = String(name || 'AURA_BGM.wav').trim().replace(/[\/:*?"<>|]+/g, '_').slice(0, 80);
+      if (!/\.[a-z0-9]{2,5}$/i.test(n)) n += '.wav';
+      return n;
+    }
+
+    /* AURA 넘김 받기 — auto:true 면 조용히 시도(없으면 토스트 없음) */
+    async function receiveAuraBgm(opts) {
+      opts = opts || {};
+      const auto = !!opts.auto;
+      const local = auraReadLocal();
+      const at = local ? Number(local.at || 0) : 0;
+      if (local && at && (Date.now() - at) > AURA_FRESH_MS) {
+        await auraClearHandoff();
+        auraStripQuery();
+        if (!auto) showToast('🎵 AURA 넘김이 10분을 지나 만료됐습니다. AURA에서 다시 보내 주세요.', 'warn');
+        return false;
+      }
+
+      let meta = local || null;
+      let blob = null;
+      if (local && local.dataUrl) blob = auraDataUrlToBlob(local.dataUrl);
+
+      if (!blob) {
+        const rec = await auraIdbGet();
+        if (rec) {
+          meta = Object.assign({}, local || {}, rec);
+          blob = rec.blob || rec.audio || null;
+          if (!blob && rec.dataUrl) blob = auraDataUrlToBlob(rec.dataUrl);
+          if (!blob && rec.buffer) { try { blob = new Blob([rec.buffer], { type: rec.mime || 'audio/wav' }); } catch (e) {} }
+        }
+      }
+
+      if (!blob) {
+        if (!auto) {
+          showToast('🎵 AURA에서 넘어온 BGM이 없습니다. AURA 작곡 스튜디오에서 [🎬 이 BGM, 쇼츠 편집기로 바로 넘기기] 를 먼저 눌러 주세요.', 'warn');
+        }
+        return false;
+      }
+
+      const name = auraFileName(meta && (meta.name || meta.title));
+      const mime = (meta && meta.mime) || blob.type || 'audio/wav';
+      const file = new File([blob], name, { type: mime });
+      const ok = await handleBgmUpload(file, { silent: true });
+      if (!ok) return false;
+
+      /* 메타 정보 안내 — BPM·길이·조 */
+      const bits = [];
+      if (meta && meta.bpm) bits.push(`${Math.round(Number(meta.bpm))} BPM`);
+      if (meta && meta.key) bits.push(String(meta.key));
+      if (meta && meta.duration) bits.push(`${Math.round(Number(meta.duration))}초`);
+      showToast('🎵 AURA에서 BGM을 불러왔습니다' + (bits.length ? ` — ${name} (${bits.join(' · ')})` : ` — ${name}`), 'success');
+      const lbl = document.getElementById('customBgmLabel');
+      if (lbl) lbl.title = 'AURA에서 받은 BGM: ' + name;
+
+      await auraClearHandoff();
+      auraStripQuery();
+      return true;
+    }
+
+    /* 페이지 로드 시 자동 수신 — ?from=aura 이거나 남아 있는 넘김이 있으면 */
+    async function auraBootReceive() {
+      let want = false;
+      try { want = new URLSearchParams(location.search).get('from') === 'aura'; } catch (e) {}
+      const hasLocal = !!auraReadLocal();
+      if (!want && !hasLocal) return;
+      setTimeout(() => { receiveAuraBgm({ auto: !want }).catch(() => {}); }, 700);
     }
 
     /* 영상 + 사진(JPG·PNG·WEBP)을 한 미디어 풀에 담는다 — 사진도 한 컷처럼 쓴다 */
@@ -3599,19 +3918,30 @@ ${clipMetaLines.join('\n')}
       return 'rgba(' + ((n >> 16) & 255) + ', ' + ((n >> 8) & 255) + ', ' + (n & 255) + ', ' + a + ')';
     }
 
+    /* 🎨 프리미엄 한글 폰트 — 모두 무료 상업용(Pretendard · 지마켓산스 · 주아체 · 나눔손글씨펜) */
     function brandFontFamily() {
       const k = state.settings.brandFont || 'sans';
-      if (k === 'black') return '"Black Han Sans", "Noto Sans KR", sans-serif';
+      if (k === 'black') return '"Black Han Sans", "Pretendard Variable", sans-serif';
       if (k === 'serif') return '"Nanum Myeongjo", "Noto Serif KR", serif';
-      return '"Noto Sans KR", sans-serif';
+      if (k === 'gmarket') return '"Gmarket Sans", "Pretendard Variable", sans-serif';
+      if (k === 'jua') return '"BMJUA", "Gmarket Sans", sans-serif';
+      if (k === 'pen') return '"Nanum Pen Script", "BMJUA", cursive';
+      return '"Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif';
     }
 
     /* 캔버스는 화면에 쓰인 폰트만 로드한다 — 브랜드 폰트를 미리 받아 둔다 */
     function loadBrandFont(kind) {
       try {
         if (!document.fonts) return;
-        if (kind === 'black') document.fonts.load('400 38px "Black Han Sans"').catch(() => {});
-        else if (kind === 'serif') document.fonts.load('700 38px "Nanum Myeongjo"').catch(() => {});
+        const sample = '다람쥐 헌 챗바퀴에 타고파 0123';
+        const fam = brandFontFamily();
+        document.fonts.load('400 38px ' + fam, sample).catch(() => {});
+        if (kind === 'black') document.fonts.load('400 38px "Black Han Sans"', sample).catch(() => {});
+        else if (kind === 'serif') document.fonts.load('700 38px "Nanum Myeongjo"', sample).catch(() => {});
+        else if (kind === 'gmarket') document.fonts.load('700 38px "Gmarket Sans"', sample).catch(() => {});
+        else if (kind === 'jua') document.fonts.load('400 38px "BMJUA"', sample).catch(() => {});
+        else if (kind === 'pen') document.fonts.load('400 38px "Nanum Pen Script"', sample).catch(() => {});
+        else document.fonts.load('900 38px "Pretendard Variable"', sample).catch(() => {});
       } catch (_) {}
     }
 
@@ -3937,7 +4267,8 @@ ${clipMetaLines.join('\n')}
       ctx.save();
       const fontPx = style === 'minimal' ? 32 : 38;
       const brandFont = state.settings.brandFont || 'sans';
-      const fontW = brandFont === 'black' ? '400' : (style === 'minimal' ? '700' : '900');
+      const fontW = (brandFont === 'black' || brandFont === 'jua' || brandFont === 'pen')
+        ? '400' : (style === 'minimal' ? '700' : '900');
       ctx.font = `${fontW} ${fontPx}px ${brandFontFamily()}`;
       ctx.textBaseline = 'middle';
 
@@ -8288,6 +8619,8 @@ ${clipMetaLines.join('\n')}
       document.getElementById('bgmFileInput').addEventListener('change', (e) => {
         if (e.target.files && e.target.files[0]) handleBgmUpload(e.target.files[0]);
       });
+      const auraBtn = document.getElementById('btnAuraBgm');
+      if (auraBtn) auraBtn.addEventListener('click', () => receiveAuraBgm({ auto: false }));
 
       // Top bar buttons
       document.getElementById('btnLoadDemo').addEventListener('click', loadDemoProject);
@@ -8885,6 +9218,9 @@ ${clipMetaLines.join('\n')}
       switchMode(state.mode || 'edit');
       updateHistoryButtons();
       lucide.createIcons();
+      /* 🎵 AURA → 쇼츠 BGM 자동 수신 */
+      auraBootReceive();
+      if (lucide.createIcons) lucide.createIcons();
     }
 
     window.addEventListener('DOMContentLoaded', init);
