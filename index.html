@@ -936,7 +936,7 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
               </select>
             </div>
           </div>
-          <div class="text-[9.5px] text-slate-500 leading-relaxed">컷 카드의 화자(A/B)를 바꾸면 그 목소리로 성우를 다시 합성합니다. 라벨을 켜면 자막 위에 누가 말하는지 표시됩니다.</div>
+          <div class="text-[9.5px] text-slate-500 leading-relaxed">2인 대화를 켜면 A/B 목소리가 컷마다 갈립니다. 1인 컷은 <b class="text-slate-400">공통 꾸미기 · 오디오</b>에서 고른 성우 톤으로 읽습니다. 라벨을 켜면 자막 위에 누가 말하는지 표시됩니다.</div>
         </div>
 
         <button id="ideaGenBtn" type="button" class="w-full py-2.5 px-3 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 hover:from-amber-400 hover:to-rose-400 text-white shadow-lg shadow-orange-600/25 transition flex items-center justify-center gap-2">
@@ -3621,11 +3621,13 @@ ${clipMetaLines.join('\n')}
 
     /* 서버 무료 성우(/api/tts · Edge 신경망) — API 키 불필요 */
     async function generateServerTts(seg) {
-      // 🎙️ 2인 티키타카 — 화자 A/B 는 각자 고른 톤 프리셋으로, 일반 컷은 공통 프리셋으로 읽는다
+      // 🎙️ 화자별 목소리 — 2인 대화(B 컷·대화 모드)만 A/B 목소리를 쓰고,
+      //    1인 나레이션 컷은 '공통 꾸미기 · 오디오'에서 고른 톤 프리셋으로 읽는다.
       const spk = seg && (seg.speaker === 'B' ? 'B' : seg.speaker === 'A' ? 'A' : '');
+      const dialogueOn = !!((document.getElementById('ideaDialogueToggle') || {}).checked);
       const preset = spk === 'B'
         ? presetByKey(state.settings.voiceB)
-        : spk === 'A'
+        : (spk === 'A' && dialogueOn)
           ? presetByKey(state.settings.voiceA)
           : currentPreset();
       const voice = preset.voice;
