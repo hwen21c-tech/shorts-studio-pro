@@ -6,7 +6,7 @@
 |---|---|
 | 사이트 | https://shorts-studio-pro.vercel.app |
 | 화면 | `index.html` (sd_live/public/shorts-editor.html 기반) |
-| PWA | `manifest.json` (id·start_url·scope = `/`), `sw.js` (`shorts-studio-pro-v1`) |
+| PWA | `manifest.json` (id·start_url·scope = `/`), `sw.js` (`shorts-studio-pro-v6`) |
 | API | `https://stock-dashboard-live-bice.vercel.app/api/content-ai`, `/api/tts` (크로스 오리진) |
 | 잠금 | 가족 PIN 0623 (화면 가림) |
 
@@ -22,6 +22,8 @@
 | 편집 | 🌈 글리치 전환 | `전환 효과`에 글리치(RGB 분리·슬라이스·스캔라인) 추가 |
 | 아이디어 | 🎨 장르 10 · 화풍 10 | 장르 선택 시 화풍·파티클·환경음·BGM 자동 연동 · 새 화풍 6종(8K·사이버펑크·유화·인포그래픽·픽셀·수채화) |
 | 아이디어 | ⚡ turbo 병렬 생성 | Pollinations 직접 연결(`model=turbo`) 병렬 생성 · 막히면 서버 45초 순차로 자동 폴백 |
+| 아이디어 | 🚀 고속 해상도 | 576×1024(9:16 경량, 기본) / 768×1344 토글 · 내보내기 해상도는 그대로 |
+| 아이디어 | 🤗 HF FLUX.1-schnell | 브라우저가 `router.huggingface.co` 직접 호출(무료 `hf_` 토큰 · `{inputs, parameters:{width,height}}`) · 토큰/한도 없으면 Pollinations Turbo 폴백 |
 | 아이디어 | 🎥 카메라 무빙 5종 | 줌인·줌아웃·좌 패닝·우 패닝·충격 흔들림 (컷별) |
 | 아이디어 | 🤖 탈 AI 말투 | 토글 + 내 말투 샘플 → 생성 지시문 반영 + 생성 후 구어체 치환 |
 | 아이디어 | 🧭 3단계 진행 바 | 1. 기획 → 2. 이미지·음성 → 3. 렌더링 진행률 |

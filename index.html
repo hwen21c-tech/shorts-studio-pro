@@ -917,7 +917,8 @@
           <div>
             <label for="ideaEngineSelect" class="block text-[10.5px] text-slate-400 mb-1">이미지 엔진</label>
             <select id="ideaEngineSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-[11px] text-slate-100 focus:outline-none focus:border-amber-500">
-              <option value="pollinations">Pollinations (무료)</option>
+              <option value="pollinations">무료 Pollinations Turbo 병렬</option>
+              <option value="huggingface">🤗 HF FLUX.1-schnell (무료 토큰)</option>
               <option value="gemini_image">Gemini Image (내 키)</option>
               <option value="canvas_art">내장 모션그래픽</option>
             </select>
@@ -947,7 +948,11 @@
             <option value="flux">flux (기본 · 느리지만 그림 풍부)</option>
             <option value="turbo">turbo (빠름)</option>
           </select>
-          <div class="text-[9.5px] text-slate-500 leading-relaxed">병렬을 켜면 무료 서버(Pollinations)에 직접 연결해 여러 컷을 동시에 뽑습니다. 막히면 서버 45초 순차 방식으로 자동 대체합니다.</div>
+          <label class="flex items-center justify-between gap-2 text-[10.5px] text-slate-300 cursor-pointer">
+            <span>⚡ 고속 해상도 <span class="text-[9px] text-slate-500">576×1024 · 끄면 768×1344</span></span>
+            <input id="ideaFastRes" type="checkbox" checked class="rounded border-slate-600 bg-slate-900 text-amber-500" />
+          </label>
+          <div class="text-[9.5px] text-slate-500 leading-relaxed">병렬을 켜면 무료 서버(Pollinations)에 직접 연결해 여러 컷을 동시에 뽑습니다. 막히면 서버 45초 순차 방식으로 자동 대체합니다. 576×1024는 9:16 캔버스를 꽉 채우는 최소 고속 크기이고, 내보내기 영상 해상도는 그대로 유지됩니다.</div>
         </div>
 
         <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 space-y-1">
@@ -1543,6 +1548,15 @@
           </div>
         </div>
 
+        <div class="border-t border-slate-800 pt-3 space-y-1.5">
+          <label for="inputHfToken" class="block text-xs font-medium text-slate-300">🤗 Hugging Face 무료 토큰 (선택 · FLUX.1-schnell 초고속)</label>
+          <input id="inputHfToken" type="password" placeholder="hf_..." class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-blue-500" />
+          <p class="text-[10px] leading-relaxed text-slate-500">
+            <b class="text-slate-300">huggingface.co/settings/tokens</b>에서 무료 <b class="text-slate-300">Read</b> 토큰을 만들어 붙여 넣으세요 — 1장에 2~4초(FLUX.1-schnell)로 그림이 나옵니다.
+            토큰이 없거나 한도가 차면 <b class="text-slate-300">무료 Pollinations Turbo</b>로 자동 대체됩니다. 이 브라우저(localStorage)에만 저장됩니다.
+          </p>
+        </div>
+
         <div class="border-t border-slate-800 pt-3">
           <label for="selectTtsProvider" class="block text-xs font-medium text-slate-300 mb-1">성우(TTS) 엔진</label>
           <select id="selectTtsProvider" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
@@ -1752,14 +1766,15 @@
         </div>
 
         <div class="guide-step" style="border-color: rgba(16,185,129,.45); background: rgba(6,78,59,.18);">
-          <h4>🆕 이번에 추가된 기능 8가지</h4>
+          <h4>🆕 이번에 추가된 기능</h4>
           <ul class="list-disc pl-4 mt-1 space-y-0.5">
             <li><b>🔇 무음 자동 컷</b> — 업로드한 영상의 소리를 브라우저가 분석해(무음 기준·최소 무음 조절) 발화 구간만 찾아 줍니다. <b>[무음 구간 찾기] → [컷 분할·압축]</b>을 누르면 무음이 빠지고 발화 구간만 컷으로 남습니다. 대본·성우는 각 발화 구간의 첫 조각에 남아 있으니 필요하면 <b>[성우 생성]</b>으로 다시 맞춰 주세요.</li>
             <li><b>🎯 강조 키워드 자동 줌인</b> — 컷의 강조 단어가 나오는 타이밍에 화면이 1.0x→1.08x로 부드럽게 줌인했다가 돌아옵니다. 프리뷰 아래 <b>[강조 줌인]</b>으로 켜고 끕니다.</li>
             <li><b>📊 상단 진행 바 + 🎬 레터박스</b> — 영상 맨 위 0→100% 게이지와 상하 검은 띠를 각각 토글로 켭니다. 상단 타이틀 배너와 함께 켜면 배너가 띠 아래로 내려가 겹치지 않습니다.</li>
             <li><b>⏸ 컷별 배속·1초 정지</b> — 컷 카드에서 배속(1.0x·1.15x·1.25x·1.5x)과 <b>[⏸ 1초 정지]</b>를 고릅니다. 정지는 그 컷의 결정적 순간(강조 단어 타이밍)을 같은 프레임으로 1초 붙잡습니다.</li>
             <li><b>🎨 장르 10 · 화풍 10</b> — 장르를 고르면 어울리는 화풍·파티클·환경음·BGM이 자동으로 맞춰집니다. 화풍은 8K 실사·사이버펑크·유화·인포그래픽·픽셀·수채화까지 늘었습니다.</li>
-            <li><b>⚡ turbo 병렬 생성</b> — 비주얼 카드에서 모델(turbo)과 <b>[병렬 동시 생성]</b>을 켜면 여러 컷을 동시에 뽑습니다. 막히면 45초 순차 방식으로 자동 대체합니다.</li>
+            <li><b>⚡ turbo 병렬 생성 · 고속 해상도</b> — 비주얼 카드에서 모델(turbo)과 <b>[병렬 동시 생성]</b>을 켜면 여러 컷을 동시에 뽑습니다. <b>[⚡ 고속 해상도]</b>를 켜면 576×1024(9:16 경량)로 요청해 생성 시간을 더 줄이고, 끄면 768×1344로 선명하게 뽑습니다. 내보내기 영상 해상도는 그대로입니다. 막히면 45초 순차 방식으로 자동 대체합니다.</li>
+            <li><b>🤗 Hugging Face FLUX.1-schnell</b> — 이미지 엔진에서 <b>🤗 HF FLUX.1-schnell</b>을 고르면 브라우저가 HF에 직접 요청해 1장을 2~4초에 뽑습니다. 토큰은 <b>huggingface.co/settings/tokens</b>에서 무료 <b>Read</b> 토큰을 만들어 상단 <b>🔑 API 설정</b>에 붙여 넣으면 됩니다(이 브라우저에만 저장). 토큰이 없거나 한도가 차면 무료 Pollinations Turbo로 자동 대체됩니다.</li>
             <li><b>🎥 카메라 무빙 5종 · 글리치 전환 · SFX 6종</b> — 컷마다 줌인·줌아웃·좌 패닝·우 패닝·충격 흔들림을 지정하고, 전환 효과에 <b>[글리치]</b>를 더했습니다. 효과음은 심장박동·글리치·셔터·라이저·팝·스우시를 전환/컷별로 고르고 ▶로 미리 듣습니다.</li>
             <li><b>🤖 탈 AI 말투 · 🎲 컷별 재생성</b> — 내 말투 샘플을 넣으면 생성 지시에 반영되고, 토글을 켜면 받은 대본을 한 번 더 사람 말투로 다듬습니다. 컷 카드에서 <b>[🎲 이 컷만 다시 뽑기]</b>(시드 유지)와 <b>[📷 내 사진/클립]</b>으로 한 컷만 바꿀 수 있습니다.</li>
             <li><b>🧭 3단계 진행 바</b> — 아이디어 탭 맨 위에서 1. 기획 → 2. 이미지·음성 → 3. 렌더링 진행률을 한눈에 봅니다.</li>
@@ -1828,6 +1843,7 @@
         serverVoice: 'ko-KR-SunHiNeural',
         elevenKey: '',
         elevenVoiceId: '21m00Tcm4TlvDq8ikWAM',
+        hfToken: '',            // 🤗 Hugging Face 무료 토큰 (FLUX.1-schnell 초고속 그림)
         voiceRate: 1.0,          // 성우 속도 (1.0 ~ 1.3)
         voiceVolume: 100,        // 성우 볼륨 %
         bgmVolume: 100,          // BGM 볼륨 %
@@ -1953,6 +1969,7 @@
       if (g('selectGeminiModel')) g('selectGeminiModel').value = state.settings.geminiModel || 'gemini-2.5-flash';
       if (g('inputProxyUrl')) g('inputProxyUrl').value = state.settings.proxyUrl || '';
       if (g('selectTtsProvider')) g('selectTtsProvider').value = state.settings.ttsProvider || 'server';
+      if (g('inputHfToken') && document.activeElement !== g('inputHfToken')) g('inputHfToken').value = state.settings.hfToken || '';
       if (g('selectServerVoice')) g('selectServerVoice').value = state.settings.serverVoice || 'ko-KR-SunHiNeural';
       if (g('inputElevenKey')) g('inputElevenKey').value = state.settings.elevenKey || '';
       if (g('inputElevenVoiceId')) g('inputElevenVoiceId').value = state.settings.elevenVoiceId || '21m00Tcm4TlvDq8ikWAM';
@@ -5556,10 +5573,19 @@ ${clipMetaLines.join('\n')}
     }
 
     /* ---------- 🖼️ Pollinations 직접 연결 — turbo·병렬 동시 생성 ---------- */
-    function ideaDirectImageUrl(prompt, style, seed, model) {
+    /* ⚡ 고속 해상도 — 9:16 경량(576×1024) 기본, 끄면 선명도 우선(768×1344) */
+    function ideaImageDims() {
+      const el = document.getElementById('ideaFastRes');
+      const fast = !el || el.checked;
+      return fast ? { w: 576, h: 1024, label: '576×1024' } : { w: 768, h: 1344, label: '768×1344' };
+    }
+
+    function ideaDirectImageUrl(prompt, style, seed, model, dims) {
+      const size = dims || ideaImageDims();
       const full = style ? prompt + ', ' + style : prompt;
       return 'https://image.pollinations.ai/prompt/' + encodeURIComponent(full) +
-        '?width=540&height=960&seed=' + Math.max(1, Math.trunc(seed) || 4200) +
+        '?width=' + size.w + '&height=' + size.h +
+        '&seed=' + Math.max(1, Math.trunc(seed) || 4200) +
         '&nologo=true&enhance=false&model=' + encodeURIComponent(model || 'flux');
     }
 
@@ -5579,10 +5605,11 @@ ${clipMetaLines.join('\n')}
       if (!prompt) prompt = String(seg.narration || 'cinematic scene').slice(0, 500);
       const seed = (state.idea.seed || 4200) + state.segments.indexOf(seg) * 17 + (o.reseed ? Math.floor(Math.random() * 997) : 0);
       const model = o.model || ideaImageModelValue();
+      const dims = ideaImageDims();
       seg.visualStatus = 'loading';
-      seg.visualEngine = 'pollinations-' + model;
+      seg.visualEngine = 'pollinations-' + model + ' · ' + dims.label;
       renderIdeaScenes();
-      const url = ideaDirectImageUrl(prompt, IDEA_STYLE_PROMPT[styleKey] || '', seed, model);
+      const url = ideaDirectImageUrl(prompt, IDEA_STYLE_PROMPT[styleKey] || '', seed, model, dims);
       try {
         const img = await ideaLoadImage(url);
         clip.imgEl = img;
@@ -5592,6 +5619,68 @@ ${clipMetaLines.join('\n')}
         return true;
       } catch (_) {
         seg.visualStatus = 'idle';
+        return false;
+      }
+    }
+
+    /* ---------- 🤗 Hugging Face FLUX.1-schnell (무료 토큰 · 1장 2~4초) ---------- */
+    const HF_IMAGE_URL = 'https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell';
+
+    function blobToDataUrl(blob) {
+      return new Promise((resolve, reject) => {
+        const fr = new FileReader();
+        fr.onload = () => resolve(String(fr.result || ''));
+        fr.onerror = () => reject(new Error('blob read failed'));
+        fr.readAsDataURL(blob);
+      });
+    }
+
+    async function ideaGenerateVisualHf(seg, opts) {
+      const o = opts || {};
+      const token = String(state.settings.hfToken || '').trim();
+      if (!token) return false;
+      const clip = ideaClipFor(seg);
+      const styleKey = valOf('ideaArtStyleSelect') || 'webtoon';
+      const character = (document.getElementById('ideaCharacterInput').value || '').trim();
+      let prompt = String(o.prompt || seg.visualPrompt || seg.subtitle || '').trim();
+      if (character) prompt += ', ' + character;
+      if (o.extraPrompt) prompt += '. Additional direction: ' + o.extraPrompt;
+      if (!prompt) prompt = String(seg.narration || 'cinematic scene').slice(0, 500);
+      const dims = ideaImageDims();
+      const full = IDEA_STYLE_PROMPT[styleKey] ? prompt + ', ' + IDEA_STYLE_PROMPT[styleKey] : prompt;
+      seg.visualStatus = 'loading';
+      seg.visualEngine = 'huggingface FLUX.1-schnell · ' + dims.label;
+      renderIdeaScenes();
+      const t0 = Date.now();
+      try {
+        const res = await fetch(HF_IMAGE_URL, {
+          method: 'POST',
+          headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json', Accept: 'image/png' },
+          body: JSON.stringify({ inputs: full.slice(0, 1000), parameters: { width: dims.w, height: dims.h } }),
+        });
+        const ct = String(res.headers.get('content-type') || '');
+        if (!res.ok || !/^image\//.test(ct)) {
+          let msg = '';
+          try {
+            const j = await res.json();
+            msg = (j && (j.error || (Array.isArray(j) && j[0] && j[0].error))) || '';
+          } catch (_) {}
+          throw new Error(msg || ('HF HTTP ' + res.status));
+        }
+        const blob = await res.blob();
+        let dataUrl = '';
+        try { dataUrl = await blobToDataUrl(blob); } catch (_) { dataUrl = URL.createObjectURL(blob); }
+        clip.imgEl = await ideaLoadImage(dataUrl);
+        clip.isImage = true;
+        seg.imageUrl = dataUrl;
+        seg.visualStatus = 'ready';
+        seg.visualEngine = 'huggingface · ' + dims.label;
+        seg.visualMs = Date.now() - t0;
+        return true;
+      } catch (err) {
+        console.warn('HF image failed:', err && err.message ? err.message : err);
+        seg.visualStatus = 'idle';
+        seg.visualEngine = 'huggingface(fail)';
         return false;
       }
     }
@@ -6021,6 +6110,20 @@ ${clipMetaLines.join('\n')}
         const ok = await ideaGenerateVisualDirect(seg, o);
         if (ok) return true;
       }
+      // 🤗 Hugging Face FLUX.1-schnell → 토큰 없음/실패 시 Pollinations Turbo 로 안전 폴백
+      if (engine === 'huggingface') {
+        const hasToken = !!String(state.settings.hfToken || '').trim();
+        if (hasToken) {
+          const okHf = await ideaGenerateVisualHf(seg, o);
+          if (okHf) return true;
+          if (o.quiet !== true) showToast('Hugging Face가 응답하지 않아 무료 Pollinations Turbo로 이어서 그립니다.', 'warn');
+        } else if (o.quiet !== true) {
+          showToast('Hugging Face 토큰이 없습니다 — 무료 Pollinations Turbo로 대신 그립니다. (🔑 API 설정에서 hf_ 토큰 입력)', 'warn');
+        }
+        const okDirect = await ideaGenerateVisualDirect(seg, Object.assign({}, o, { model: 'turbo' }));
+        if (okDirect) return true;
+        return await ideaGenerateVisual(seg, Object.assign({}, o, { engine: 'pollinations' }));
+      }
       const styleKey = valOf('ideaArtStyleSelect') || 'webtoon';
       const character = (document.getElementById('ideaCharacterInput').value || '').trim();
       let prompt = String(o.prompt || seg.visualPrompt || seg.subtitle || '').trim();
@@ -6036,8 +6139,8 @@ ${clipMetaLines.join('\n')}
         engine,
         prompt,
         stylePrompt: IDEA_STYLE_PROMPT[styleKey] || '',
-        width: 540,
-        height: 960,
+        width: ideaImageDims().w,
+        height: ideaImageDims().h,
         seed,
         model: ideaImageModelValue(),
       };
@@ -6097,7 +6200,8 @@ ${clipMetaLines.join('\n')}
       const pendingList = list.filter((s) => !(s.cardType === 'card' && s.cardData));
       const pending = pendingList.length;
       const parallelBox = document.getElementById('ideaTurboParallel');
-      const useParallel = !!(parallelBox && parallelBox.checked) && (state.idea.engine || 'pollinations') === 'pollinations';
+      const engineNow = state.idea.engine || 'pollinations';
+      const useParallel = !!(parallelBox && parallelBox.checked) && (engineNow === 'pollinations' || engineNow === 'huggingface');
 
       if (useParallel) {
         /* ⚡ turbo 병렬 — 여러 컷을 동시에 직접 뽑고, 실패한 컷만 서버 순차로 폴백 */
@@ -6112,8 +6216,10 @@ ${clipMetaLines.join('\n')}
             if (btn) btn.innerHTML = '<span>⚡</span><span>' + done + ' / ' + pending + ' 완료</span>';
             let ok = false;
             try {
-              ok = await ideaGenerateVisualDirect(seg, {});
-              if (!ok) ok = await ideaGenerateVisual(seg, { quiet: true });
+              ok = engineNow === 'huggingface'
+                ? await ideaGenerateVisual(seg, { quiet: true })
+                : await ideaGenerateVisualDirect(seg, {});
+              if (!ok) ok = await ideaGenerateVisual(seg, { quiet: true, engine: 'pollinations', preferDirect: true });
             } catch (err) {
               console.error(err);
               seg.visualStatus = 'failed';
@@ -6998,6 +7104,7 @@ ${clipMetaLines.join('\n')}
         toneSample: (document.getElementById('ideaToneSample') || {}).value || '',
         imageModel: ideaImageModelValue(),
         turboParallel: !!(document.getElementById('ideaTurboParallel') || {}).checked,
+        fastRes: !!((document.getElementById('ideaFastRes') || {}).checked),
       };
     }
 
@@ -7044,6 +7151,8 @@ ${clipMetaLines.join('\n')}
       if (im && cfg.imageModel) im.value = cfg.imageModel;
       const tp = document.getElementById('ideaTurboParallel');
       if (tp && typeof cfg.turboParallel === 'boolean') tp.checked = cfg.turboParallel;
+      const fr = document.getElementById('ideaFastRes');
+      if (fr && typeof cfg.fastRes === 'boolean') fr.checked = cfg.fastRes;
       setSel('ideaEngineSelect', state.idea.engine);
       setSel('ideaParticleSelect', state.idea.particle);
       const seedLabel = document.getElementById('ideaSeedLabel');
@@ -8212,6 +8321,8 @@ ${clipMetaLines.join('\n')}
         const svSel = document.getElementById('selectServerVoice');
         if (svSel) state.settings.serverVoice = svSel.value;
         state.settings.elevenKey = document.getElementById('inputElevenKey').value.trim();
+        const hfEl = document.getElementById('inputHfToken');
+        if (hfEl) state.settings.hfToken = hfEl.value.trim();
         state.settings.elevenVoiceId = document.getElementById('inputElevenVoiceId').value.trim() || '21m00Tcm4TlvDq8ikWAM';
         saveSettings();
         document.getElementById('settingsModal').classList.add('hidden');
@@ -8221,6 +8332,9 @@ ${clipMetaLines.join('\n')}
       document.getElementById('btnClearKeys').addEventListener('click', () => {
         state.settings.geminiKey = '';
         state.settings.elevenKey = '';
+        state.settings.hfToken = '';
+        const hfEl2 = document.getElementById('inputHfToken');
+        if (hfEl2) hfEl2.value = '';
         saveSettings();
         showToast('저장된 API 키를 초기화했습니다.', 'info');
       });
@@ -8561,6 +8675,11 @@ ${clipMetaLines.join('\n')}
       });
       ideaOn('ideaToneSample', 'change', () => saveProjectAutosave());
       ideaOn('ideaImageModel', 'change', () => saveProjectAutosave());
+      ideaOn('ideaFastRes', 'change', () => {
+        const d = ideaImageDims();
+        saveProjectAutosave();
+        showToast((document.getElementById('ideaFastRes').checked ? '⚡ 고속 해상도 ' : '선명 해상도 ') + d.label + ' — 다음 그림부터 적용됩니다.', 'info');
+      });
       ideaOn('ideaTurboParallel', 'change', (e) => {
         saveProjectAutosave();
         showToast(e.target.checked
