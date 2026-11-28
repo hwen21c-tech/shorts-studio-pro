@@ -3137,7 +3137,7 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
       const o = opts || {};
       const payload = contentReadPayload();
       if (!payload) {
-        if (o.manual) showToast('💰 수익화 스튜디오에서 넘어온 대본이 없습니다. 수익화 스튜디오의 [🎬 독립 쇼츠 스튜디오로 보내기]를 먼저 눌러 주세요.', 'warn');
+        if (o.manual) showToast('💰 수익화 스튜디오에서 넘어온 대본이 없습니다. 같은 주소(hwen21c-tech.github.io)의 수익화 스튜디오에서 [🎬 독립 쇼츠 스튜디오로 보내기]를 먼저 눌러 주세요.', 'warn');
         return false;
       }
       const at = Date.parse(payload.at) || 0;
@@ -3191,6 +3191,12 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
       let want = false;
       try { want = new URLSearchParams(location.search).get('from') === 'content'; } catch (_) {}
       if (!want && !contentReadPayload()) return;
+      if (want && !contentReadPayload()) {
+        /* 다른 주소(Vercel 등)에서 보냈으면 localStorage 가 분리돼 넘어오지 않는다 — 숨기지 않고 알린다 */
+        contentStripQuery();
+        showToast('💰 수익화 스튜디오가 다른 주소(Vercel)에서 열렸다면 대본이 넘어오지 않습니다 — hwen21c-tech.github.io 쪽 수익화 스튜디오에서 보내거나, 복사된 대본을 아이디어 칸에 붙여넣어 주세요.', 'warn');
+        return;
+      }
       setTimeout(() => { receiveContentToShorts({ manual: false }).catch(() => {}); }, 500);
     }
 
