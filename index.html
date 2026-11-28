@@ -1368,6 +1368,13 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
               <span>핸드헬드</span>
             </label>
           </div>
+          <!-- 🖼️ 전체 보기(블러 배경) — 가로 영상을 9:16에 잘리지 않게 넣고 위아래를 블러로 채운다 -->
+          <div class="grid grid-cols-1 gap-1.5">
+            <label id="fitModeCard" class="flex items-center justify-center gap-1.5 text-[11px] text-slate-300 cursor-pointer bg-slate-800/80 px-1.5 py-1.5 rounded-lg border border-slate-700 transition" title="가로 영상(16:9 등)을 9:16 캔버스에 좌우 잘림 없이 원본 비율 그대로 넣고, 남는 위·아래를 같은 영상의 블러 배경으로 채웁니다 (프리뷰·녹화 공통). 끄면 9:16을 꽉 채우는 크롭(cover)으로 돌아갑니다.">
+              <input id="toggleFitMode" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-blue-500" />
+              <span>🖼️ 전체 보기(블러 배경)</span>
+            </label>
+          </div>
         </div>
 
         <!-- 내보내기 진행률 (%) -->
@@ -2130,6 +2137,7 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
         <div class="guide-step" style="border-color: rgba(16,185,129,.45); background: rgba(6,78,59,.18);">
           <h4>🆕 이번에 추가된 기능</h4>
           <ul class="list-disc pl-4 mt-1 space-y-0.5">
+            <li><b>🖼️ 전체 보기(블러 배경)</b> — 가로 영상(16:9 등)을 9:16 세로 캔버스에 <b>좌우 잘림 없이 원본 비율 그대로</b> 넣고, 남는 위·아래를 같은 영상의 블러 배경으로 채웁니다. 프리뷰 바로 아래 <b>[🖼️ 전체 보기(블러 배경)]</b>로 켜고 끄며, 가로 영상을 올리면 자동으로 켜집니다(끄면 기존 9:16 꽉 채우기).</li>
             <li><b>🔇 무음 자동 컷</b> — 업로드한 영상의 소리를 브라우저가 분석해(무음 기준·최소 무음 조절) 발화 구간만 찾아 줍니다. <b>[무음 구간 찾기] → [컷 분할·압축]</b>을 누르면 무음이 빠지고 발화 구간만 컷으로 남습니다. 대본·성우는 각 발화 구간의 첫 조각에 남아 있으니 필요하면 <b>[성우 생성]</b>으로 다시 맞춰 주세요.</li>
             <li><b>🎯 강조 키워드 자동 줌인</b> — 컷의 강조 단어가 나오는 타이밍에 화면이 1.0x→1.08x로 부드럽게 줌인했다가 돌아옵니다. 프리뷰 아래 <b>[강조 줌인]</b>으로 켜고 끕니다.</li>
             <li><b>📊 상단 진행 바 + 🎬 레터박스</b> — 영상 맨 위 0→100% 게이지와 상하 검은 띠를 각각 토글로 켭니다. 상단 타이틀 배너와 함께 켜면 배너가 띠 아래로 내려가 겹치지 않습니다.</li>
@@ -2228,6 +2236,7 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
         jCutLead: 0.2,           // J-Cut 호흡(초) — 0.2 / 0.35 / 0.5
         cutShake: false,         // 컷 진입 임팩트 셰이크
         handheld: false,         // 핸드헬드 미세 흔들림
+        fitMode: 'cover',        // ‘cover’ = 9:16 꽉 채우기(기본) · ‘contain_blur’ = 전체 보기(블러 배경)
         waveform: false,         // 실시간 음파 파형
         beatPulse: false,        // BGM 비트 펄스
         endcard: true,           // 마지막 1.5초 구독 엔드카드
@@ -2396,6 +2405,8 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
       if (g('watermarkInput')) g('watermarkInput').value = state.settings.watermark || '';
       if (g('watermarkPos')) g('watermarkPos').value = state.settings.watermarkPos || 'br';
       if (g('toggleEndFade')) g('toggleEndFade').checked = state.settings.endFade !== false;
+      if (g('toggleFitMode')) g('toggleFitMode').checked = state.settings.fitMode === 'contain_blur';
+      paintFitModeCard();
 
       paintApiDot();
     }
@@ -2561,6 +2572,7 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
             watermark: state.settings.watermark || '',
             watermarkPos: state.settings.watermarkPos || 'br',
             endFade: state.settings.endFade !== false,
+            fitMode: state.settings.fitMode === 'contain_blur' ? 'contain_blur' : 'cover',
           },
         };
         localStorage.setItem('shorts_ai_studio_autosave_v2', JSON.stringify(payload));
@@ -2614,6 +2626,7 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
           if (typeof parsed.styles.watermark === 'string') state.settings.watermark = parsed.styles.watermark;
           if (parsed.styles.watermarkPos) state.settings.watermarkPos = parsed.styles.watermarkPos;
           if (parsed.styles.endFade != null) state.settings.endFade = parsed.styles.endFade !== false;
+          if (parsed.styles.fitMode) state.settings.fitMode = parsed.styles.fitMode === 'contain_blur' ? 'contain_blur' : 'cover';
           syncSettingsUI();
         }
         if (parsed.idea && (allIdea || parsed.mode === 'idea')) applyIdeaCfg(parsed.idea);
@@ -3349,6 +3362,7 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
           speed: 1.0,
           cropFocus: 'center',
           cropX: 50,
+          panX: 0,
           narration: `${idx + 1}번째 장면입니다. Gemini 분석을 눌러 스토리를 자동 생성해 보세요.`,
           subtitle: `장면 #${idx + 1} 미리보기`,
           muteOrig: true,
@@ -3370,6 +3384,7 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
             speed: 1.0,
             cropFocus: 'center',
             cropX: 50,
+            panX: 0,
             narration: `${baseIdx + i + 1}번째 장면입니다. 대사를 적거나 AI 다시쓰기를 눌러 보세요.`,
             subtitle: `장면 #${baseIdx + i + 1}`,
             muteOrig: true,
@@ -3379,6 +3394,15 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
             ttsStatus: 'idle',
           });
         });
+      }
+
+      /* 🖼️ 가로 영상(width > height)을 새로 올리면 '전체 보기(블러 배경)'를 자동으로 켠다.
+         사용자가 체크를 끄면 언제든 9:16 꽉 채우기(cover)로 돌아간다. */
+      const wideAdded = added.find((c) => Number(c.width) > Number(c.height));
+      let autoFitOn = false;
+      if (wideAdded && state.settings.fitMode !== 'contain_blur') {
+        setFitMode('contain_blur', { skipRender: true });
+        autoFitOn = true;
       }
 
       renderClips();
@@ -3392,6 +3416,9 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
           : `${toProcess.length}개의 클립을 불러왔습니다.`,
         'success'
       );
+      if (autoFitOn) {
+        showToast("가로 영상이 감지되어 '전체 보기(블러 배경)'를 켰어요", 'info');
+      }
       const autoSil = document.getElementById('toggleAutoSilence');
       if (autoSil && autoSil.checked) detectSilenceForClips();
     }
@@ -3675,6 +3702,7 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
         speed: 1.0,
         cropFocus: 'center',
         cropX: 50,
+        panX: 0,
         narration: src ? src.narration : '',
         subtitle: src ? src.subtitle : String(best.name || '').replace(/\.[a-z0-9]+$/i, '').slice(0, 14),
         muteOrig: src ? src.muteOrig : true,
@@ -4136,6 +4164,7 @@ ${clipMetaLines.join('\n')}
             speed: Math.min(1.5, Math.max(0.8, Number(s.speed) || 1.0)),
             cropFocus: ['center', 'left', 'right'].includes(s.cropFocus) ? s.cropFocus : 'center',
             cropX: s.cropFocus === 'left' ? 0 : s.cropFocus === 'right' ? 100 : 50,
+                      panX: s.cropFocus === 'left' ? -1 : s.cropFocus === 'right' ? 1 : 0,
             narration: s.narration || '',
             subtitle: s.subtitle || '',
             muteOrig: true,
@@ -5563,9 +5592,52 @@ ${clipMetaLines.join('\n')}
     function cropXValue(seg) {
       const n = Number(seg && seg.cropX);
       if (seg && seg.cropX !== undefined && seg.cropX !== null && isFinite(n)) return Math.max(0, Math.min(100, n));
+      const p = Number(seg && seg.panX);
+      if (seg && seg.panX !== undefined && seg.panX !== null && isFinite(p)) return Math.max(0, Math.min(100, 50 + Math.max(-1, Math.min(1, p)) * 50));
       if (seg && seg.cropFocus === 'left') return 0;
       if (seg && seg.cropFocus === 'right') return 100;
       return 50;
+    }
+
+    /* ↔️ 컷별 화면 좌우 위치(panX) — -1(맨 왼쪽) ~ 0(가운데) ~ +1(맨 오른쪽). cropX(0~100)와 한 몸으로 움직인다 */
+    function panXOf(seg) {
+      const p = Number(seg && seg.panX);
+      if (seg && seg.panX !== undefined && seg.panX !== null && isFinite(p)) return Math.max(-1, Math.min(1, p));
+      return Math.max(-1, Math.min(1, (cropXValue(seg) - 50) / 50));
+    }
+
+    function panLabelOf(seg) {
+      const v = Math.round(panXOf(seg) * 100);
+      if (v === 0) return '가운데';
+      return (v < 0 ? '왼쪽 ' : '오른쪽 ') + (v > 0 ? '+' : '') + v + '%';
+    }
+
+    /* panX 를 넣으면 크롭 기준(cropX)·크롭 선택(cropFocus)이 함께 따라간다 — 프리뷰·녹화·FFmpeg 가 같은 값을 본다 */
+    function setSegPanX(seg, pan) {
+      if (!seg) return 0;
+      const v = Math.max(-1, Math.min(1, Number(pan) || 0));
+      seg.panX = Math.round(v * 100) / 100;
+      seg.cropX = Math.max(0, Math.min(100, 50 + seg.panX * 50));
+      seg.cropFocus = seg.panX <= -0.96 ? 'left' : seg.panX >= 0.96 ? 'right' : (Math.abs(seg.panX) < 0.02 ? 'center' : 'custom');
+      return seg.panX;
+    }
+
+    /* 컷 카드 안의 panX UI(퀵 버튼·슬라이더·값)를 다시 칠한다 */
+    function paintSegPanX(container, seg) {
+      const scope = container || document;
+      const v = Math.round(panXOf(seg) * 100);
+      scope.querySelectorAll(`[data-panx-val="${seg.id}"]`).forEach((el) => { el.textContent = panLabelOf(seg); });
+      scope.querySelectorAll(`[data-field="panX"][data-id="${seg.id}"]`).forEach((el) => { el.value = String(v); });
+      scope.querySelectorAll(`[data-panx-set][data-id="${seg.id}"]`).forEach((b) => {
+        const on = Math.abs(Number(b.getAttribute('data-panx-set')) * 100 - v) < 1;
+        b.classList.toggle('ring-1', on);
+        b.classList.toggle('ring-blue-400', on);
+        b.classList.toggle('text-blue-200', on);
+        b.classList.toggle('border-blue-500/60', on);
+        b.classList.toggle('bg-blue-500/15', on);
+      });
+      const sel = scope.querySelector(`select[data-field="cropFocus"][data-id="${seg.id}"]`);
+      if (sel) sel.value = seg.cropX === 50 ? 'center' : seg.cropX === 0 ? 'left' : seg.cropX === 100 ? 'right' : 'custom';
     }
 
     /* 원본 비율을 유지한 채 9:16 을 꽉 채우는 크롭(좌우 위치 반영) */
@@ -5580,9 +5652,70 @@ ${clipMetaLines.join('\n')}
         sh = vw / targetRatio;
         sy = (vh - sh) / 2;
       }
+      /* 좌우/상하로 밀어도(켄번스 드리프트·셰이크) 가장자리에 빈 띠가 생기지 않게 최소 배율을 보정한다 */
+      const zSafe = Math.max(1, 1 + (2 * Math.abs(panX || 0)) / W, 1 + (2 * Math.abs(panY || 0)) / H);
+      const zDraw = Math.max(zoom || 1, zSafe);
       ctx.translate(W / 2, H / 2);
-      ctx.scale(zoom, zoom);
+      ctx.scale(zDraw, zDraw);
       ctx.drawImage(el, sx, sy, sw, sh, -W / 2 + (panX || 0), -H / 2 + (panY || 0), W, H);
+    }
+
+    /* 🖼️ 전체 보기(블러 배경) — 원본 비율 그대로(contain) + 남는 위·아래를 같은 미디어의 블러로 채운다.
+       · 배경: 같은 프레임을 9:16에 cover로 꽉 채우고 blur + 어둡게(가장자리 테두리 방지용 1.16배 확대)
+       · 전경: Math.min(W/srcW, H/srcH) 로 비율 유지 → 기본 상태(줌 1.0)에서 좌우가 1px도 잘리지 않는다 */
+    function drawContainBlurFrame(ctx, el, vw, vh, seg, W, H, zoom, panX, panY, filterParts) {
+      const sW = Math.max(1, Number(vw) || 1080);
+      const sH = Math.max(1, Number(vh) || 1920);
+      const blurPx = Math.max(10, Math.round(W * 0.041));   // 540 기준 22px
+      const bgScale = Math.max(W / sW, H / sH) * 1.16;
+      const bw = sW * bgScale;
+      const bh = sH * bgScale;
+
+      /* ① 블러 배경 레이어 */
+      ctx.save();
+      ctx.filter = ['blur(' + blurPx + 'px) brightness(0.62) saturate(1.05)']
+        .concat(Array.isArray(filterParts) ? filterParts.filter(Boolean) : [])
+        .join(' ');
+      ctx.drawImage(el, W / 2 - bw / 2, H / 2 - bh / 2, bw, bh);
+      ctx.restore();
+
+      /* ② 전경 레이어 — 원본 비율 유지, 중앙 배치
+         · 전체 보기에서는 원본이 1px도 잘리면 안 되므로 컷별 좌우 위치(panX)는 적용하지 않고 항상 중앙에 둔다
+           (좌우 위치는 9:16 꽉 채우기(cover)에서 쓰는 값 — 카드에 안내 문구를 띄운다) */
+      const fit = Math.min(W / sW, H / sH);
+      const fw = sW * fit;
+      const fh = sH * fit;
+      ctx.save();
+      ctx.translate(W / 2, H / 2);
+      if (zoom && zoom !== 1) ctx.scale(zoom, zoom);
+      ctx.drawImage(el, -fw / 2 + (panX || 0), -fh / 2 + (panY || 0), fw, fh);
+      ctx.restore();
+    }
+
+    /* 🖼️ 전체 보기(블러 배경) 상태를 한 곳에서 바꾼다 — 토글·프리셋·가로영상 자동 감지 공통 */
+    function setFitMode(mode, opts) {
+      const o = opts || {};
+      const next = mode === 'contain_blur' ? 'contain_blur' : 'cover';
+      state.settings.fitMode = next;
+      const el = document.getElementById('toggleFitMode');
+      if (el) el.checked = next === 'contain_blur';
+      paintFitModeCard();
+      if (!o.skipSave) saveSettings();
+      if (!o.skipRender) renderPreviewFrame(state.currentTime);
+      return next;
+    }
+
+    /* 켜져 있을 때만 파란 테두리로 눈에 띄게 */
+    function paintFitModeCard() {
+      const card = document.getElementById('fitModeCard');
+      if (!card) return;
+      const on = state.settings.fitMode === 'contain_blur';
+      card.classList.toggle('border-blue-500/70', on);
+      card.classList.toggle('bg-blue-500/10', on);
+      card.classList.toggle('text-blue-100', on);
+      card.classList.toggle('border-slate-700', !on);
+      card.classList.toggle('bg-slate-800/80', !on);
+      card.classList.toggle('text-slate-300', !on);
     }
 
     function drawWatermark(ctx, W, H) {
@@ -6579,6 +6712,8 @@ ${clipMetaLines.join('\n')}
 
       const useZoom = document.getElementById('toggleKenBurns').checked;
       const trans = document.getElementById('transitionSelect').value;
+      /* 🖼️ 전체 보기(블러 배경) — 프리뷰와 녹화(MP4)가 같은 이 엔진을 쓴다 */
+      const containBlurOn = state.settings.fitMode === 'contain_blur';
       const shakeOn = !!((document.getElementById('toggleCutShake') || {}).checked);
       const handheldOn = !!((document.getElementById('toggleHandheld') || {}).checked);
 
@@ -6625,6 +6760,10 @@ ${clipMetaLines.join('\n')}
       /* 🎯 강조 키워드 자동 줌인 (1.0x → 1.08x → 복귀) */
       zoom *= punchInScale(seg, localTime);
 
+      /* 전체 보기에서는 확대가 곧 좌우 잘림이므로 카메라 무빙만 1/3로 눌러 준다(최대 1.06배).
+         원본 자막 가리기(zoom_shift)처럼 일부러 밀어 넣는 기능은 아래에서 그대로 적용된다. */
+      if (containBlurOn && zoom > 1.0005) zoom = Math.min(1.06, 1 + (zoom - 1) * 0.34);
+
       const isCardScene = seg.cardType === 'card' && seg.cardData;
 
       // 🩹 원본 자막 가리기 — 컷별 예외(maskOverride)가 있으면 그것을 따라간다
@@ -6640,7 +6779,8 @@ ${clipMetaLines.join('\n')}
       const drawSceneLayer = (extraFilter) => {
         ctx.save();
         const lut = getLutFilterString();
-        ctx.filter = [lut === 'none' ? '' : lut, extraFilter || ''].filter(Boolean).join(' ') || 'none';
+        const filterParts = [lut === 'none' ? '' : lut, extraFilter || ''].filter(Boolean);
+        ctx.filter = filterParts.join(' ') || 'none';
         if (rot) {
           ctx.translate(W / 2, H / 2);
           ctx.rotate(rot);
@@ -6658,8 +6798,9 @@ ${clipMetaLines.join('\n')}
           // 사진 컷 — 켄번스(미세 줌인 + 좌우 패닝) 또는 컷별 카메라 모션
           const iw = clip.imgEl.naturalWidth || clip.width || 1080;
           const ih = clip.imgEl.naturalHeight || clip.height || 1920;
-          const imgPan = panX + (motion ? 0 : (useZoom ? (sceneProgress - 0.5) * W * 0.035 : 0));
-          drawCoverFrame(ctx, clip.imgEl, iw, ih, seg, W, H, zoom, imgPan, panY);
+          const imgPan = containBlurOn ? 0 : panX + (motion ? 0 : (useZoom ? (sceneProgress - 0.5) * W * 0.035 : 0));
+          if (containBlurOn) drawContainBlurFrame(ctx, clip.imgEl, iw, ih, seg, W, H, zoom, imgPan, panY, filterParts);
+          else drawCoverFrame(ctx, clip.imgEl, iw, ih, seg, W, H, zoom, imgPan, panY);
         } else if (clip && clip.videoEl && clip.videoEl.readyState >= 2) {
           const v = clip.videoEl;
           const speed = Number(seg.speed) || 1.0;
@@ -6677,7 +6818,8 @@ ${clipMetaLines.join('\n')}
 
           const vw = v.videoWidth || 1080;
           const vh = v.videoHeight || 1920;
-          drawCoverFrame(ctx, v, vw, vh, seg, W, H, zoom, panX, panY);
+          if (containBlurOn) drawContainBlurFrame(ctx, v, vw, vh, seg, W, H, zoom, panX, panY, filterParts);
+          else drawCoverFrame(ctx, v, vw, vh, seg, W, H, zoom, panX, panY);
         }
         ctx.restore();
       };
@@ -7221,7 +7363,10 @@ ${clipMetaLines.join('\n')}
         const speed = Number(seg.speed) || 1.0;
         const ptsExpr = speed !== 1.0 ? `setpts=${(1 / speed).toFixed(3)}*PTS,` : '';
         const cx = (cropXValue(seg) / 100).toFixed(2);
-        const cropExpr = `scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920:(iw-1080)*${cx}:(ih-1920)/2`;
+        /* 🖼️ 전체 보기(블러 배경) — 브라우저 프리뷰/녹화와 같은 결과를 내는 ffmpeg 필터 */
+        const cropExpr = state.settings.fitMode === 'contain_blur'
+          ? 'split=2[bg][fg];[bg]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,scale=1242:2208,gblur=sigma=18,eq=brightness=-0.16[bgb];[fg]scale=1080:1920:force_original_aspect_ratio=decrease[fgs];[bgb][fgs]overlay=(W-w)/2:(H-h)/2'
+          : `scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920:(iw-1080)*${cx}:(ih-1920)/2`;
         const zoomFilter = useZoom ? `,zoompan=z='min(zoom+0.0008,1.07)':d=1:s=1080x1920:fps=30` : '';
         const safeSub = (seg.subtitle || '').replace(/[:'\\]/g, '');
         // 🩹 원본 자막 가리기 (컷별 예외 우선)
@@ -7381,6 +7526,11 @@ ${clipMetaLines.join('\n')}
 
         const clip = state.clips.find((c) => c.id === seg.clipId);
         const cx = Math.round(cropXValue(seg));
+        const panVal = Math.round(panXOf(seg) * 100);
+        const panLabel = panLabelOf(seg);
+        const fitNote = state.settings.fitMode === 'contain_blur'
+          ? '<div class="text-[9.5px] leading-snug text-amber-300/85 mt-1">🖼️ 전체 보기 중 — 원본이 다 보여 좌우가 잘리지 않으므로 <b>이 컷의 좌우 위치는 중앙 고정</b>입니다. 좌우로 잡아당기려면 위 <b>전체 보기</b>를 끄고(9:16 꽉 채우기) 쓰세요.</div>'
+          : '';
         const rateSel = seg.voiceRate && Number(seg.voiceRate) > 0 ? Number(seg.voiceRate) : '';
         const rateOpts = [['', '전역'], ['1', '1.0x'], ['1.1', '1.1x'], ['1.15', '1.15x'], ['1.2', '1.2x'], ['1.25', '1.25x'], ['1.3', '1.3x']]
           .map(([v, l]) => `<option value="${v}" ${String(rateSel) === v ? 'selected' : ''}>${l}</option>`).join('');
@@ -7495,16 +7645,20 @@ ${clipMetaLines.join('\n')}
               <input type="text" data-field="subtitle" data-id="${seg.id}" value="${esc(seg.subtitle)}" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-[11px] text-amber-200 font-medium" />
             </div>
 
+            <!-- ↔️ 컷별 화면 좌우 위치(panX) — 두 아이가 양옆으로 걸릴 때 한 명을 화면 중앙으로 끌어온다 -->
             <div class="rounded-lg bg-slate-950/60 border border-slate-800 px-2 py-1.5">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[10px] text-slate-400">가로 중심 위치</span>
-                <div class="flex items-center gap-1">
-                  <span data-cropx-val="${seg.id}" class="text-[10px] font-mono text-blue-300">${cx}%</span>
-                  <button type="button" data-center="${seg.id}" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[9.5px] text-slate-300 transition">중앙으로</button>
-                </div>
+                <span class="text-[10px] text-slate-400">↔️ 화면 좌우 위치 <span class="text-[9px] text-slate-500">(이 컷만)</span></span>
+                <span data-panx-val="${seg.id}" class="text-[10px] font-mono text-blue-300">${panLabel}</span>
               </div>
-              <input type="range" min="0" max="100" step="1" value="${cx}" data-field="cropX" data-id="${seg.id}" class="se-range w-full mt-1" />
-              <div class="flex justify-between text-[9px] text-slate-500 mt-0.5"><span>← 왼쪽</span><span>오른쪽 →</span></div>
+              <div class="grid grid-cols-3 gap-1 mt-1">
+                <button type="button" data-panx-set="-1" data-id="${seg.id}" class="px-1 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-[10px] text-slate-300 transition" title="왼쪽 기준(맨 왼쪽)으로 이 컷을 잡습니다">⬅️ 왼쪽</button>
+                <button type="button" data-panx-set="0" data-id="${seg.id}" class="px-1 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-[10px] text-slate-300 transition" title="가운데로 되돌립니다">⏺️ 가운데</button>
+                <button type="button" data-panx-set="1" data-id="${seg.id}" class="px-1 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-[10px] text-slate-300 transition" title="오른쪽 기준(맨 오른쪽)으로 이 컷을 잡습니다">➡️ 오른쪽</button>
+              </div>
+              <input type="range" min="-100" max="100" step="1" value="${panVal}" data-field="panX" data-id="${seg.id}" class="se-range w-full mt-1.5" title="왼쪽 끝(-100%) ~ 오른쪽 끝(+100%) 미세 조절" />
+              <div class="flex justify-between text-[9px] text-slate-500 mt-0.5"><span>← 왼쪽 끝 -100%</span><span>가운데</span><span>+100% 오른쪽 끝 →</span></div>
+              ${fitNote}
             </div>
 
             <div>
@@ -7538,6 +7692,21 @@ ${clipMetaLines.join('\n')}
         });
       });
 
+      /* ↔️ 퀵 버튼 — 이 컷만 왼쪽/가운데/오른쪽으로 */
+      container.querySelectorAll('[data-panx-set]').forEach((btn) => {
+        btn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          const id = btn.getAttribute('data-id');
+          const seg = state.segments.find((s) => s.id === id);
+          if (!seg) return;
+          setSegPanX(seg, Number(btn.getAttribute('data-panx-set')) || 0);
+          paintSegPanX(container, seg);
+          renderPreviewFrame(state.currentTime);
+          saveProjectAutosave();
+          showToast('↔️ 이 컷 화면 위치: ' + panLabelOf(seg) + ' (프리뷰·녹화 공통)', 'info');
+        });
+      });
+
       container.querySelectorAll('[data-field]').forEach((el) => {
         el.addEventListener('input', () => {
           const id = el.getAttribute('data-id');
@@ -7545,6 +7714,12 @@ ${clipMetaLines.join('\n')}
           const seg = state.segments.find((s) => s.id === id);
           if (!seg) return;
 
+          if (field === 'panX') {
+            setSegPanX(seg, (Number(el.value) || 0) / 100);
+            paintSegPanX(container, seg);
+            renderPreviewFrame(state.currentTime);
+            return;
+          }
           if (field === 'startSec') {
             seg.startSec = Math.max(0, Number(el.value) || 0);
             const clip = state.clips.find((c) => c.id === seg.clipId);
@@ -7580,6 +7755,8 @@ ${clipMetaLines.join('\n')}
           } else if (field === 'cropX') {
             seg.cropX = Math.max(0, Math.min(100, Number(el.value) || 0));
             seg.cropFocus = seg.cropX <= 2 ? 'left' : seg.cropX >= 98 ? 'right' : 'custom';
+            seg.panX = Math.round((seg.cropX - 50) / 50 * 100) / 100;
+            paintSegPanX(container, seg);
             const badge = container.querySelector(`[data-cropx-val="${id}"]`);
             if (badge) badge.textContent = Math.round(seg.cropX) + '%';
             const sel = container.querySelector(`select[data-field="cropFocus"][data-id="${id}"]`);
@@ -7589,10 +7766,12 @@ ${clipMetaLines.join('\n')}
             if (el.value === 'left') seg.cropX = 0;
             else if (el.value === 'right') seg.cropX = 100;
             else if (el.value === 'center') seg.cropX = 50;
+            if (el.value !== 'custom') seg.panX = Math.round((seg.cropX - 50) / 50 * 100) / 100;
             const range = container.querySelector(`input[data-field="cropX"][data-id="${id}"]`);
             if (range) range.value = String(Math.round(cropXValue(seg)));
             const badge = container.querySelector(`[data-cropx-val="${id}"]`);
             if (badge) badge.textContent = Math.round(cropXValue(seg)) + '%';
+            paintSegPanX(container, seg);
           } else if (field === 'voiceRate') {
             seg.voiceRate = el.value ? Number(el.value) : null;
             if (seg.ttsStatus === 'ready' || seg.ttsStatus === 'webspeech') seg.ttsStatus = 'idle';
@@ -7619,6 +7798,7 @@ ${clipMetaLines.join('\n')}
           if (!seg) return;
           seg.cropX = 50;
           seg.cropFocus = 'center';
+          seg.panX = 0;
           renderSegments();
           renderPreviewFrame(state.currentTime);
           saveProjectAutosave();
@@ -8601,6 +8781,7 @@ ${clipMetaLines.join('\n')}
         speed: 1,
         cropFocus: 'center',
         cropX: 50,
+        panX: 0,
         narration: '',
         subtitle: '',
         muteOrig: true,
@@ -8655,6 +8836,7 @@ ${clipMetaLines.join('\n')}
         speed: 1.0,
         cropFocus: 'center',
         cropX: 50,
+        panX: 0,
         narration: sc.narration || '',
         subtitle: sc.subtitle || '',
         muteOrig: true,
@@ -10779,6 +10961,7 @@ ${clipMetaLines.join('\n')}
         watermark: state.settings.watermark || '',
         watermarkPos: state.settings.watermarkPos || 'br',
         endFade: state.settings.endFade !== false,
+        fitMode: state.settings.fitMode === 'contain_blur' ? 'contain_blur' : 'cover',
         brandAccent: brandAccentColor(),
         brandFont: state.settings.brandFont || 'sans',
       };
@@ -10805,6 +10988,7 @@ ${clipMetaLines.join('\n')}
       state.settings.watermark = p.watermark || '';
       state.settings.watermarkPos = p.watermarkPos || (p.watermark ? 'br' : 'none');
       state.settings.endFade = p.endFade !== false;
+      if (p.fitMode) setFitMode(p.fitMode, { skipRender: true, skipSave: true });
       if (p.brandAccent) state.settings.brandAccent = p.brandAccent;
       if (p.brandFont) { state.settings.brandFont = p.brandFont; loadBrandFont(p.brandFont); }
       saveSettings();
@@ -11370,6 +11554,7 @@ ${clipMetaLines.join('\n')}
           speed: 1.0,
           cropFocus: 'center',
           cropX: 50,
+          panX: 0,
           narration: '새로 추가된 장면의 내레이션을 입력하세요.',
           subtitle: '새 자막 입력',
           muteOrig: true,
@@ -11557,6 +11742,21 @@ ${clipMetaLines.join('\n')}
           renderPreviewFrame(state.currentTime);
           showToast(shakeEl.checked ? '💥 컷 진입 임팩트 셰이크 ON' : '임팩트 셰이크 OFF', 'info');
         });
+      }
+      const fitEl = document.getElementById('toggleFitMode');
+      if (fitEl) {
+        fitEl.checked = state.settings.fitMode === 'contain_blur';
+        fitEl.addEventListener('change', () => {
+          setFitMode(fitEl.checked ? 'contain_blur' : 'cover', { skipRender: true });
+          renderPreviewFrame(state.currentTime);
+          showToast(
+            fitEl.checked
+              ? '🖼️ 전체 보기(블러 배경) ON — 가로 영상이 잘리지 않고 위아래가 같은 영상 블러로 채워집니다'
+              : '전체 보기 OFF — 9:16을 꽉 채우는 크롭(cover)으로 돌아갑니다',
+            'info'
+          );
+        });
+        paintFitModeCard();
       }
       const handEl = document.getElementById('toggleHandheld');
       if (handEl) {

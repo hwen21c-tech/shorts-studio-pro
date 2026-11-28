@@ -6,9 +6,21 @@
 |---|---|
 | 사이트 | https://shorts-studio-pro.vercel.app |
 | 화면 | `index.html` (sd_live/public/shorts-editor.html 기반) |
-| PWA | `manifest.json` (id·start_url·scope = `/`), `sw.js` (`shorts-studio-pro-v12`) |
+| PWA | `manifest.json` (id·start_url·scope = `/`), `sw.js` (`shorts-studio-pro-v15`) |
 | API | `https://stock-dashboard-live-bice.vercel.app/api/content-ai`, `/api/tts` (크로스 오리진) |
 | 잠금 | 가족 PIN 0623 (화면 가림) |
+
+## 최근 추가 (2026-11-28 · 가로 영상 전체 보기(블러 배경) · sw v15)
+
+| 위치 | 기능 | 조작 |
+|---|---|---|
+| 편집·아이디어 공통 | 🖼️ **전체 보기(블러 배경)** | 가로 영상(16:9 등)을 9:16 캔버스에 **좌우 잘림 없이 원본 비율 그대로**(`contain`) 넣고, 남는 위·아래를 **같은 영상의 블러 배경**(`blur(22px) brightness(0.62)`, 1.16배 확대로 가장자리 테두리 제거)으로 채운다. 프리뷰 바로 아래 `🖼️ 전체 보기(블러 배경)` 체크로 켜고 끈다 |
+| 편집 | 자동 켜기 | **가로 영상(`width > height`)을 새로 올리면 자동으로 켜고** 토스트로 알린다. 체크를 끄면 기존 **9:16 꽉 채우기(cover)** 로 돌아간다 |
+| 공통·저장 | 유지 | `state.settings.fitMode`(`cover` 기본 / `contain_blur`) — 설정·채널 프리셋·프로젝트 자동 저장(`styles.fitMode`)에 함께 담긴다 |
+| 공통·연출 | 카메라 무빙 | 전체 보기에서는 확대가 곧 좌우 잘림이므로 줌 계열 모션을 **1/3로 눌러**(최대 1.06배) 잘림을 최소화한다. 원본 자막 가리기(`zoom_shift`)는 그대로 적용. 기본 상태(줌 1.0)는 **픽셀 단위로 정확히 맞는다** |
+| 내보내기 | MP4/WebM | 프리뷰와 **같은 `renderPreviewFrame` 엔진**으로 그리므로 녹화 결과도 동일. `FFmpeg 명령어` 복사본도 `split → gblur 배경 + overlay` 필터로 같은 결과를 낸다 |
+
+- 원본 비율 계산: 전경 `Math.min(canvasW/srcW, canvasH/srcH)` → 1280×720(16:9)은 540×303.75로 중앙 배치, 위아래 328px씩이 블러 배경.
 
 ## 최근 추가 (2026-11-28 · 아이디어 6종 · 클립 자동편집 3종 · AI 티 빼기 · 수익화 수신 · sw v12)
 
