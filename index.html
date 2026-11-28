@@ -5707,9 +5707,12 @@ ${clipMetaLines.join('\n')}
 
     /* 켜져 있을 때만 파란 테두리로 눈에 띄게 */
     function paintFitModeCard() {
+      const onMode = state.settings.fitMode === 'contain_blur';
+      /* 모드를 바꾸면 컷 카드의 안내 문구도 바로 따라간다(카드를 다시 그리지 않고 표시만 토글) */
+      document.querySelectorAll('[data-fit-note]').forEach((el) => { el.style.display = onMode ? '' : 'none'; });
       const card = document.getElementById('fitModeCard');
       if (!card) return;
-      const on = state.settings.fitMode === 'contain_blur';
+      const on = onMode;
       card.classList.toggle('border-blue-500/70', on);
       card.classList.toggle('bg-blue-500/10', on);
       card.classList.toggle('text-blue-100', on);
@@ -7528,9 +7531,7 @@ ${clipMetaLines.join('\n')}
         const cx = Math.round(cropXValue(seg));
         const panVal = Math.round(panXOf(seg) * 100);
         const panLabel = panLabelOf(seg);
-        const fitNote = state.settings.fitMode === 'contain_blur'
-          ? '<div class="text-[9.5px] leading-snug text-amber-300/85 mt-1">🖼️ 전체 보기 중 — 원본이 다 보여 좌우가 잘리지 않으므로 <b>이 컷의 좌우 위치는 중앙 고정</b>입니다. 좌우로 잡아당기려면 위 <b>전체 보기</b>를 끄고(9:16 꽉 채우기) 쓰세요.</div>'
-          : '';
+        const fitNote = `<div data-fit-note class="text-[9.5px] leading-snug text-amber-300/85 mt-1" style="display:${state.settings.fitMode === 'contain_blur' ? '' : 'none'}">🖼️ 전체 보기 중 — 원본이 다 보여 좌우가 잘리지 않으므로 <b>이 컷의 좌우 위치는 중앙 고정</b>입니다. 좌우로 잡아당기려면 위 <b>전체 보기</b>를 끄고(9:16 꽉 채우기) 쓰세요.</div>`;
         const rateSel = seg.voiceRate && Number(seg.voiceRate) > 0 ? Number(seg.voiceRate) : '';
         const rateOpts = [['', '전역'], ['1', '1.0x'], ['1.1', '1.1x'], ['1.15', '1.15x'], ['1.2', '1.2x'], ['1.25', '1.25x'], ['1.3', '1.3x']]
           .map(([v, l]) => `<option value="${v}" ${String(rateSel) === v ? 'selected' : ''}>${l}</option>`).join('');
