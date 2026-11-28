@@ -726,6 +726,21 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
         <div id="silenceReport" class="text-[10px] leading-relaxed text-slate-500">영상 클립의 소리를 브라우저에서 분석해 무음 구간을 찾습니다(사진은 제외). 찾은 뒤 [컷 분할·압축]을 누르면 무음이 빠지고 발화 구간만 컷으로 남습니다.</div>
       </div>
 
+      <!-- ⚡ 하이라이트(소리 피크) 자동 후킹 -->
+      <div class="glass-panel rounded-2xl p-4 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
+            <span>⚡</span> 하이라이트 자동 후킹
+          </h2>
+          <span class="text-[9.5px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">소리 피크</span>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button id="btnPeakFind" type="button" class="py-1.5 rounded-lg text-[11px] font-semibold bg-amber-600/20 hover:bg-amber-600/30 text-amber-200 border border-amber-500/35 transition">소리 피크 찾기</button>
+          <button id="btnPeakApply" type="button" class="py-1.5 rounded-lg text-[11px] font-bold bg-amber-600 hover:bg-amber-500 text-white transition">1번 컷으로 배치</button>
+        </div>
+        <div id="peakReport" class="text-[10px] leading-relaxed text-slate-500">업로드한 영상의 소리를 분석해 가장 에너지가 큰 3초를 찾습니다. 그 구간을 1번 컷으로 올리면 첫 3초 후킹이 됩니다.</div>
+      </div>
+
       <!-- 🔎 유튜브 유사 스토리 검색 — 키워드로 실제 검색 → 대본 방향에 넣기 -->
       <div id="ytStoryCard" class="glass-panel rounded-2xl p-4 space-y-2">
         <div class="flex items-center justify-between gap-2">
@@ -768,6 +783,10 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
         </div>
 
         <div class="pt-0.5 space-y-2">
+          <label class="flex items-center justify-between gap-2 text-[10.5px] text-slate-300 cursor-pointer rounded-lg bg-slate-900/60 border border-slate-800 px-2 py-1.5">
+            <span>⏱️ 컷 길이 ↔ 대사 글자수 자동 맞춤 <span class="text-[9px] text-slate-500">5.5자/초</span></span>
+            <input id="toggleSyncScript" type="checkbox" checked class="rounded border-slate-600 bg-slate-900 text-blue-500" />
+          </label>
           <button id="btnAnalyzeGemini" type="button" class="w-full py-2.5 px-3 rounded-xl text-xs font-bold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-lg shadow-blue-600/20 transition flex items-center justify-center gap-2">
             <i data-lucide="brain-circuit" class="w-4 h-4"></i>
             <span>Gemini로 영상 분석 &amp; 스토리·메타 생성</span>
@@ -823,6 +842,9 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
         <div class="flex items-center gap-1.5 flex-wrap">
           <button id="ideaTopicBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/40 transition flex items-center gap-1">
             <span>⚡</span><span>주제 추천</span>
+          </button>
+          <button id="btnContentRecv" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 border border-emerald-500/40 transition flex items-center gap-1" title="수익화 스튜디오에서 [🎬 독립 쇼츠 스튜디오로 보내기]로 넘긴 대본을 다시 불러옵니다">
+            <span>💰</span><span>수익화 대본 수신</span>
           </button>
           <span class="text-[10px] text-slate-500">"오늘 뭐 찍지?" 싫으면 눌러 보세요</span>
         </div>
@@ -973,11 +995,42 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
             <select id="ideaParticleSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-[11px] text-slate-100 focus:outline-none focus:border-amber-500">
               <option value="none">없음</option>
               <option value="dust">빛 먼지 (보케)</option>
+              <option value="spark">✨ 스파크 · 빛 번짐</option>
+              <option value="bokeh">🔵 미세 빛망울 (보케)</option>
               <option value="grain">필름 그레인</option>
               <option value="rain">감성 빗줄기</option>
               <option value="snow">눈송이</option>
             </select>
           </div>
+        </div>
+
+        <!-- 🎥 그림체·색감 앵커 고정 · 영화적 구도 · 오버레이 -->
+        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10.5px] font-semibold text-slate-300">🎥 그림 일관성 · 영화적 구도</span>
+            <span id="ideaLookBadge" class="idea-badge bg-slate-800 text-slate-400">앵커 대기</span>
+          </div>
+          <label class="flex items-center justify-between gap-2 text-[10.5px] text-slate-300 cursor-pointer">
+            <span>전 컷 그림체·색감 앵커 고정 <span class="text-[9px] text-slate-500">1번 컷 기준</span></span>
+            <input id="ideaLookLock" type="checkbox" checked class="rounded border-slate-600 bg-slate-900 text-amber-500" />
+          </label>
+          <label class="flex items-center justify-between gap-2 text-[10.5px] text-slate-300 cursor-pointer">
+            <span>영화적 구도 자동 보강 <span class="text-[9px] text-slate-500">35mm · 심도 · 조명</span></span>
+            <input id="ideaCinePrompt" type="checkbox" checked class="rounded border-slate-600 bg-slate-900 text-amber-500" />
+          </label>
+          <div class="flex items-center gap-1.5">
+            <span class="text-[10px] text-slate-400 shrink-0">오버레이 강도</span>
+            <select id="ideaParticleAmt" class="flex-1 min-w-0 rounded-lg bg-slate-900 border border-slate-700 px-1.5 py-1 text-[10.5px] text-slate-100 focus:outline-none focus:border-amber-500">
+              <option value="0.6">약하게</option>
+              <option value="1" selected>보통</option>
+              <option value="1.5">강하게</option>
+            </select>
+          </div>
+          <label class="flex items-center justify-between gap-2 text-[10px] text-slate-400 cursor-pointer">
+            <span>내 클립(편집 탭)에도 오버레이</span>
+            <input id="ideaOverlayClips" type="checkbox" checked class="rounded border-slate-600 bg-slate-900 text-amber-500" />
+          </label>
+          <div id="ideaLookNote" class="text-[9px] text-slate-500 leading-relaxed">1번 컷이 그려지면 그 그림에서 색을 뽑아 팔레트로 고정하고, 이후 컷 프롬프트에 같은 주인공·색감·조명을 자동으로 붙입니다.</div>
         </div>
 
         <!-- ⚡ Pollinations 모델 · 병렬 동시 생성 -->
@@ -1012,8 +1065,19 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
               <span>BGM 비트 펄스</span>
             </label>
             <label class="flex items-center gap-1 text-[10.5px] text-slate-300 cursor-pointer">
-              <input id="ideaEndcardToggle" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-amber-500" />
-              <span>마지막 1.5초 구독 엔드카드</span>
+              <input id="ideaEndcardToggle" type="checkbox" checked class="rounded border-slate-600 bg-slate-900 text-amber-500" />
+              <span>자동 엔드카드 (마지막 1.5초)</span>
+            </label>
+          </div>
+          <div class="rounded-lg bg-slate-950/60 border border-slate-800 p-1.5 space-y-1">
+            <label class="flex items-center justify-between gap-2 text-[10px] text-slate-300 cursor-pointer">
+              <span>🔔 다음 편 예고 배지 <span class="text-[9px] text-slate-500">엔드카드에 함께</span></span>
+              <input id="ideaEndcardTease" type="checkbox" checked class="rounded border-slate-600 bg-slate-900 text-amber-500" />
+            </label>
+            <input id="ideaNextTeaser" type="text" placeholder="다음 편 예고 (예: 3편 — 커피 끊는 법)" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1 text-[10.5px] text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+            <label class="flex items-center justify-between gap-2 text-[10px] text-slate-300 cursor-pointer">
+              <span>＋1.5초 아웃트로 컷 <span class="text-[9px] text-slate-500">엔드카드 전용</span></span>
+              <input id="ideaOuttroToggle" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-amber-500" />
             </label>
           </div>
         </div>
@@ -1265,6 +1329,16 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
               <span>강조 줌인</span>
             </label>
           </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <label class="flex items-center justify-center gap-1 text-[10.5px] text-slate-300 cursor-pointer bg-slate-800/80 px-1.5 py-1 rounded-lg border border-slate-700" title="컷이 바뀌는 순간 0.3초 카메라 임팩트 흔들림">
+              <input id="toggleCutShake" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-blue-500" />
+              <span>임팩트 셰이크</span>
+            </label>
+            <label class="flex items-center justify-center gap-1 text-[10.5px] text-slate-300 cursor-pointer bg-slate-800/80 px-1.5 py-1 rounded-lg border border-slate-700" title="핸드헬드 캠처럼 미세하게 흔들리는 손맛">
+              <input id="toggleHandheld" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-blue-500" />
+              <span>핸드헬드</span>
+            </label>
+          </div>
         </div>
 
         <!-- 내보내기 진행률 (%) -->
@@ -1406,6 +1480,8 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
                 <option value="fade">0.2초 크로스페이드</option>
                 <option value="flash">화이트 플래시 컷</option>
                 <option value="glitch">글리치 (RGB 분리)</option>
+                <option value="crossblur">부드러운 크로스 블러</option>
+                <option value="glow">빛 번짐 글로우</option>
                 <option value="zoom">줌 펀치 전환</option>
                 <option value="cut">하드 컷</option>
               </select>
@@ -1513,10 +1589,17 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
             <span id="origVolVal" class="text-[10px] font-mono text-slate-400">20%</span>
           </div>
           <input id="origVolumeRange" type="range" min="0" max="100" step="5" value="20" class="se-range w-full" />
-          <label class="flex items-center justify-between gap-1.5 text-[10.5px] text-slate-300 cursor-pointer">
-            <span>J-Cut <span class="text-[9px] text-slate-500">다음 컷 소리 먼저 (0.35초)</span></span>
-            <input id="toggleJCut" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-blue-500" />
-          </label>
+          <div class="flex items-center justify-between gap-1.5">
+            <label class="flex items-center gap-1.5 text-[10.5px] text-slate-300 cursor-pointer">
+              <input id="toggleJCut" type="checkbox" checked class="rounded border-slate-600 bg-slate-900 text-blue-500" />
+              <span>J-Cut <span class="text-[9px] text-slate-500">다음 컷 소리 먼저</span></span>
+            </label>
+            <select id="jCutLeadSelect" class="rounded-lg bg-slate-900 border border-slate-700 px-1.5 py-1 text-[10.5px] text-slate-100 focus:outline-none focus:border-blue-500">
+              <option value="0.2" selected>0.2초 (기본)</option>
+              <option value="0.35">0.35초</option>
+              <option value="0.5">0.5초</option>
+            </select>
+          </div>
           <label class="flex items-center gap-1.5 text-[10.5px] text-slate-300 cursor-pointer">
             <input id="toggleEndFade" type="checkbox" checked class="rounded border-slate-600 bg-slate-900 text-blue-500" />
             <span>엔딩 BGM 페이드아웃 (마지막 1.2초)</span>
@@ -1947,7 +2030,11 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
           <ul class="list-disc pl-4 mt-1 space-y-0.5">
             <li><b>가로 영상 좌·우 위치</b>: 슬라이더를 밀면 9:16 안에서 피사체를 가운데로 맞출 수 있습니다.</li>
             <li><b>⏱️ 대본 맞춤</b>: 컷 카드의 <b>⏱️ 대본 맞춤</b>을 누르면 그 컷 <b>길이(초)</b>가 대본·성우 분량에 맞춰지고, 패널 오른쪽 위 <b>⏱️ 전체 대본 맞춤</b>은 모든 컷을 한 번에 맞춥니다.</li>
-            <li><b>🔊 원본 현장음</b>: 컷 카드의 <b>🔊 원본 현장음</b>을 켜면 그 컷 현장 소리가 왼쪽 <b>원본 현장음 (ASMR)</b> 볼륨(기본 20%)으로 깔리고 녹화 오디오에도 들어갑니다. <b>J-Cut</b>을 켜면 다음 컷 목소리가 0.35초 먼저 시작해 컷이 부드러워집니다.</li>
+            <li><b>🔊 원본 현장음</b>: 컷 카드의 <b>🔊 원본 현장음</b>을 켜면 그 컷 현장 소리가 왼쪽 <b>원본 현장음 (ASMR)</b> 볼륨(기본 20%)으로 깔리고 녹화 오디오에도 들어갑니다. <b>J-Cut</b>은 기본 0.2초로 켜져 있어 다음 컷 목소리가 살짝 먼저 들어오고, 0.2/0.35/0.5초 중에서 고를 수 있습니다.</li>
+            <li><b>🎥 그림 일관성</b>: 첫 컷이 그려지면 그 그림의 색을 뽑아 <b>팔레트로 고정</b>하고, 이후 모든 컷 프롬프트에 같은 주인공·색감·조명(35mm 시네마틱 구도)을 자동으로 붙입니다.</li>
+            <li><b>💥 새 화면 연출</b>: 전환 효과에 <b>크로스 블러·빛 번짐 글로우</b>, 화면 연출에 <b>임팩트 셰이크·핸드헬드</b>, 그림 오버레이에 <b>스파크·빛망울</b>과 강도 조절이 추가되었습니다(프리뷰 = 녹화).</li>
+            <li><b>⚡ 하이라이트 후킹</b>: 영상 소리의 에너지 피크를 찾아 가장 센 3초를 <b>1번 컷</b>으로 올립니다. <b>🤖 AI 스토리</b>는 클립 중간 프레임을 실제로 보내 대사를 쓰고, 컷 길이에 맞춰 글자수를 자동으로 맞춥니다(5.5자/초).</li>
+            <li><b>💰 수익화 대본 수신</b>: 수익화 스튜디오의 [🎬 독립 쇼츠 스튜디오로 보내기]를 누르면 제목·대본이 컷으로 자동으로 들어옵니다.</li>
             <li><b>시작·끝(초)</b>: 영상에서 쓸 구간을 초 단위로 직접 지정합니다. <b>배속</b>과 함께 즉시 프리뷰에 반영됩니다.</li>
             <li><b>✨ AI 다시쓰기</b>: 마음에 안 드는 한 컷의 대본·자막만 다시 씁니다.</li>
             <li><b>성우 톤·속도</b>: 프리뷰 아래 <b>🎨 공통 꾸미기 · 오디오</b>에서 <b>무료 성우 6종 톤 프리셋</b>(선히 밝은 톤 +2Hz/1.12x 등)을 🔊 샘플로 들어보고 고릅니다. 속도 1.0x~1.3x는 그 위에 곱해지고, 컷 카드에서 컷별로도 바꿀 수 있습니다. 내보내기 전에 성우 음성이 빠진 컷은 자동으로 채웁니다.</li>
@@ -2097,10 +2184,15 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
         mascot: 'none',          // none | cat | robot | fox | bear
         overlay: 'none',         // none | news | kakao | comment
         origVolume: 20,          // 원본 현장음(ASMR) 볼륨 %
-        jCut: false,             // J-Cut — 다음 컷 목소리 선행
+        jCut: true,              // J-Cut — 다음 컷 목소리 선행 (기본 0.2초)
+        jCutLead: 0.2,           // J-Cut 호흡(초) — 0.2 / 0.35 / 0.5
+        cutShake: false,         // 컷 진입 임팩트 셰이크
+        handheld: false,         // 핸드헬드 미세 흔들림
         waveform: false,         // 실시간 음파 파형
         beatPulse: false,        // BGM 비트 펄스
-        endcard: false,          // 마지막 1.5초 구독 엔드카드
+        endcard: true,           // 마지막 1.5초 구독 엔드카드
+        endcardTease: true,      // 엔드카드에 다음 편 예고 배지
+        endcardTeaser: '',       // 다음 편 예고 문구
       },
       server: { checked: false, keyConfigured: false, model: '' },
       undoStack: [],
@@ -2155,6 +2247,11 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
         seed: 4200,
         engine: 'pollinations',    // pollinations | gemini_image | canvas_art
         particle: 'none',
+        particleAmt: 1,            // 오버레이 강도 (0.6 / 1 / 1.5)
+        overlayClips: true,        // 편집 탭 내 클립에도 오버레이
+        lookLock: true,            // 전 컷 그림체·색감 앵커 고정
+        cinePrompt: true,          // 영화적 구도 자동 보강
+        look: null,                // { styleKey, character, palette[], lighting, fromCut }
         autoTrim: true,
         keywordSfx: true,
         hookStyle: 'auto',         // 🪝 오프닝 후킹 — auto | question | shock | number | empathy | warn | secret
@@ -2180,6 +2277,7 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
       activeBgmNodes: [],
       activeTtsSource: null,
       lastPlayedSegId: null,
+      cutSnap: null,             // 컷 끝 프레임 스냅샷(크로스 블러 전환용)
     };
 
     const TRACK_COLORS = ['bg-blue-600/80', 'bg-indigo-600/80', 'bg-purple-600/80', 'bg-emerald-600/80', 'bg-amber-600/80', 'bg-rose-600/80'];
@@ -2647,6 +2745,100 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
         + (n < state.segments.length ? ' (대본이 없는 ' + (state.segments.length - n) + '컷은 그대로)' : ''), 'success');
     }
 
+    /* ==================== ⏱️ 컷 길이 ↔ 대사 글자수 동기화 (초당 5.5자) ==================== */
+    const IDEA_CHARS_PER_SEC = 5.5;
+
+    /* 대사를 최대 글자수에 맞춰 압축 — ①군더더기 ②쉼표 구 ③단어 경계(음절 절대 안 자름) */
+    function compressNarration(text, maxChars) {
+      const norm = (s) => String(s || '').replace(/\s+/g, '').length;
+      let t = String(text || '').replace(/\s+/g, ' ').trim();
+      if (!t || norm(t) <= maxChars) return { text: t, changed: false };
+      const before = norm(t);
+      const fillers = /(^|\s)(진짜|정말|사실|그냥|약간|조금|되게|완전|엄청|아주|매우|솔직히|어쩌면|그런데|근데)(?=\s|$|[,.!?])/g;
+      t = t.replace(fillers, ' ').replace(/(^|\s)좀(?=\s|$)/g, ' ').replace(/\s{2,}/g, ' ').trim();
+      if (norm(t) <= maxChars) return { text: t, changed: true, before };
+      const clauses = t.split(/\s*,\s*/).filter(Boolean);
+      if (clauses.length >= 2) {
+        const joined = norm(clauses[0] + clauses[clauses.length - 1]) <= maxChars
+          ? clauses[0] + ', ' + clauses[clauses.length - 1]
+          : clauses[0];
+        const clean = joined.replace(/[,\s]+$/, '');
+        if (norm(clean) <= maxChars) return { text: clean, changed: true, before };
+      }
+      const words = t.split(/\s+/).filter(Boolean);
+      const out = [];
+      let used = 0;
+      for (const w of words) {
+        if (used + norm(w) > maxChars) break;
+        out.push(w); used += norm(w);
+      }
+      if (!out.length) return { text: '', changed: true, before };
+      let cut = out.join(' ').replace(/[,·]$/, '');
+      if (!/[.!?…]$/.test(cut)) cut += '…';
+      return { text: cut, changed: true, before, truncated: true };
+    }
+
+    /* 한 컷: 대사 분량에 맞춰 컷 길이를 늘리거나 줄이고, 클립이 짧아 못 늘리면 대사를 압축한다 */
+    function syncSegTextToCut(seg) {
+      if (!seg || seg.isOuttro) return '';
+      const text = String(seg.narration || '').trim();
+      if (!text) return '';
+      const dur = Number(seg.durationSec) || 3;
+      const chars = text.replace(/\s+/g, '').length;
+      const need = Math.max(1.5, chars / IDEA_CHARS_PER_SEC + 0.35);
+      const clip = state.clips.find((c) => c.id === seg.clipId);
+      const sp = Number(seg.speed) || 1;
+      let maxDur = 60;
+      if (clip && !clip.isImage && clip.duration) maxDur = Math.max(0.8, (Number(clip.duration) - (Number(seg.startSec) || 0)) / sp);
+      if (need > dur + 0.15) {
+        if (need <= maxDur + 0.05) {
+          seg.durationSec = Number(Math.min(maxDur, need).toFixed(1));
+          return 'extended';
+        }
+        const budget = Math.max(4, Math.floor(maxDur * IDEA_CHARS_PER_SEC));
+        const res = compressNarration(text, budget);
+        if (res.changed && res.text && res.text !== text) {
+          seg.narration = res.text;
+          seg.ttsAudioBuffer = null;
+          seg.ttsAudioUrl = null;
+          seg.wordTimings = null;
+          if (seg.ttsStatus === 'ready') seg.ttsStatus = 'idle';
+          seg.scriptFit = res.truncated ? 'truncated' : 'compressed';
+          return seg.scriptFit;
+        }
+        return '';
+      }
+      if (need < dur - 0.6 && !seg.ttsAudioBuffer) {
+        seg.durationSec = Number(Math.max(1.2, need).toFixed(1));
+        return 'shrunk';
+      }
+      return '';
+    }
+
+    function syncAllTextToCuts(opts) {
+      const o = opts || {};
+      if (!state.segments.length) { if (!o.quiet) showToast('맞출 컷이 없습니다.', 'warn'); return null; }
+      if (!o.noHistory) pushHistory();
+      const tally = { extended: 0, shrunk: 0, compressed: 0, truncated: 0 };
+      state.segments.forEach((seg) => {
+        const r = syncSegTextToCut(seg);
+        if (r && tally[r] != null) tally[r]++;
+      });
+      renderSegments();
+      if (state.mode === 'idea') renderIdeaAll();
+      renderVisualTracks();
+      renderPreviewFrame(Math.min(state.currentTime, getTotalDuration()));
+      saveProjectAutosave();
+      const total = tally.extended + tally.shrunk + tally.compressed + tally.truncated;
+      if (!o.quiet) {
+        if (!total) showToast('⏱️ 모든 컷이 이미 대사 분량(5.5자/초)과 맞습니다.', 'info');
+        else showToast('⏱️ 글자수↔컷 길이 맞춤 — 길이 조정 ' + (tally.extended + tally.shrunk) + '컷'
+          + (tally.compressed + tally.truncated ? ' · 대사 압축 ' + (tally.compressed + tally.truncated) + '컷' : '')
+          + (tally.truncated ? ' (일부는 단어 경계에서 줄였으니 대본을 확인하세요)' : ''), 'success');
+      }
+      return tally;
+    }
+
     async function handleBgmUpload(file, opts) {
       if (!file) return false;
       try {
@@ -2841,6 +3033,160 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
       const hasLocal = !!auraReadLocal();
       if (!want && !hasLocal) return;
       setTimeout(() => { receiveAuraBgm({ auto: !want }).catch(() => {}); }, 700);
+    }
+
+    /* ===================================================================
+       💰 수익화 스튜디오 → 쇼츠 대본 자동 수신 (넘김 계약 content_to_shorts_v1)
+       · 수익화(content-v2)가 같은 오리진 localStorage 에 {v,kind,title,script,at} 를 남기고
+         ?from=content 로 새 탭을 열면, 여기서 읽어 제목·대본·컷으로 꽂고 저장값을 지운다.
+       =================================================================== */
+    const CONTENT_KEY = 'content_to_shorts_v1';
+    const CONTENT_FRESH_MS = 30 * 60 * 1000;   // 30분 이내만 유효
+
+    function contentReadPayload() {
+      try {
+        const raw = localStorage.getItem(CONTENT_KEY);
+        if (!raw) return null;
+        const o = JSON.parse(raw);
+        if (!o || typeof o !== 'object') return null;
+        return o;
+      } catch (_) { return null; }
+    }
+
+    function contentClear() {
+      try { localStorage.removeItem(CONTENT_KEY); } catch (_) {}
+    }
+
+    function contentStripQuery() {
+      try {
+        const u = new URL(location.href);
+        if (u.searchParams.get('from') === 'content') {
+          u.searchParams.delete('from');
+          history.replaceState(null, '', u.pathname + (u.search ? u.search : '') + u.hash);
+        }
+      } catch (_) {}
+    }
+
+    /* 대본 파싱 — "말: ..." 줄만 모아 컷으로 쓴다(시간머리·[CTA] 줄은 버린다) */
+    function contentParseScript(script) {
+      const cuts = [];
+      String(script || '').split(/\r?\n/).forEach((raw) => {
+        const line = String(raw || '').trim();
+        const m = /^(?:말|대사|내레이션)\s*[:：]\s*(.+)$/.exec(line);
+        if (m && m[1].trim()) cuts.push(m[1].trim());
+      });
+      return cuts;
+    }
+
+    function contentSubtitle(text, i) {
+      const clean = String(text || '').replace(/[#*_>`~]/g, '').replace(/\s+/g, ' ').trim();
+      const first = (clean.split(/[.!?。]/)[0] || clean).trim();
+      if (first.length <= 14) return first || ('컷 ' + (i + 1));
+      const words = first.split(' ');
+      let out = '';
+      for (const w of words) {
+        if ((out + ' ' + w).trim().length > 14) break;
+        out = (out + ' ' + w).trim();
+      }
+      return out || first.slice(0, 14);
+    }
+
+    function contentMakeStory(payload) {
+      const script = String((payload && payload.script) || '').trim();
+      const title = String((payload && payload.title) || '').replace(/^[🎬\s]+/, '').trim().slice(0, 60);
+      const lines = contentParseScript(script);
+      if (lines.length < 2) return null;
+      const motions = ['zoom_in', 'pan_left', 'zoom_out', 'pan_right', 'zoom_in'];
+      const palettes = [['#1e1b4b', '#4338ca'], ['#3b0764', '#9333ea'], ['#0f172a', '#0284c7'], ['#7c2d12', '#f97316']];
+      const icons = ['🔥', '🔍', '⚡', '✨', '🎯'];
+      const scenes = lines.slice(0, 8).map((text, i) => ({
+        narration: text,
+        subtitle: contentSubtitle(text, i),
+        speaker: 'A',
+        cameraMotion: motions[i % motions.length],
+        cardType: 'image',
+        cardData: null,
+        emphasizeWord: '',
+        visualPrompt: '',
+        palette: palettes[i % palettes.length],
+        icon: icons[i % icons.length],
+      }));
+      return {
+        title: title || (scenes[0].subtitle + ' — 쇼츠'),
+        hashtags: [],
+        hookOptions: [
+          { tag: 'curiosity', text: scenes[0].subtitle || '끝까지 보세요' },
+          { tag: 'direct', text: (title || scenes[0].subtitle || '').slice(0, 20) },
+          { tag: 'twist', text: '마지막이 반전입니다' },
+        ],
+        arc: {
+          hook: String(scenes[0].narration).slice(0, 60),
+          climax: String((scenes[Math.min(scenes.length - 1, 2)] || {}).narration || '').slice(0, 60),
+          outro: String((scenes[scenes.length - 1] || {}).narration || '').slice(0, 60),
+        },
+        scenes,
+      };
+    }
+
+    async function receiveContentToShorts(opts) {
+      const o = opts || {};
+      const payload = contentReadPayload();
+      if (!payload) {
+        if (o.manual) showToast('💰 수익화 스튜디오에서 넘어온 대본이 없습니다. 수익화 스튜디오의 [🎬 독립 쇼츠 스튜디오로 보내기]를 먼저 눌러 주세요.', 'warn');
+        return false;
+      }
+      const at = Date.parse(payload.at) || 0;
+      if (at && Date.now() - at > CONTENT_FRESH_MS) {
+        contentClear();
+        contentStripQuery();
+        if (o.manual) showToast('💰 넘김이 30분을 지나 만료됐습니다. 수익화 스튜디오에서 다시 보내 주세요.', 'warn');
+        return false;
+      }
+      const script = String(payload.script || '').trim();
+      if (!script) {
+        contentClear();
+        contentStripQuery();
+        if (o.manual) showToast('💰 넘어온 대본이 비어 있습니다.', 'warn');
+        return false;
+      }
+      switchMode('idea');
+      const story = contentMakeStory(payload);
+      if (story) {
+        stopPlayback();
+        pushHistory();
+        applyIdeaStory(story);
+        state.ytMeta.title = String(payload.title || story.title || '').replace(/^[🎬\s]+/, '').trim().slice(0, 100);
+        state.ytMeta.description = script.slice(0, 900);
+        const ta = document.getElementById('ideaInput');
+        if (ta) ta.value = state.ytMeta.title || '';
+        renderYtMeta();
+        renderIdeaMeta();
+        renderSegments();
+        renderPreviewFrame(0);
+        saveProjectAutosave();
+        showToast('💰 수익화 스튜디오 대본을 ' + story.scenes.length + '컷으로 받았습니다 — [2. 그림]·[3. 성우]를 눌러 완성하세요.', 'success');
+      } else {
+        const ta = document.getElementById('ideaInput');
+        if (ta) ta.value = script.slice(0, 1200);
+        if (payload.title) {
+          state.ytMeta.title = String(payload.title).replace(/^[🎬\s]+/, '').trim();
+          const t = document.getElementById('ideaTitleInput');
+          if (t) t.value = state.ytMeta.title;
+          renderYtMeta();
+        }
+        showToast('💰 대본을 아이디어 칸에 넣었습니다 — [1. 아이디어 분석]을 누르면 5컷이 됩니다.', 'success');
+        saveProjectAutosave();
+      }
+      contentClear();
+      contentStripQuery();
+      return true;
+    }
+
+    async function contentBootReceive() {
+      let want = false;
+      try { want = new URLSearchParams(location.search).get('from') === 'content'; } catch (_) {}
+      if (!want && !contentReadPayload()) return;
+      setTimeout(() => { receiveContentToShorts({ manual: false }).catch(() => {}); }, 500);
     }
 
     /* 영상 + 사진(JPG·PNG·WEBP)을 한 미디어 풀에 담는다 — 사진도 한 컷처럼 쓴다 */
@@ -3142,6 +3488,140 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
       if (box) box.innerHTML = '<div class="text-emerald-300 font-semibold">' + esc(msg) + '</div><div class="mt-0.5 text-slate-500">대본·성우는 각 발화 구간의 첫 조각에 남습니다. 조각이 나뉜 컷은 [성우 생성]으로 다시 맞춰 주세요.</div>';
     }
 
+    /* ==================== ⚡ 소리 피크(하이라이트) 자동 후킹 ==================== */
+    async function analyzeClipPeak(clip) {
+      const buf = await decodeClipAudio(clip.file);
+      const ch = buf.getChannelData(0);
+      const rate = buf.sampleRate;
+      const win = Math.max(1, Math.floor(rate * 0.1));
+      const step = win / rate;
+      const frames = [];
+      let max = 0;
+      for (let i = 0; i + win <= ch.length; i += win) {
+        let sum = 0;
+        for (let j = i; j < i + win; j++) sum += ch[j] * ch[j];
+        const rms = Math.sqrt(sum / win);
+        frames.push(rms);
+        if (rms > max) max = rms;
+      }
+      if (!frames.length) return null;
+      const dur = Number(clip.duration) || buf.duration;
+      const target = Math.min(3, Math.max(1.5, dur * 0.45));
+      const nWin = Math.max(1, Math.round(target / step));
+      let acc = 0;
+      for (let i = 0; i < nWin && i < frames.length; i++) acc += frames[i] * frames[i];
+      let best = { start: 0, score: acc };
+      for (let i = nWin; i < frames.length; i++) {
+        acc += frames[i] * frames[i] - frames[i - nWin] * frames[i - nWin];
+        if (acc > best.score) best = { start: (i - nWin + 1) * step, score: acc };
+      }
+      const start = Math.max(0, Math.min(Math.max(0, dur - target), best.start));
+      const rms = Math.sqrt(best.score / Math.max(1, nWin));
+      clip.peak = {
+        start: Number(start.toFixed(2)),
+        end: Number(Math.min(dur, start + target).toFixed(2)),
+        rms: Number(rms.toFixed(4)),
+        rel: max > 0 ? Number((rms / max).toFixed(3)) : 0,
+        at: Date.now(),
+      };
+      return clip.peak;
+    }
+
+    function peakReportHtml(clips) {
+      const withPeak = clips.filter((c) => c.peak);
+      if (!withPeak.length) return '소리 피크를 찾지 못했습니다.';
+      const top = withPeak.slice().sort((a, b) => b.peak.rel - a.peak.rel)[0];
+      const rows = withPeak.map((c) => {
+        const p = c.peak;
+        const pct = Math.round((p.rel || 0) * 100);
+        const isTop = c.id === top.id;
+        return '<div class="flex items-center justify-between gap-1.5 py-0.5 border-b border-slate-800/60">' +
+          '<span class="min-w-0 truncate ' + (isTop ? 'text-amber-200 font-semibold' : 'text-slate-400') + '">' +
+          (isTop ? '⚡ ' : '· ') + esc(String(c.name || '').slice(0, 16)) + ' — ' + p.start.toFixed(1) + '~' + p.end.toFixed(1) + '초 · 에너지 ' + pct + '%</span>' +
+          '<button type="button" data-peak-clip="' + c.id + '" class="shrink-0 px-1.5 py-0.5 rounded bg-amber-600/20 hover:bg-amber-600/30 text-amber-200 border border-amber-500/35 text-[9.5px] font-semibold">1번 컷</button></div>';
+      });
+      return '<div class="text-amber-300 font-semibold mb-0.5">⚡ 가장 센 구간: ' +
+        esc(String(top.name || '')) + ' ' + top.peak.start.toFixed(1) + '~' + top.peak.end.toFixed(1) + '초</div>' + rows.join('');
+    }
+
+    async function analyzeClipPeaks() {
+      const box = document.getElementById('peakReport');
+      const clips = state.clips.filter((c) => c.file && /^video\//.test(c.file.type || ''));
+      if (!clips.length) {
+        if (box) box.textContent = '분석할 영상 클립이 없습니다 — 사진에는 소리가 없습니다. 영상(MP4·MOV·WebM)을 올리면 바로 분석합니다.';
+        showToast('소리 피크를 찾을 영상 클립이 없습니다.', 'warn');
+        return null;
+      }
+      let done = 0;
+      let fail = 0;
+      for (const c of clips) {
+        if (box) box.textContent = '소리 피크 분석 중… (' + done + '/' + clips.length + ') ' + c.name;
+        try {
+          const peak = await analyzeClipPeak(c);
+          if (peak) done++; else fail++;
+        } catch (err) {
+          console.warn('peak decode failed', err);
+          fail++;
+        }
+      }
+      if (box) box.innerHTML = peakReportHtml(clips) + (fail ? '<div class="text-amber-300 mt-0.5">' + fail + '개는 소리를 읽지 못해 제외했습니다.</div>' : '');
+      if (done) showToast('⚡ 소리 피크 ' + done + '개 — [1번 컷으로 배치]를 누르면 가장 센 3초가 후킹 컷이 됩니다.', 'success');
+      else showToast('이 영상의 소리를 읽지 못했습니다(코덱·DRM). MP4(AAC)로 다시 올려 보세요.', 'warn');
+      return clips;
+    }
+
+    /* 가장 에너지가 큰 구간을 1번 컷(모서리 후킹)으로 올린다 */
+    function applyPeakHook(opts) {
+      const o = opts || {};
+      const withPeak = state.clips.filter((c) => c.peak && !c.isIdea);
+      if (!withPeak.length) {
+        showToast('먼저 [소리 피크 찾기]를 눌러 주세요.', 'warn');
+        return;
+      }
+      const best = o.clipId
+        ? (withPeak.find((c) => c.id === o.clipId) || withPeak[0])
+        : withPeak.slice().sort((a, b) => b.peak.rel - a.peak.rel)[0];
+      const dur = Math.max(1.5, Number((best.peak.end - best.peak.start).toFixed(2)));
+      const dup = state.segments.find((s) => s.clipId === best.id && s.isHook && Math.abs((s.startSec || 0) - best.peak.start) < 0.15);
+      if (dup) {
+        state.segments = [dup].concat(state.segments.filter((s) => s.id !== dup.id));
+        state.selectedSegmentId = dup.id;
+        renderSegments();
+        renderVisualTracks();
+        renderPreviewFrame(0);
+        showToast('⚡ 이미 1번 컷에 올라가 있습니다.', 'info');
+        return;
+      }
+      pushHistory();
+      const src = state.segments.find((s) => s.clipId === best.id);
+      const seg = {
+        id: 'seg_' + Math.random().toString(36).slice(2, 8),
+        clipId: best.id,
+        startSec: best.peak.start,
+        durationSec: dur,
+        speed: 1.0,
+        cropFocus: 'center',
+        cropX: 50,
+        narration: src ? src.narration : '',
+        subtitle: src ? src.subtitle : String(best.name || '').replace(/\.[a-z0-9]+$/i, '').slice(0, 14),
+        muteOrig: src ? src.muteOrig : true,
+        ttsAudioUrl: null,
+        ttsAudioBuffer: null,
+        wordTimings: null,
+        ttsStatus: 'idle',
+        isHook: true,
+      };
+      state.segments = [seg].concat(state.segments);
+      state.selectedSegmentId = seg.id;
+      state.currentTime = 0;
+      if (state.settings.syncScript !== false) syncAllTextToCuts({ quiet: true, noHistory: true });
+      renderSegments();
+      renderVisualTracks();
+      renderPreviewFrame(0);
+      saveProjectAutosave();
+      showToast('⚡ ' + String(best.name || '').slice(0, 18) + ' ' + best.peak.start.toFixed(1) + '~' + best.peak.end.toFixed(1) + '초를 1번 컷으로 올렸습니다.', 'success');
+    }
+
     function loadDemoProject() {
       stopPlayback();
       state.clips = [
@@ -3245,11 +3725,14 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
     // =========================================================================
     // Gemini API Integration (Keyframe Sampling + Story + YouTube Metadata)
     // =========================================================================
-    async function extractKeyframesFromClip(clip, count = 3) {
+    async function extractKeyframesFromClip(clip, count = 3, opts = {}) {
       if (clip.isDemo) return [];
+      const o = opts || {};
+      const maxW = o.width || 360;
+      const quality = o.quality || 0.55;
       const canvas = document.createElement('canvas');
-      canvas.width = 360;
-      canvas.height = Math.round((360 * (clip.height || 1920)) / (clip.width || 1080));
+      canvas.width = maxW;
+      canvas.height = Math.round((maxW * (clip.height || 1920)) / (clip.width || 1080));
       const ctx = canvas.getContext('2d');
       const frames = [];
 
@@ -3258,13 +3741,16 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
         const img = clip.imgEl;
         if (!img || !img.complete || !img.naturalWidth) return [];
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        return [{ timeSec: 0, base64: canvas.toDataURL('image/jpeg', 0.55).split(',')[1] }];
+        return [{ timeSec: 0, base64: canvas.toDataURL('image/jpeg', quality).split(',')[1] }];
       }
       const v = clip.videoEl;
       if (!v) return [];
 
       for (let i = 0; i < count; i++) {
-        const t = Math.min(clip.duration - 0.1, Math.max(0.1, (clip.duration * (i + 0.5)) / count));
+        // o.mid — 클립 중간 프레임 1장만(가장 장면을 잘 보여 주는 지점)
+        const t = o.mid
+          ? Math.min(clip.duration - 0.1, Math.max(0.1, clip.duration * (count === 1 ? 0.5 : (i + 0.5) / count)))
+          : Math.min(clip.duration - 0.1, Math.max(0.1, (clip.duration * (i + 0.5)) / count));
         await new Promise((resolve) => {
           const onSeeked = () => {
             v.removeEventListener('seeked', onSeeked);
@@ -3274,7 +3760,7 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
           v.currentTime = t;
         });
         ctx.drawImage(v, 0, 0, canvas.width, canvas.height);
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.55);
+        const dataUrl = canvas.toDataURL('image/jpeg', quality);
         frames.push({ timeSec: Number(t.toFixed(1)), base64: dataUrl.split(',')[1] });
       }
       return frames;
@@ -3305,10 +3791,13 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
 
         const clipMetaLines = [];
         const clipPayload = [];
+        let frameCount = 0;
         for (let i = 0; i < state.clips.length; i++) {
           const c = state.clips[i];
           clipMetaLines.push(`Clip ${i}: 파일명="${c.name}", 길이=${c.duration.toFixed(1)}초, 해상도=${c.width}x${c.height}`);
-          const frames = await extractKeyframesFromClip(c, 3);
+          // 🖼️ 실제 화면 — 클립 중간 프레임 1장(작은 JPEG). 사진은 그 자체.
+          const frames = await extractKeyframesFromClip(c, 1, { mid: true, width: 320, quality: 0.5 });
+          frameCount += frames.length;
           clipPayload.push({
             name: c.name,
             duration: Number((c.duration || 0).toFixed(1)),
@@ -3337,29 +3826,48 @@ ${clipMetaLines.join('\n')}
 1. clipIndex는 0 ~ ${state.clips.length - 1} 사이의 정수.
 2. speed는 1.0(기본) ~ 1.3(빠른 템포) 사이.
 3. narration은 성우가 읽을 자연스러운 한국어 구어체 한 문장, subtitle은 14자 이내 임팩트 자막.
-4. youtubeTitle은 클릭을 유도하는 쇼츠 제목, youtubeDescription은 요약 설명과 추천 해시태그 5개 포함.`;
+4. youtubeTitle은 클릭을 유도하는 쇼츠 제목, youtubeDescription은 요약 설명과 추천 해시태그 5개 포함.
+5. 각 컷 대사는 그 클립의 키프레임에 실제로 보이는 것(사람·행동·장소·색)을 근거로 쓴다. 화면과 무관한 일반론 금지.
+6. narration은 그 컷 길이(초) × 5.5자 안쪽으로 쓴다. 길면 화면이 멈추거나 말이 잘린다.
+7. ${IDEA_ANTI_AI_BRIEF.replace(/\n/g, ' ')}`;
 
         if (!useServer) parts.push({ text: promptText });
 
         let parsed = null;
         let answeredBy = '';
 
+        let visionUsed = 0;
         if (useServer) {
           // 서버 프록시(/api/content-ai) — 키 입력 없이 동작. 서버가 Gemini 응답을 검증·정규화해 준다.
-          const res = await fetch((window.SHORTS_API_BASE || '') + '/api/content-ai', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              action: 'shorts_analyze',
-              tone: tone,
-              hint: userHint,
-              clips: clipPayload,
-            }),
-          });
-          const json = await res.json().catch(() => ({}));
+          const hintWithRules = (userHint ? userHint + '\n' : '') +
+            '[AI 티 금지] AI 상투어(~에 대해 알아보겠습니다, 결론적으로, 주목할 필요가 있습니다, 혁신적인) 금지. 짧은 호흡(20자 안팎)의 입말로. 먼저 초안을 쓰고 출력 전에 한 번 스스로 퇴고해서 최종본만 JSON으로.\n' +
+            '[화면 근거] 각 컷 대사는 그 클립의 키프레임에 실제로 보이는 것만 근거로 하고, 화면과 무관한 일반론은 쓰지 마세요.';
+          const post = async (withFrames) => {
+            const res = await fetch((window.SHORTS_API_BASE || '') + '/api/content-ai', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                action: 'shorts_analyze',
+                tone: tone,
+                hint: hintWithRules,
+                clips: withFrames ? clipPayload : clipPayload.map((c) => Object.assign({}, c, { frames: [] })),
+              }),
+            });
+            const json = await res.json().catch(() => ({}));
+            return { status: res.status, json: json || {} };
+          };
+          let out = await post(true);
+          const msg = String((out.json && out.json.message) || '');
+          const visionIssue = out.status === 413 || (out.json && out.json.ok === false && /(이미지|프레임|용량|payload|too large|vision)/i.test(msg));
+          if (visionIssue && frameCount) {
+            console.warn('[shorts] vision fallback:', msg);
+            out = await post(false);
+          }
+          const json = out.json;
           if (!json || !json.ok) throw new Error(apiFailureMessage(json, '영상 분석에 실패했습니다.'));
           parsed = json.data || {};
           answeredBy = json.model || '';
+          visionUsed = Number(json.imagesUsed) || 0;
           if (Array.isArray(json.warnings) && json.warnings.length) console.warn('[shorts]', json.warnings.join(' / '));
         } else {
           const endpoint = state.settings.proxyUrl
@@ -3474,12 +3982,24 @@ ${clipMetaLines.join('\n')}
         if (state.segments.length) state.selectedSegmentId = state.segments[0].id;
         state.currentTime = 0;
 
+        let fitMsg = '';
+        if (state.settings.syncScript !== false && state.segments.length) {
+          const tally = syncAllTextToCuts({ quiet: true, noHistory: true });
+          if (tally) {
+            const n = tally.extended + tally.shrunk + tally.compressed + tally.truncated;
+            if (n) fitMsg = ' · ⏱️ 글자수 맞춤 ' + n + '컷' + (tally.truncated ? '(일부 단어 경계 컷)' : '');
+          }
+        }
+
         renderStoryArc();
         renderYtMeta();
         renderSegments();
         renderVisualTracks();
         renderPreviewFrame(0);
-        showToast(`Gemini${answeredBy ? ' (' + answeredBy + ')' : ''}가 ${state.segments.length}개 컷과 유튜브 제목·해시태그를 완성했습니다!`, 'success');
+        const visionMsg = visionUsed
+          ? ' 실제 프레임 ' + visionUsed + '장을 보고 썼습니다'
+          : (frameCount ? ' (서버가 프레임을 읽지 못해 메타 정보로만)' : '');
+        showToast(`Gemini${answeredBy ? ' (' + answeredBy + ')' : ''}가 ${state.segments.length}개 컷과 유튜브 제목·해시태그를 완성했습니다.${visionMsg}${fitMsg}`, 'success');
       } catch (err) {
         console.error(err);
         showToast(err.message || 'Gemini 분석 중 오류가 발생했습니다.', 'error');
@@ -5585,39 +6105,69 @@ ${clipMetaLines.join('\n')}
       ctx.restore();
     }
 
-    /* 🔔 마지막 1.5초 구독 엔드카드 */
+    /* 🔔 자동 엔드카드 — 구독·좋아요 + 다음 편 예고 배지 (마지막 1.5초 또는 아웃트로 컷) */
     function drawSubscribeEndcard(ctx, W, H, timeSec) {
       const tgl = document.getElementById('ideaEndcardToggle');
       if (!tgl || !tgl.checked || !state.segments.length) return;
       const total = getTotalDuration();
       if (!(total > 0) || timeSec < total - 1.5) return;
+      const last = state.segments[state.segments.length - 1];
       const p = Math.min(1, Math.max(0, (timeSec - (total - 1.5)) / 0.35));
       const channel = String(state.settings.watermark || '폭스시그널').replace(/^@/, '');
       const accent = brandAccentColor();
-      const w = W - 120;
-      const h = 112;
-      const x = 60;
-      const y = H * 0.3;
+      const tease = state.settings.endcardTease
+        ? String(state.settings.endcardTeaser || '').trim().slice(0, 22)
+        : '';
+      const w = W - 96;
+      const h = tease ? 196 : 148;
+      const x = 48;
+      const y = H * (last && last.isOuttro ? 0.28 : 0.3);
       ctx.save();
-      ctx.globalAlpha = 0.5 + 0.5 * p;
-      ctx.fillStyle = 'rgba(9,13,22,.84)';
+      ctx.globalAlpha = 0.55 + 0.45 * p;
+      ctx.fillStyle = 'rgba(9,13,22,.86)';
       ctx.beginPath();
-      ctx.roundRect(x, y, w, h, 18);
+      ctx.roundRect(x, y, w, h, 20);
       ctx.fill();
-      ctx.strokeStyle = withAlpha(accent, 0.75);
+      ctx.strokeStyle = withAlpha(accent, 0.78);
       ctx.lineWidth = 2;
       ctx.stroke();
+
+      // 상단 채널 라인
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.font = '900 25px "Noto Sans KR", sans-serif';
+      ctx.font = '700 13px "Noto Sans KR", sans-serif';
+      ctx.fillStyle = withAlpha(accent, 0.95);
+      ctx.fillText('@' + channel, W / 2, y + 26);
+
+      // 구독 · 좋아요
+      ctx.font = '900 30px "Noto Sans KR", sans-serif';
       ctx.fillStyle = '#ffffff';
-      ctx.fillText('구독 · 좋아요', W / 2, y + 38);
-      ctx.font = '700 14px "Noto Sans KR", sans-serif';
-      ctx.fillStyle = accent;
-      ctx.fillText('@' + channel, W / 2, y + 72);
-      ctx.font = '500 11.5px "Noto Sans KR", sans-serif';
-      ctx.fillStyle = 'rgba(226,232,240,.88)';
-      ctx.fillText('다음 편도 놓치지 마세요 🔔', W / 2, y + 94);
+      ctx.fillText('구독 · 좋아요', W / 2, y + 66);
+      ctx.font = '500 12.5px "Noto Sans KR", sans-serif';
+      ctx.fillStyle = 'rgba(226,232,240,.82)';
+      ctx.fillText('한 번씩만 눌러 주세요 🔔', W / 2, y + 94);
+
+      // 다음 편 예고 배지
+      if (tease) {
+        const bw = w - 40;
+        const bx = x + 20;
+        const by = y + 118;
+        ctx.fillStyle = withAlpha(accent, 0.16);
+        ctx.beginPath();
+        ctx.roundRect(bx, by, bw, 56, 14);
+        ctx.fill();
+        ctx.strokeStyle = withAlpha(accent, 0.55);
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        ctx.textAlign = 'left';
+        ctx.font = '800 12px "Noto Sans KR", sans-serif';
+        ctx.fillStyle = withAlpha(accent, 0.98);
+        ctx.fillText('NEXT ▸ 다음 편', bx + 14, by + 18);
+        ctx.font = '700 16px "Noto Sans KR", sans-serif';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(tease, bx + 14, by + 39);
+        ctx.textAlign = 'center';
+      }
       ctx.restore();
     }
 
@@ -5763,12 +6313,15 @@ ${clipMetaLines.join('\n')}
 
       const useZoom = document.getElementById('toggleKenBurns').checked;
       const trans = document.getElementById('transitionSelect').value;
+      const shakeOn = !!((document.getElementById('toggleCutShake') || {}).checked);
+      const handheldOn = !!((document.getElementById('toggleHandheld') || {}).checked);
 
       // 🎥 컷별 카메라 모션 (아이디어 탭) — 줌인·줌아웃·좌/우 패닝·임팩트 흔들림
       const motion = seg.cameraMotion || '';
       let zoom = useZoom ? 1 + sceneProgress * 0.07 : 1;
       let panX = 0;
       let panY = 0;
+      let rot = 0;
       if (motion === 'zoom_in') {
         zoom = 1 + sceneProgress * 0.12;
       } else if (motion === 'zoom_out') {
@@ -5788,6 +6341,19 @@ ${clipMetaLines.join('\n')}
       }
       if (trans === 'zoom' && hit.index > 0 && localTime < 0.2) {
         zoom += (1 - localTime / 0.2) * 0.16;
+      }
+      /* 💥 컷 진입 임팩트 셰이크 — 첫 0.3초 카메라가 툭 튄다 */
+      if (shakeOn && hit.index > 0 && localTime < 0.3) {
+        const k = 1 - localTime / 0.3;
+        panX += Math.sin(localTime * 74) * W * 0.022 * k;
+        panY += Math.cos(localTime * 63) * H * 0.012 * k;
+        rot += Math.sin(localTime * 58) * 0.008 * k;
+      }
+      /* 🤳 핸드헬드 미세 흔들림 — 손으로 든 카메라 느낌 */
+      if (handheldOn) {
+        panX += (Math.sin(sceneLocal * 2.3) * 0.006 + Math.sin(sceneLocal * 5.7) * 0.003) * W;
+        panY += (Math.cos(sceneLocal * 1.9) * 0.004 + Math.sin(sceneLocal * 4.3) * 0.002) * H;
+        rot += Math.sin(sceneLocal * 1.7) * 0.004 + Math.sin(sceneLocal * 3.9) * 0.002;
       }
 
       /* 🎯 강조 키워드 자동 줌인 (1.0x → 1.08x → 복귀) */
@@ -5809,8 +6375,15 @@ ${clipMetaLines.join('\n')}
         ctx.save();
         const lut = getLutFilterString();
         ctx.filter = [lut === 'none' ? '' : lut, extraFilter || ''].filter(Boolean).join(' ') || 'none';
+        if (rot) {
+          ctx.translate(W / 2, H / 2);
+          ctx.rotate(rot);
+          ctx.translate(-W / 2, -H / 2);
+        }
         if (maskShiftY) ctx.translate(0, maskShiftY);
-        if (clip && clip.isDemo) {
+        if (seg.isOuttro) {
+          drawOuttroScene(ctx, W, H, sceneLocal);
+        } else if (clip && clip.isDemo) {
           drawDemoBackground(ctx, W, H, clip, zoom, sceneLocal);
         } else if (clip && clip.isIdea && !(clip.imgEl && clip.imgEl.complete && clip.imgEl.naturalWidth)) {
           // AI 그림이 없거나 실패한 아이디어 컷 → 내장 모션 그래픽
@@ -5819,7 +6392,7 @@ ${clipMetaLines.join('\n')}
           // 사진 컷 — 켄번스(미세 줌인 + 좌우 패닝) 또는 컷별 카메라 모션
           const iw = clip.imgEl.naturalWidth || clip.width || 1080;
           const ih = clip.imgEl.naturalHeight || clip.height || 1920;
-          const imgPan = motion ? panX : (useZoom ? (sceneProgress - 0.5) * W * 0.035 : 0);
+          const imgPan = panX + (motion ? 0 : (useZoom ? (sceneProgress - 0.5) * W * 0.035 : 0));
           drawCoverFrame(ctx, clip.imgEl, iw, ih, seg, W, H, zoom, imgPan, panY);
         } else if (clip && clip.videoEl && clip.videoEl.readyState >= 2) {
           const v = clip.videoEl;
@@ -5886,6 +6459,10 @@ ${clipMetaLines.join('\n')}
         ctx.fillRect(0, 0, W, H);
       } else if (trans === 'glitch' && hit.index > 0 && localTime < 0.26) {
         drawGlitchOverlay(ctx, canvas, W, H, localTime);
+      } else if (trans === 'crossblur' && hit.index > 0 && localTime < 0.34) {
+        drawCrossBlurOverlay(ctx, W, H, localTime / 0.34);
+      } else if (trans === 'glow' && hit.index > 0 && localTime < 0.42) {
+        drawGlowOverlay(ctx, W, H, localTime / 0.42);
       }
 
       // Bottom gradient vignette for caption legibility
@@ -5895,10 +6472,11 @@ ${clipMetaLines.join('\n')}
       ctx.fillStyle = vig;
       ctx.fillRect(0, H * 0.62, W, H * 0.38);
 
-      // ✨ 파티클·텍스처 (아이디어 탭에서 고른 경우)
-      if (state.mode === 'idea') drawParticles(ctx, W, H, timeSec);
+      // ✨ 파티클·텍스처 (아이디어 탭 선택값 — 내 클립에도 켤 수 있다)
+      const overlayClipsOn = !!((document.getElementById('ideaOverlayClips') || {}).checked);
+      if (state.mode === 'idea' || overlayClipsOn) drawParticles(ctx, W, H, timeSec);
 
-      drawViralOverlay(ctx, W, H, seg);
+      if (!seg.isOuttro) drawViralOverlay(ctx, W, H, seg);
 
       // 🎬 시네마 레터박스 (상하 검은 띠) — 타이틀·자막보다 먼저 깔아 글자가 띠 위에 놓인다
       const lbBox = document.getElementById('toggleLetterbox');
@@ -5910,17 +6488,19 @@ ${clipMetaLines.join('\n')}
       }
 
       // 🖼️ 화면 레이아웃 — 기본이면 기존 자막 엔진, 아니면 레이아웃 엔진이 틀+자막을 함께 그린다
-      if (currentLayout() === 'basic') {
-        drawTopTitleBanner(ctx, W, H);
-        drawWordHighlightCaption(ctx, W, H, seg, localTime, progress);
-      } else {
-        drawLayoutTemplate(ctx, W, H, {
-          seg,
-          localTime,
-          progress,
-          index: hit.index,
-          prevSeg: hit.index > 0 ? state.segments[hit.index - 1] : null,
-        });
+      if (!seg.isOuttro) {
+        if (currentLayout() === 'basic') {
+          drawTopTitleBanner(ctx, W, H);
+          drawWordHighlightCaption(ctx, W, H, seg, localTime, progress);
+        } else {
+          drawLayoutTemplate(ctx, W, H, {
+            seg,
+            localTime,
+            progress,
+            index: hit.index,
+            prevSeg: hit.index > 0 ? state.segments[hit.index - 1] : null,
+          });
+        }
       }
       drawWatermark(ctx, W, H);
       drawSubscribeEndcard(ctx, W, H, timeSec);
@@ -5936,6 +6516,9 @@ ${clipMetaLines.join('\n')}
         ctx.fillStyle = brandAccentColor() || '#3B82F6';
         ctx.fillRect(18, 8, (W - 36) * (total > 0 ? Math.min(1, timeSec / total) : 0), 5);
       }
+
+      /* 🔁 다음 컷 크로스 블러용 — 컷 끝자락 프레임을 한 장 떠 둔다 */
+      if (segDuration - localTime < 0.16) captureCutSnapshot(canvas);
     }
 
     // =========================================================================
@@ -6015,10 +6598,10 @@ ${clipMetaLines.join('\n')}
           state.jcutVoiceSegId = null;
         }
 
-        // 🎧 J-Cut — 다음 컷 장면은 그대로 두고 목소리만 0.35초 먼저 시작
+        // 🎧 J-Cut — 다음 컷 장면은 그대로 두고 목소리만 먼저 시작 (기본 0.2초 호흡)
         const jcutBox = document.getElementById('toggleJCut');
         if (hit && jcutBox && jcutBox.checked) {
-          const lead = 0.35;
+          const lead = Math.max(0.1, Math.min(0.6, Number(state.settings.jCutLead) || 0.2));
           const nxt = findSegmentAtTime(Math.min(totalDur - 0.01, state.currentTime + lead));
           if (nxt && nxt.index === hit.index + 1 && nxt.seg.id !== hit.seg.id
             && state.jcutVoiceSegId !== nxt.seg.id
@@ -6548,6 +7131,7 @@ ${clipMetaLines.join('\n')}
             <div class="flex items-start justify-between gap-1.5 flex-wrap">
               <div class="flex items-center gap-1.5 min-w-0 flex-wrap">
                 <span class="text-xs font-bold text-blue-400 shrink-0 whitespace-nowrap">컷 ${idx + 1}</span>
+                ${seg.isOuttro ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 shrink-0 whitespace-nowrap">🔔 아웃트로</span>' : ''}
                 ${clip && clip.isImage ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-pink-500/20 text-pink-300 shrink-0 whitespace-nowrap">📸 사진</span>' : ''}
                 ${ttsBadge}
               </div>
@@ -7000,7 +7584,7 @@ ${clipMetaLines.join('\n')}
 
     function ideaEstimateDur(text) {
       const n = String(text || '').replace(/\s+/g, '').length;
-      return Number(Math.max(2.0, Math.min(7.0, n / 5.0 + 0.5)).toFixed(1));
+      return Number(Math.max(2.0, Math.min(7.5, n / 5.5 + 0.4)).toFixed(1));
     }
 
     /* ---------- 🧭 3단계 진행 바 · 장르 연동 · 탈 AI 말투 ---------- */
@@ -7059,6 +7643,16 @@ ${clipMetaLines.join('\n')}
       showToast('🎬 ' + (IDEA_GENRE_LABEL[genreKey] || genreKey) + ' — 어울리는 화풍·파티클·환경음·BGM을 맞췄습니다. 직접 바꿔도 됩니다.', 'info');
     }
 
+    /* ✍️ AI 티 빼기 — 생성 프롬프트에 늘 들어가는 금지어·호흡 지시 (2-Pass 퇴고 포함) */
+    const IDEA_ANTI_AI_BRIEF = [
+      '✍️ 말투 지침(AI 티 빼기 — 항상 적용):',
+      '- 금지 표현: "~에 대해 알아보겠습니다", "결론적으로", "주목할 필요가 있습니다", "혁신적인", "다음과 같습니다", "~라는 사실 알고 계셨나요", "지금부터", "여러분", "매우", "또한"',
+      '- 짧은 호흡: 문장 하나는 20자 안팎, 말하듯 끊고 한 문장에 한 가지만.',
+      '- 구어체: "~거든요 / ~더라고요 / ~잖아요" 같은 입말, 구체적인 장면·행동·숫자로.',
+      '- 번역투 금지: "~에 대한", "~에 있어서", "~를 통해" 대신 쉬운 우리말.',
+      '- 2-Pass: 먼저 초안을 쓰고, 출력 직전에 스스로 한 번 퇴고해서 상투어·번역투·반복을 지운 최종본만 JSON으로 낸다.',
+    ].join('\n');
+
     /* AI 생성 지시문 — 서버 톤 라벨에 없는 새 장르·말투 지시를 함께 넣는다 */
     function ideaToneBrief(genreKey, opts) {
       const o = opts || {};
@@ -7068,9 +7662,8 @@ ${clipMetaLines.join('\n')}
         lines.push('오프닝 후킹(0~3초, 1번 컷): ' + IDEA_HOOK_BRIEF[o.hook]);
         lines.push('규칙: 1번 컷의 dubbing 첫 문장과 subtitle 모두 위 후킹 공식을 따른다. 1번 컷 자막은 14자 이내로 짧게, 화면에 바로 뜨는 한 줄. 1번 컷 길이는 3초 안팎. 2번 컷부터는 본론으로 자연스럽게 이어진다. 예: "' + (IDEA_HOOK_FIRST[o.hook] || '').replace('{주제}', '[주제]') + '"');
       }
-      if (o.antiAi) {
-        lines.push('말투: AI 티 나는 표현(결론적으로, 다음과 같습니다, "~라는 사실 알고 계셨나요", "여러분" 남발)을 쓰지 말고, 사람이 옆에서 말하듯 자연스러운 구어체로 쓴다.');
-      }
+      lines.push(IDEA_ANTI_AI_BRIEF);
+      if (o.antiAi) lines.push('말투 강도: 최대 — 위 금지어가 하나라도 남으면 다시 써서 고친다.');
       if (o.toneSample) {
         lines.push('내 말투 샘플(문장 끝맺음·호흡·단어 선택을 닮게): "' + String(o.toneSample).slice(0, 220) + '"');
       }
@@ -7085,6 +7678,18 @@ ${clipMetaLines.join('\n')}
       [/여러분,?\s*/g, ''],
       [/지금부터\s*/g, ''],
       [/이는\s*/g, '이건 '],
+      [/([가-힣\w]+)에 대해 알아보[겠습]*니다\.?/g, '$1, 볼게요.'],
+      [/([가-힣\w]+)에 대해 살펴보[겠습]*니다\.?/g, '$1, 볼게요.'],
+      [/알아보[겠습]*니다\.?/g, '볼게요.'],
+      [/살펴보[겠습]*니다\.?/g, '볼게요.'],
+      [/주목할 필요가 있습니다\.?/g, '이건 진짜 봐야 해요.'],
+      [/라는 점에 주목해야 합니다\.?/g, '는 거예요.'],
+      [/혁신적인\s*/g, '완전 새로운 '],
+      [/매우\s*/g, '되게 '],
+      [/또한,?\s*/g, ''],
+      [/따라서,?\s*/g, '그래서 '],
+      [/라고 할 수 있습니다\.?/g, '예요.'],
+      [/중요한 것은\s*/g, ''],
       [/\s{2,}/g, ' '],
     ];
     function deAiPolish(text) {
@@ -7104,6 +7709,123 @@ ${clipMetaLines.join('\n')}
         });
       }
       if (typeof story.title === 'string') story.title = deAiPolish(story.title);
+      if (Array.isArray(story.hookOptions)) {
+        story.hookOptions.forEach((h) => { if (h && h.text) h.text = deAiPolish(h.text); });
+      }
+    }
+
+    /* ---------- 🎥 그림체·색감 앵커 · 영화적 구도 (전 컷 일관성) ---------- */
+    const IDEA_LIGHT_BY_STYLE = {
+      webtoon: 'clean soft key light from upper left, gentle rim light, even skin tone',
+      cinematic: 'dramatic three-point studio lighting, warm key light, teal rim light, volumetric haze',
+      anime: 'soft diffused daylight, warm golden hour glow, painterly shadows',
+      noir: 'low-key hard side light, deep black shadows, single cool practical light',
+      photo8k: 'natural window light, soft shadows, true-to-life skin tones',
+      cyberpunk: 'neon magenta and cyan practical lights, wet reflective highlights',
+      oilpainting: 'chiaroscuro candlelight, rich warm shadows, varnished canvas sheen',
+      infographic: 'flat even studio light, no harsh shadows, clean gradient background',
+      pixel: 'flat limited-palette lighting, crisp pixel edges, subtle dithering',
+      watercolor: 'airy diffused light, soft paper texture, pastel wash shadows',
+    };
+
+    function ideaLookBadgePaint() {
+      const b = document.getElementById('ideaLookBadge');
+      if (!b) return;
+      const look = state.idea.look;
+      if (!look) { b.textContent = '앵커 대기'; b.className = 'idea-badge bg-slate-800 text-slate-400'; return; }
+      const n = (look.palette || []).length;
+      b.textContent = '앵커 고정 · 색 ' + n;
+      b.className = 'idea-badge bg-emerald-500/15 text-emerald-300';
+      b.title = '화풍 ' + (look.styleKey || '') + (look.character ? ' · 주인공 ' + look.character : '') +
+        (n ? ' · 팔레트 ' + look.palette.join(' ') : '');
+    }
+
+    function ideaLookEnsure(force) {
+      const styleKey = valOf('ideaArtStyleSelect') || 'webtoon';
+      const character = ((document.getElementById('ideaCharacterInput') || {}).value || '').trim();
+      const cur = state.idea.look || null;
+      if (!force && cur && cur.styleKey === styleKey && (cur.character || '') === character) return cur;
+      const sameStyle = !!(cur && cur.styleKey === styleKey);
+      const pal = (state.segments[0] && state.segments[0].palette) || ['#1e1b4b', '#4338ca'];
+      state.idea.look = {
+        styleKey,
+        character,
+        palette: (sameStyle && cur.palette && cur.palette.length) ? cur.palette.slice(0, 3) : pal.slice(0, 2),
+        lighting: IDEA_LIGHT_BY_STYLE[styleKey] || IDEA_LIGHT_BY_STYLE.webtoon,
+        fromCut: sameStyle ? (cur.fromCut || 0) : 0,
+        at: (cur && cur.at) || Date.now(),
+      };
+      ideaLookBadgePaint();
+      return state.idea.look;
+    }
+
+    /* 1번 컷 그림에서 대표 색 3개를 뽑아 팔레트로 고정한다 */
+    function ideaSamplePalette(img) {
+      try {
+        const w = 32, h = Math.max(8, Math.round(32 * ((img.naturalHeight || 960) / (img.naturalWidth || 540))));
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        const cx = c.getContext('2d');
+        cx.drawImage(img, 0, 0, w, h);
+        const d = cx.getImageData(0, 0, w, h).data;
+        const buckets = new Map();
+        for (let i = 0; i < d.length; i += 4) {
+          if (d[i + 3] < 180) continue;
+          const r = d[i], g = d[i + 1], b = d[i + 2];
+          const k = (r >> 5) + ',' + (g >> 5) + ',' + (b >> 5);
+          const cur = buckets.get(k) || { n: 0, r: 0, g: 0, b: 0 };
+          cur.n++; cur.r += r; cur.g += g; cur.b += b;
+          buckets.set(k, cur);
+        }
+        const list = Array.from(buckets.values()).sort((a, b) => b.n - a.n).slice(0, 3);
+        if (!list.length) return [];
+        return list.map((o) => {
+          const hex = (v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+          return '#' + hex(o.r / o.n) + hex(o.g / o.n) + hex(o.b / o.n);
+        });
+      } catch (_) { return []; }
+    }
+
+    function ideaRememberLookFromCut(seg) {
+      if (!state.idea.lookLock) return;
+      const clip = state.clips.find((c) => c.id === seg.clipId);
+      if (!clip || !clip.imgEl || !clip.imgEl.complete || !clip.imgEl.naturalWidth) return;
+      const look = ideaLookEnsure();
+      const idx = state.segments.indexOf(seg);
+      if (look.fromCut != null && idx !== 0 && idx !== look.fromCut) return;
+      const pal = ideaSamplePalette(clip.imgEl);
+      if (!pal.length) return;
+      look.palette = pal;
+      look.fromCut = idx;
+      look.at = Date.now();
+      ideaLookBadgePaint();
+      saveProjectAutosave();
+    }
+
+    function ideaCineBrief() {
+      if (!state.idea.cinePrompt) return '';
+      return '35mm cinematic composition, soft depth of field, studio lighting, deliberate rule-of-thirds framing, subtle film grain, vertical 9:16 framing';
+    }
+
+    /* 모든 컷 프롬프트에 붙는 고정 앵커 — 주인공 외형·색감·조명을 1번 컷에 묶는다 */
+    function ideaLookBrief() {
+      if (!state.idea.lookLock) return '';
+      const look = ideaLookEnsure();
+      const bits = [];
+      if (look.character) bits.push('same protagonist in every cut: ' + look.character);
+      if (look.palette && look.palette.length) bits.push('locked color palette ' + look.palette.join(' / ') + ' graded identically across all cuts');
+      if (look.lighting) bits.push('same lighting: ' + look.lighting);
+      bits.push('identical character design, same face, hair and outfit, series continuity, no text or watermark');
+      return '[LOOK LOCK] ' + bits.join('; ');
+    }
+
+    function ideaComposePrompt(sceneText) {
+      let p = String(sceneText || '').trim();
+      const cine = ideaCineBrief();
+      if (cine) p += ', ' + cine;
+      const look = ideaLookBrief();
+      if (look) p += '. ' + look;
+      return p;
     }
 
     /* ---------- 🖼️ Pollinations 직접 연결 — turbo·병렬 동시 생성 ---------- */
@@ -7132,11 +7854,10 @@ ${clipMetaLines.join('\n')}
       const o = opts || {};
       const clip = ideaClipFor(seg);
       const styleKey = valOf('ideaArtStyleSelect') || 'webtoon';
-      const character = (document.getElementById('ideaCharacterInput').value || '').trim();
       let prompt = String(o.prompt || seg.visualPrompt || seg.subtitle || '').trim();
-      if (character) prompt += ', ' + character;
-      if (o.extraPrompt) prompt += '. Additional direction: ' + o.extraPrompt;
       if (!prompt) prompt = String(seg.narration || 'cinematic scene').slice(0, 500);
+      if (o.extraPrompt) prompt += '. Additional direction: ' + o.extraPrompt;
+      prompt = ideaComposePrompt(prompt);
       const seed = (state.idea.seed || 4200) + state.segments.indexOf(seg) * 17 + (o.reseed ? Math.floor(Math.random() * 997) : 0);
       const model = o.model || ideaImageModelValue();
       const dims = ideaImageDims();
@@ -7150,6 +7871,7 @@ ${clipMetaLines.join('\n')}
         clip.isImage = true;
         seg.imageUrl = url;
         seg.visualStatus = 'ready';
+        ideaRememberLookFromCut(seg);
         return true;
       } catch (_) {
         seg.visualStatus = 'idle';
@@ -7175,11 +7897,10 @@ ${clipMetaLines.join('\n')}
       if (!token) return false;
       const clip = ideaClipFor(seg);
       const styleKey = valOf('ideaArtStyleSelect') || 'webtoon';
-      const character = (document.getElementById('ideaCharacterInput').value || '').trim();
       let prompt = String(o.prompt || seg.visualPrompt || seg.subtitle || '').trim();
-      if (character) prompt += ', ' + character;
-      if (o.extraPrompt) prompt += '. Additional direction: ' + o.extraPrompt;
       if (!prompt) prompt = String(seg.narration || 'cinematic scene').slice(0, 500);
+      if (o.extraPrompt) prompt += '. Additional direction: ' + o.extraPrompt;
+      prompt = ideaComposePrompt(prompt);
       const dims = ideaImageDims();
       const full = IDEA_STYLE_PROMPT[styleKey] ? prompt + ', ' + IDEA_STYLE_PROMPT[styleKey] : prompt;
       seg.visualStatus = 'loading';
@@ -7210,6 +7931,7 @@ ${clipMetaLines.join('\n')}
         seg.visualStatus = 'ready';
         seg.visualEngine = 'huggingface · ' + dims.label;
         seg.visualMs = Date.now() - t0;
+        ideaRememberLookFromCut(seg);
         return true;
       } catch (err) {
         console.warn('HF image failed:', err && err.message ? err.message : err);
@@ -7483,7 +8205,6 @@ ${clipMetaLines.join('\n')}
           showToast(why + ' 기본 템플릿으로 대신 만들었습니다.', 'warn');
           return;
         }
-        if (antiAi) applyAntiAiToStory(json.story);
         applyIdeaStory(json.story);
         const hookKey = ideaHookKey();
         ideaSetStatus(json.story.scenes.length + '컷 스토리보드를 만들었습니다.'
@@ -7563,6 +8284,10 @@ ${clipMetaLines.join('\n')}
         const seg = makeIdeaSegment(sc, idx);
         state.segments.push(seg);
       });
+      /* 🎥 새 이야기 = 새 앵커 — 화풍·주인공을 다시 묶고 첫 컷 색을 기다린다 */
+      state.idea.look = null;
+      ideaLookEnsure(true);
+      ideaApplyOuttro({ silent: true });
       state.storyArc = {
         hook: (story.arc && story.arc.hook) || '',
         climax: (story.arc && story.arc.climax) || '',
@@ -7600,6 +8325,59 @@ ${clipMetaLines.join('\n')}
       renderVisualTracks();
       renderPreviewFrame(0);
       saveProjectAutosave();
+    }
+
+    /* ---------- 🔔 자동 엔드카드 · 1.5초 아웃트로 컷 ---------- */
+    function ideaOuttroSegment() {
+      return {
+        id: 'seg_outro_' + Math.random().toString(36).slice(2, 7),
+        clipId: '',
+        isOuttro: true,
+        startSec: 0,
+        durationSec: 1.5,
+        speed: 1,
+        cropFocus: 'center',
+        cropX: 50,
+        narration: '',
+        subtitle: '',
+        muteOrig: true,
+        ttsAudioUrl: null,
+        ttsAudioBuffer: null,
+        wordTimings: null,
+        ttsStatus: 'idle',
+        speaker: 'A',
+        cameraMotion: 'zoom_in',
+        cardType: 'image',
+        cardData: null,
+        emphasizeWord: '',
+        visualPrompt: '',
+        palette: ['#0b1220', '#1e3a8a'],
+        icon: '🔔',
+        imageUrl: null,
+        visualStatus: 'outtro',
+        visualEngine: 'outtro',
+      };
+    }
+
+    function ideaApplyOuttro(opts) {
+      const o = opts || {};
+      const box = document.getElementById('ideaOuttroToggle');
+      const want = box ? !!box.checked : false;
+      const had = state.segments.some((s) => s.isOuttro);
+      state.segments = state.segments.filter((s) => !s.isOuttro);
+      if (want) state.segments.push(ideaOuttroSegment());
+      if (o.silent) {
+        if (want && !had) renderVisualTracks();
+        return;
+      }
+      renderSegments();
+      if (state.mode === 'idea') renderIdeaAll();
+      renderVisualTracks();
+      renderPreviewFrame(state.currentTime);
+      saveProjectAutosave();
+      showToast(want
+        ? '🔔 1.5초 아웃트로 컷을 붙였습니다 — 구독·다음 편 배지가 이 컷 위에 그려집니다.'
+        : '아웃트로 컷을 뺐습니다.', 'info');
     }
 
     function makeIdeaSegment(sc, idx) {
@@ -7673,11 +8451,10 @@ ${clipMetaLines.join('\n')}
         return await ideaGenerateVisual(seg, Object.assign({}, o, { engine: 'pollinations' }));
       }
       const styleKey = valOf('ideaArtStyleSelect') || 'webtoon';
-      const character = (document.getElementById('ideaCharacterInput').value || '').trim();
       let prompt = String(o.prompt || seg.visualPrompt || seg.subtitle || '').trim();
-      if (character) prompt += ', ' + character;
       if (o.extraPrompt) prompt += '. Additional direction: ' + o.extraPrompt;
       if (!prompt) prompt = String(seg.narration || 'cinematic scene').slice(0, 500);
+      prompt = ideaComposePrompt(prompt);
 
       seg.visualStatus = 'loading';
       seg.visualEngine = engine;
@@ -7731,6 +8508,7 @@ ${clipMetaLines.join('\n')}
       seg.imageUrl = dataUrl;
       seg.visualStatus = clip.imgEl ? 'ready' : 'failed';
       seg.visualEngine = json.engine || engine;
+      if (seg.visualStatus === 'ready') ideaRememberLookFromCut(seg);
       return seg.visualStatus === 'ready';
     }
 
@@ -8656,6 +9434,13 @@ ${clipMetaLines.join('\n')}
         autoTrim: state.idea.autoTrim,
         keywordSfx: state.idea.keywordSfx,
         loopPlay: !!document.getElementById('ideaLoopPlay').checked,
+        lookLock: state.idea.lookLock !== false,
+        cinePrompt: state.idea.cinePrompt !== false,
+        particleAmt: ideaParticleAmount(),
+        overlayClips: state.idea.overlayClips !== false,
+        endcardTease: state.settings.endcardTease !== false,
+        nextTeaser: String(state.settings.endcardTeaser || ''),
+        outtro: !!((document.getElementById('ideaOuttroToggle') || {}).checked),
         antiAi: !!(document.getElementById('ideaAntiAi') || {}).checked,
         toneSample: (document.getElementById('ideaToneSample') || {}).value || '',
         imageModel: ideaImageModelValue(),
@@ -8702,6 +9487,22 @@ ${clipMetaLines.join('\n')}
       if (ks && typeof cfg.keywordSfx === 'boolean') ks.checked = cfg.keywordSfx;
       const lpl = document.getElementById('ideaLoopPlay');
       if (lpl && typeof cfg.loopPlay === 'boolean') lpl.checked = cfg.loopPlay;
+      if (typeof cfg.lookLock === 'boolean') state.idea.lookLock = cfg.lookLock;
+      if (typeof cfg.cinePrompt === 'boolean') state.idea.cinePrompt = cfg.cinePrompt;
+      if (cfg.particleAmt != null) state.idea.particleAmt = Number(cfg.particleAmt) || 1;
+      if (typeof cfg.overlayClips === 'boolean') state.idea.overlayClips = cfg.overlayClips;
+      if (typeof cfg.endcardTease === 'boolean') state.settings.endcardTease = cfg.endcardTease;
+      if (typeof cfg.nextTeaser === 'string') state.settings.endcardTeaser = cfg.nextTeaser;
+      document.querySelectorAll('#ideaLookLock,#ideaCinePrompt,#ideaOverlayClips,#ideaEndcardTease').forEach((el) => {
+        const k = el.id === 'ideaLookLock' ? 'lookLock' : el.id === 'ideaCinePrompt' ? 'cinePrompt' : el.id === 'ideaOverlayClips' ? 'overlayClips' : 'endcardTease';
+        el.checked = el.id === 'ideaEndcardTease' ? (state.settings.endcardTease !== false) : (state.idea[k] !== false);
+      });
+      const amtEl = document.getElementById('ideaParticleAmt');
+      if (amtEl) amtEl.value = String(Number(state.idea.particleAmt) || 1);
+      const teaseEl = document.getElementById('ideaNextTeaser');
+      if (teaseEl && document.activeElement !== teaseEl) teaseEl.value = String(state.settings.endcardTeaser || '');
+      const otEl = document.getElementById('ideaOuttroToggle');
+      if (otEl && typeof cfg.outtro === 'boolean') otEl.checked = cfg.outtro;
       const aai = document.getElementById('ideaAntiAi');
       if (aai && typeof cfg.antiAi === 'boolean') aai.checked = cfg.antiAi;
       const ts = document.getElementById('ideaToneSample');
@@ -9188,24 +9989,66 @@ ${clipMetaLines.join('\n')}
       ctx.restore();
     }
 
-    /* ✨ 파티클(보케·그레인·빗줄기·눈송이) */
+    /* ✨ 파티클(보케·스파크·그레인·빗줄기·눈송이) — 강도 조절 */
+    function ideaParticleAmount() {
+      const el = document.getElementById('ideaParticleAmt');
+      const v = el ? Number(el.value) : Number(state.idea.particleAmt || 1);
+      return isFinite(v) && v > 0 ? v : 1;
+    }
+
     function drawParticles(ctx, W, H, timeSec) {
       const type = state.idea.particle || 'none';
       if (type === 'none') return;
+      const amt = ideaParticleAmount();
       const ps = state.idea.particles || [];
+      const P2 = Math.PI * 2;
       ctx.save();
       if (type === 'dust') {
         ps.forEach((p) => {
           const px = (p.x + Math.sin(timeSec * 0.7 + p.phase) * 28 + W) % W;
           const py = (p.y - timeSec * p.speed + H * 10) % H;
-          const a = 0.22 + 0.34 * Math.abs(Math.sin(timeSec * 1.4 + p.phase));
+          const a = Math.min(0.9, (0.22 + 0.34 * Math.abs(Math.sin(timeSec * 1.4 + p.phase))) * amt);
           ctx.fillStyle = 'rgba(255,245,210,' + a.toFixed(2) + ')';
           ctx.beginPath();
-          ctx.arc(px, py, p.r, 0, Math.PI * 2);
+          ctx.arc(px, py, p.r, 0, P2);
+          ctx.fill();
+        });
+      } else if (type === 'spark') {
+        ps.forEach((p) => {
+          const tw = Math.sin(timeSec * 2.2 + p.phase);
+          if (tw < 0.12) return;
+          const px = (p.x + Math.sin(timeSec * 0.5 + p.phase) * 40 + W) % W;
+          const py = (p.y - timeSec * p.speed * 0.6 + H * 10) % H;
+          const rr = Math.max(1, p.r * (0.8 + tw * 1.6) * 5);
+          const g = ctx.createRadialGradient(px, py, 0, px, py, rr);
+          g.addColorStop(0, 'rgba(255,244,200,' + Math.min(0.85, 0.5 * tw * amt).toFixed(2) + ')');
+          g.addColorStop(0.4, 'rgba(255,208,120,' + Math.min(0.4, 0.18 * tw * amt).toFixed(2) + ')');
+          g.addColorStop(1, 'rgba(255,200,90,0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(px, py, rr, 0, P2);
+          ctx.fill();
+          ctx.fillStyle = 'rgba(255,255,255,' + Math.min(0.95, 0.75 * tw * amt).toFixed(2) + ')';
+          ctx.beginPath();
+          ctx.arc(px, py, Math.max(0.6, p.r * 0.55), 0, P2);
+          ctx.fill();
+        });
+      } else if (type === 'bokeh') {
+        ps.forEach((p) => {
+          const px = (p.x + Math.sin(timeSec * 0.35 + p.phase) * 60 + W) % W;
+          const py = (p.y + Math.cos(timeSec * 0.28 + p.phase) * 40 + H * 10) % H;
+          const rr = Math.max(6, p.r * 9);
+          const g = ctx.createRadialGradient(px, py, 0, px, py, rr);
+          g.addColorStop(0, 'rgba(255,255,255,' + Math.min(0.5, 0.14 * amt).toFixed(2) + ')');
+          g.addColorStop(0.6, 'rgba(200,225,255,' + Math.min(0.3, 0.07 * amt).toFixed(2) + ')');
+          g.addColorStop(1, 'rgba(180,210,255,0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(px, py, rr, 0, P2);
           ctx.fill();
         });
       } else if (type === 'rain') {
-        ctx.strokeStyle = 'rgba(186,230,253,0.38)';
+        ctx.strokeStyle = 'rgba(186,230,253,' + Math.min(0.7, 0.38 * amt).toFixed(2) + ')';
         ctx.lineWidth = 1.5;
         ps.forEach((p) => {
           const px = (p.x + timeSec * 40) % W;
@@ -9219,19 +10062,19 @@ ${clipMetaLines.join('\n')}
         ps.forEach((p) => {
           const px = (p.x + Math.sin(timeSec * 1.1 + p.phase) * 35 + W) % W;
           const py = (p.y + timeSec * (p.speed * 2.2)) % H;
-          ctx.fillStyle = 'rgba(255,255,255,0.72)';
+          ctx.fillStyle = 'rgba(255,255,255,' + Math.min(0.95, 0.72 * amt).toFixed(2) + ')';
           ctx.beginPath();
-          ctx.arc(px, py, p.r * 1.1, 0, Math.PI * 2);
+          ctx.arc(px, py, p.r * 1.1, 0, P2);
           ctx.fill();
         });
       } else if (type === 'grain') {
-        ctx.fillStyle = 'rgba(255,255,255,0.035)';
+        ctx.fillStyle = 'rgba(255,255,255,' + Math.min(0.12, 0.035 * amt).toFixed(3) + ')';
         for (let y = 0; y < H; y += 6) {
           if (((y + Math.floor(timeSec * 30)) % 12) === 0) ctx.fillRect(0, y, W, 2);
         }
         const rg = ctx.createRadialGradient(W / 2, H / 2, W * 0.3, W / 2, H / 2, H * 0.65);
         rg.addColorStop(0, 'rgba(0,0,0,0)');
-        rg.addColorStop(1, 'rgba(0,0,0,0.42)');
+        rg.addColorStop(1, 'rgba(0,0,0,' + Math.min(0.7, 0.42 * amt).toFixed(2) + ')');
         ctx.fillStyle = rg;
         ctx.fillRect(0, 0, W, H);
       }
@@ -9280,6 +10123,73 @@ ${clipMetaLines.join('\n')}
       const center = segEmphasisMoment(seg);
       const at = Math.max(0, Math.min(total - 1.0, (center == null ? total * 0.5 : center) - 0.15));
       return { at, dur: Math.min(1.0, total - at) };
+    }
+
+    /* 🔁 컷 끝 프레임 스냅샷 — 크로스 블러가 나가는 장면을 흐리게 깔 수 있게 */
+    function captureCutSnapshot(canvas) {
+      try {
+        if (!state.cutSnap) state.cutSnap = document.createElement('canvas');
+        const s = state.cutSnap;
+        if (s.width !== canvas.width || s.height !== canvas.height) { s.width = canvas.width; s.height = canvas.height; }
+        const c2 = s.getContext('2d');
+        c2.clearRect(0, 0, s.width, s.height);
+        c2.drawImage(canvas, 0, 0);
+      } catch (_) {}
+    }
+
+    /* 🌀 크로스 블러 — 나가는 컷이 흐려지며 사라지고 새 컷이 또렷하게 올라온다 */
+    function drawCrossBlurOverlay(ctx, W, H, p) {
+      const k = Math.max(0, Math.min(1, p));
+      ctx.save();
+      ctx.globalAlpha = 1 - k * 0.9;
+      try { ctx.filter = 'blur(' + (2 + k * 16).toFixed(1) + 'px) saturate(1.05)'; } catch (_) {}
+      if (state.cutSnap && state.cutSnap.width) {
+        try { ctx.drawImage(state.cutSnap, 0, 0, W, H); } catch (_) {}
+      }
+      ctx.filter = 'none';
+      ctx.globalAlpha = (1 - k) * 0.35;
+      ctx.fillStyle = '#070b12';
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    }
+
+    /* ✨ 빛 번짐 글로우 — 컷이 바뀔 때 화면이 한 번 번쩍 터진다 */
+    function drawGlowOverlay(ctx, W, H, p) {
+      const k = Math.max(0, Math.min(1, p));
+      const a = 1 - k;
+      const accent = brandAccentColor() || '#FACC15';
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      const rg = ctx.createRadialGradient(W * 0.5, H * 0.42, 0, W * 0.5, H * 0.42, Math.max(W, H) * 0.78);
+      rg.addColorStop(0, withAlpha('#FFF6DA', 0.80 * a));
+      rg.addColorStop(0.42, withAlpha(accent, 0.34 * a));
+      rg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = rg;
+      ctx.fillRect(0, 0, W, H);
+      const sy = H * (k * 1.4 - 0.2);
+      const lg = ctx.createLinearGradient(0, sy - H * 0.18, W, sy + H * 0.18);
+      lg.addColorStop(0, 'rgba(255,255,255,0)');
+      lg.addColorStop(0.45, withAlpha('#FFFDF2', 0.55 * a));
+      lg.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = lg;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    }
+
+    /* 🔔 아웃트로 배경 — 브랜드 색 빛번짐이 도는 어두운 판 */
+    function drawOuttroScene(ctx, W, H, t) {
+      const accent = brandAccentColor() || '#FACC15';
+      const g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#0b1220');
+      g.addColorStop(0.55, '#121d33');
+      g.addColorStop(1, '#1c1309');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+      const r = ctx.createRadialGradient(W * 0.5, H * 0.36, 0, W * 0.5, H * 0.36, W * 0.95);
+      r.addColorStop(0, withAlpha(accent, 0.20 + 0.06 * Math.sin((t || 0) * 3)));
+      r.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = r;
+      ctx.fillRect(0, 0, W, H);
     }
 
     /* 🌈 글리치 전환 — 캔버스 가로 조각 어긋남 + RGB 분리 + 스캔라인 */
@@ -10067,12 +10977,25 @@ ${clipMetaLines.join('\n')}
           : '세이프존 OFF', 'info');
       });
       const jcut = document.getElementById('toggleJCut');
+      const jLead = document.getElementById('jCutLeadSelect');
+      if (jLead) {
+        const lv = Number(state.settings.jCutLead) || 0.2;
+        jLead.value = lv === 0.5 ? '0.5' : lv === 0.35 ? '0.35' : '0.2';
+        jLead.addEventListener('change', () => {
+          state.settings.jCutLead = Number(jLead.value) || 0.2;
+          saveSettings();
+          showToast('🎧 J-Cut 호흡 ' + state.settings.jCutLead + '초 — 다음 컷 성우가 그만큼 먼저 들어옵니다.', 'info');
+        });
+      }
       if (jcut) {
+        if (state.settings.jCut == null) state.settings.jCut = true;
         jcut.checked = !!state.settings.jCut;
         jcut.addEventListener('change', () => {
           state.settings.jCut = jcut.checked;
           saveSettings();
-          showToast(jcut.checked ? 'J-Cut ON — 다음 컷 목소리가 0.35초 먼저 시작해 컷이 부드러워집니다.' : 'J-Cut OFF', 'info');
+          showToast(jcut.checked
+            ? 'J-Cut ON — 다음 컷 목소리가 ' + (Number(state.settings.jCutLead) || 0.2) + '초 먼저 시작해 컷이 부드러워집니다.'
+            : 'J-Cut OFF', 'info');
         });
       }
       ['ideaWaveformToggle', 'ideaBeatPulseToggle', 'ideaEndcardToggle'].forEach((id) => {
@@ -10246,6 +11169,119 @@ ${clipMetaLines.join('\n')}
       ideaOn('ideaTtsBtn', 'click', ideaGenerateAllTts);
       ideaOn('ideaSeamBtn', 'click', ideaPreviewSeam);
       ideaOn('ideaSendBtn', 'click', ideaSendToEditor);
+      ideaOn('btnContentRecv', 'click', () => receiveContentToShorts({ manual: true }));
+
+      // --- 🎥 그림체·색감 앵커 · 영화적 구도 · 오버레이 · 엔드카드·아웃트로 ---
+      const lookLockEl = document.getElementById('ideaLookLock');
+      if (lookLockEl) {
+        lookLockEl.checked = state.idea.lookLock !== false;
+        lookLockEl.addEventListener('change', () => {
+          state.idea.lookLock = lookLockEl.checked;
+          if (lookLockEl.checked) ideaLookEnsure(true); else state.idea.look = null;
+          ideaLookBadgePaint();
+          saveProjectAutosave();
+          renderPreviewFrame(state.currentTime);
+          showToast(lookLockEl.checked
+            ? '🎥 그림체·색감 앵커 ON — 모든 컷에 1번 컷의 주인공·색감·조명을 붙입니다.'
+            : '앵커 고정 OFF — 컷마다 장면 프롬프트만 씁니다.', 'info');
+        });
+      }
+      const cineEl = document.getElementById('ideaCinePrompt');
+      if (cineEl) {
+        cineEl.checked = state.idea.cinePrompt !== false;
+        cineEl.addEventListener('change', () => {
+          state.idea.cinePrompt = cineEl.checked;
+          saveProjectAutosave();
+          showToast(cineEl.checked
+            ? '🎥 영화적 구도 보강 ON — 35mm 구도·얕은 심도·스튜디오 조명 키워드가 프롬프트에 붙습니다.'
+            : '영화적 구도 보강 OFF', 'info');
+        });
+      }
+      const amtEl2 = document.getElementById('ideaParticleAmt');
+      if (amtEl2) {
+        amtEl2.value = String(Number(state.idea.particleAmt) || 1);
+        amtEl2.addEventListener('change', () => {
+          state.idea.particleAmt = Number(amtEl2.value) || 1;
+          saveProjectAutosave();
+          renderPreviewFrame(state.currentTime);
+          showToast('✨ 오버레이 강도 ' + amtEl2.options[amtEl2.selectedIndex].text, 'info');
+        });
+      }
+      const ovlClipsEl = document.getElementById('ideaOverlayClips');
+      if (ovlClipsEl) {
+        ovlClipsEl.checked = state.idea.overlayClips !== false;
+        ovlClipsEl.addEventListener('change', () => {
+          state.idea.overlayClips = ovlClipsEl.checked;
+          saveProjectAutosave();
+          renderPreviewFrame(state.currentTime);
+        });
+      }
+      const teaseOnEl = document.getElementById('ideaEndcardTease');
+      if (teaseOnEl) {
+        teaseOnEl.checked = state.settings.endcardTease !== false;
+        teaseOnEl.addEventListener('change', () => {
+          state.settings.endcardTease = teaseOnEl.checked;
+          saveSettings();
+          renderPreviewFrame(state.currentTime);
+          showToast(teaseOnEl.checked ? '🔔 다음 편 예고 배지 ON' : '다음 편 예고 배지 OFF', 'info');
+        });
+      }
+      const teaseEl = document.getElementById('ideaNextTeaser');
+      if (teaseEl) {
+        if (document.activeElement !== teaseEl) teaseEl.value = String(state.settings.endcardTeaser || '');
+        teaseEl.addEventListener('input', () => {
+          state.settings.endcardTeaser = teaseEl.value;
+          renderPreviewFrame(state.currentTime);
+        });
+        teaseEl.addEventListener('change', () => { saveSettings(); saveProjectAutosave(); });
+      }
+      const outtroEl = document.getElementById('ideaOuttroToggle');
+      if (outtroEl) {
+        outtroEl.checked = state.segments.some((s) => s.isOuttro);
+        outtroEl.addEventListener('change', () => ideaApplyOuttro());
+      }
+      const syncScriptEl = document.getElementById('toggleSyncScript');
+      if (syncScriptEl) {
+        syncScriptEl.checked = state.settings.syncScript !== false;
+        syncScriptEl.addEventListener('change', () => {
+          state.settings.syncScript = syncScriptEl.checked;
+          saveSettings();
+          if (syncScriptEl.checked) syncAllTextToCuts({ quiet: false });
+          else showToast('컷 길이 ↔ 글자수 자동 맞춤 OFF', 'info');
+        });
+      }
+      const peakFind = document.getElementById('btnPeakFind');
+      if (peakFind) peakFind.addEventListener('click', analyzeClipPeaks);
+      const peakApply = document.getElementById('btnPeakApply');
+      if (peakApply) peakApply.addEventListener('click', () => applyPeakHook({}));
+      const peakBox = document.getElementById('peakReport');
+      if (peakBox) {
+        peakBox.addEventListener('click', (ev) => {
+          const b = ev.target && ev.target.closest ? ev.target.closest('[data-peak-clip]') : null;
+          if (!b) return;
+          applyPeakHook({ clipId: b.getAttribute('data-peak-clip') });
+        });
+      }
+      const shakeEl = document.getElementById('toggleCutShake');
+      if (shakeEl) {
+        shakeEl.checked = !!state.settings.cutShake;
+        shakeEl.addEventListener('change', () => {
+          state.settings.cutShake = shakeEl.checked;
+          saveSettings();
+          renderPreviewFrame(state.currentTime);
+          showToast(shakeEl.checked ? '💥 컷 진입 임팩트 셰이크 ON' : '임팩트 셰이크 OFF', 'info');
+        });
+      }
+      const handEl = document.getElementById('toggleHandheld');
+      if (handEl) {
+        handEl.checked = !!state.settings.handheld;
+        handEl.addEventListener('change', () => {
+          state.settings.handheld = handEl.checked;
+          saveSettings();
+          renderPreviewFrame(state.currentTime);
+          showToast(handEl.checked ? '🤳 핸드헬드 미세 흔들림 ON' : '핸드헬드 OFF', 'info');
+        });
+      }
 
       // --- 🆕 화면 연출 토글 · 전환 SFX 미리듣기 · 무음 자동 컷 ---
       [['toggleProgressBar', '상단 진행 바'], ['toggleLetterbox', '시네마 레터박스'], ['togglePunchIn', '강조 키워드 줌인']].forEach(([id, label]) => {
@@ -10531,10 +11567,15 @@ ${clipMetaLines.join('\n')}
       }
       renderIdeaAll();
       switchMode(state.mode || 'edit');
+      ideaLookBadgePaint();
+      const otInit = document.getElementById('ideaOuttroToggle');
+      if (otInit) otInit.checked = state.segments.some((s) => s.isOuttro);
       updateHistoryButtons();
       lucide.createIcons();
       /* 🎵 AURA → 쇼츠 BGM 자동 수신 */
       auraBootReceive();
+      /* 💰 수익화 스튜디오 → 쇼츠 대본 자동 수신 */
+      contentBootReceive();
       if (lucide.createIcons) lucide.createIcons();
     }
 
