@@ -7718,6 +7718,7 @@ ${clipMetaLines.join('\n')}
             setSegPanX(seg, (Number(el.value) || 0) / 100);
             paintSegPanX(container, seg);
             renderPreviewFrame(state.currentTime);
+            saveProjectAutosave();
             return;
           }
           if (field === 'startSec') {
