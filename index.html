@@ -7650,27 +7650,24 @@ ${clipMetaLines.join('\n')}
 
     /* ✍️ AI 티 빼기 — 생성 프롬프트에 늘 들어가는 금지어·호흡 지시 (2-Pass 퇴고 포함) */
     const IDEA_ANTI_AI_BRIEF = [
-      '✍️ 말투 지침(AI 티 빼기 — 항상 적용):',
-      '- 금지 표현: "~에 대해 알아보겠습니다", "결론적으로", "주목할 필요가 있습니다", "혁신적인", "다음과 같습니다", "~라는 사실 알고 계셨나요", "지금부터", "여러분", "매우", "또한"',
-      '- 짧은 호흡: 문장 하나는 20자 안팎, 말하듯 끊고 한 문장에 한 가지만.',
-      '- 구어체: "~거든요 / ~더라고요 / ~잖아요" 같은 입말, 구체적인 장면·행동·숫자로.',
-      '- 번역투 금지: "~에 대한", "~에 있어서", "~를 통해" 대신 쉬운 우리말.',
-      '- 2-Pass: 먼저 초안을 쓰고, 출력 직전에 스스로 한 번 퇴고해서 상투어·번역투·반복을 지운 최종본만 JSON으로 낸다.',
+      '[말투 지침 — 내용이 아니라 글쓰기 규칙]',
+      '※ 2-Pass: 먼저 초안을 쓰고, 출력 직전에 스스로 한 번 퇴고해 상투어·번역투·반복을 지운 최종본만 JSON으로.',
+      '※ 금지 표현: "~에 대해 알아보겠습니다", "결론적으로", "주목할 필요가 있습니다", "혁신적인", "다음과 같습니다", "~라는 사실 알고 계셨나요", "지금부터", "여러분", "매우", "또한"',
+      '※ 문장 하나는 20자 안팎, 말하듯 끊기. "~거든요/~더라고요/~잖아요" 입말로, 구체적 장면·행동·숫자로.',
+      '※ "~에 대한/~에 있어서/~를 통해" 같은 번역투 대신 쉬운 우리말.',
     ].join('\n');
 
     /* AI 생성 지시문 — 서버 톤 라벨에 없는 새 장르·말투 지시를 함께 넣는다 */
     function ideaToneBrief(genreKey, opts) {
       const o = opts || {};
-      const lines = ['[작성 지침 — 아래는 내용이 아니라 글쓰기 지시입니다]'];
-      lines.push('장르: ' + (IDEA_GENRE_LABEL[genreKey] || genreKey) + ' — ' + (IDEA_GENRE_BRIEF[genreKey] || ''));
+      const lines = [IDEA_ANTI_AI_BRIEF];
+      lines.push('장르: ' + (IDEA_GENRE_LABEL[genreKey] || genreKey) + ' — ' + (IDEA_GENRE_BRIEF[genreKey] || '').slice(0, 120));
       if (o.hook && IDEA_HOOK_BRIEF[o.hook]) {
-        lines.push('오프닝 후킹(0~3초, 1번 컷): ' + IDEA_HOOK_BRIEF[o.hook]);
-        lines.push('규칙: 1번 컷의 dubbing 첫 문장과 subtitle 모두 위 후킹 공식을 따른다. 1번 컷 자막은 14자 이내로 짧게, 화면에 바로 뜨는 한 줄. 1번 컷 길이는 3초 안팎. 2번 컷부터는 본론으로 자연스럽게 이어진다. 예: "' + (IDEA_HOOK_FIRST[o.hook] || '').replace('{주제}', '[주제]') + '"');
+        lines.push('오프닝 후킹(0~3초): ' + IDEA_HOOK_BRIEF[o.hook] + ' 1번 컷 첫 문장과 자막이 이 공식을 따르고, 1번 컷 자막은 14자 이내·길이는 3초 안팎. 예: "' + (IDEA_HOOK_FIRST[o.hook] || '').replace('{주제}', '[주제]') + '"');
       }
-      lines.push(IDEA_ANTI_AI_BRIEF);
       if (o.antiAi) lines.push('말투 강도: 최대 — 위 금지어가 하나라도 남으면 다시 써서 고친다.');
       if (o.toneSample) {
-        lines.push('내 말투 샘플(문장 끝맺음·호흡·단어 선택을 닮게): "' + String(o.toneSample).slice(0, 220) + '"');
+        lines.push('내 말투 샘플(문장 끝맺음·호흡·단어 선택을 닮게): "' + String(o.toneSample).slice(0, 160) + '"');
       }
       return lines.join('\n');
     }
@@ -8190,7 +8187,7 @@ ${clipMetaLines.join('\n')}
       const brief = ideaToneBrief(genreKey, { antiAi, toneSample, hook: ideaHookKey() });
       try {
         const json = await ideaApi('idea_story', {
-          idea: brief ? (idea + '\n\n' + brief) : idea,
+          idea: brief ? (idea.slice(0, 620) + '\n\n' + brief).slice(0, 1180) : idea,
           sourceText: state.idea.sourceText || '',
           genre: IDEA_GENRE_SERVER[genreKey] || 'psychology',
           genreLabel: IDEA_GENRE_LABEL[genreKey] || '',
