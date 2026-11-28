@@ -6341,6 +6341,15 @@ ${clipMetaLines.join('\n')}
       warn: '{주제}, 이거 모르고 하면 손해입니다',
       secret: '업계 사람만 아는 {주제} 이야기',
     };
+    /* 기본 템플릿(AI 실패) 1번 컷 자막용 — 주제가 길어도 훅이 앞에 보이는 14자 이내 문장 */
+    const IDEA_HOOK_SHORT = {
+      question: '아직도 그대로세요?',
+      shock: '99%가 모르는 사실',
+      number: '딱 3가지입니다',
+      empathy: '다들 이렇잖아요?',
+      warn: '절대 하지 마세요',
+      secret: '업계만 아는 이야기',
+    };
 
     function ideaHookKey() {
       const v = (state.idea && state.idea.hookStyle) || 'auto';
@@ -6954,8 +6963,7 @@ ${clipMetaLines.join('\n')}
       // 🪝 고른 후킹 공식을 기본 템플릿 1번 컷에도 반영 (AI 실패 시에도 톤 유지)
       if (IDEA_HOOK_BRIEF[hookKey]) {
         const full = String(IDEA_HOOK_FIRST[hookKey] || '').replace('{주제}', head);
-        const short = full.length > 14 ? full.slice(0, 13) + '…' : full;
-        lines[0] = [lines[0][0], full, short];
+        lines[0] = [lines[0][0], full, IDEA_HOOK_SHORT[hookKey] || full];
       }
       const palettes = [['#1e1b4b', '#4338ca'], ['#3b0764', '#9333ea'], ['#0f172a', '#0284c7'], ['#7c2d12', '#f97316']];
       const icons = ['🔥', '🔍', '⚡', '✨'];
