@@ -395,6 +395,38 @@ details.se-fold>summary{position:relative;z-index:2}
   .se-more-panel .flex.items-center.bg-slate-900{width:100%;justify-content:space-between}
 }
 </style>
+<style id="v5CommonCSS">
+/* ===== 🎨 공통 꾸미기 · 오디오 (v5) ===== */
+.voice-row{display:flex;align-items:center;gap:6px;width:100%}
+.voice-pick{flex:1 1 auto;min-width:0;display:block;text-align:left;border:1px solid #334155;background:#0b1220;border-radius:10px;padding:6px 8px;transition:border-color .15s,background .15s}
+.voice-pick:hover{border-color:#475569}
+.voice-pick .vn{display:block;font-size:10.5px;font-weight:700;color:#e2e8f0;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.voice-pick .vm{display:block;font-size:9.5px;color:#94a3b8;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin-top:1px}
+.voice-row.is-on .voice-pick{border-color:#38bdf8;background:rgba(56,189,248,.14);box-shadow:inset 0 0 0 1px rgba(56,189,248,.35)}
+.voice-row.is-on .voice-pick .vn{color:#e0f2fe}
+.voice-samp{flex:0 0 auto;min-width:38px;align-self:stretch;border:1px solid #475569;background:#1e293b;color:#6ee7b7;border-radius:10px;padding:0 8px;font-size:13px;line-height:1}
+.voice-samp:hover{background:#1f2937}
+.voice-samp[disabled]{opacity:.45}
+.voice-engine{font-size:10px;font-weight:700;border:1px solid #334155;background:#0b1220;color:#cbd5e1;border-radius:8px;padding:5px 4px}
+.voice-engine.is-on{border-color:#38bdf8;background:rgba(56,189,248,.16);color:#e0f2fe}
+.yt-card{display:flex;gap:7px;padding:7px;border:1px solid #1e293b;border-radius:10px;background:#0b1220}
+.yt-card img{width:84px;height:47px;flex:0 0 auto;object-fit:cover;border-radius:6px;background:#0f172a}
+.yt-card .yt-ttl{font-size:10.5px;font-weight:700;color:#e2e8f0;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.yt-card .yt-meta{font-size:9px;color:#94a3b8}
+.yt-card .yt-act{font-size:9.5px;font-weight:700;color:#0ea5e9}
+html.light .voice-pick{background:#fff;border-color:#cbd5e1}
+html.light .voice-pick .vn{color:#0f172a}
+html.light .voice-pick .vm{color:#64748b}
+html.light .voice-row.is-on .voice-pick{background:#eff6ff;border-color:#2563eb}
+html.light .voice-row.is-on .voice-pick .vn{color:#0c4a6e}
+html.light .voice-samp{background:#fff;border-color:#cbd5e1;color:#047857}
+html.light .voice-engine{background:#fff;border-color:#cbd5e1;color:#334155}
+html.light .voice-engine.is-on{background:#eff6ff;border-color:#2563eb;color:#1d4ed8}
+html.light .yt-card{background:#fff;border-color:#e2e8f0}
+html.light .yt-card .yt-ttl{color:#0f172a}
+html.light .yt-card .yt-meta{color:#64748b}
+html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
+</style>
 </head>
 <body class="min-h-screen flex flex-col" style="font-family:var(--kr-sans)">
 
@@ -694,142 +726,45 @@ details.se-fold>summary{position:relative;z-index:2}
         <div id="silenceReport" class="text-[10px] leading-relaxed text-slate-500">영상 클립의 소리를 브라우저에서 분석해 무음 구간을 찾습니다(사진은 제외). 찾은 뒤 [컷 분할·압축]을 누르면 무음이 빠지고 발화 구간만 컷으로 남습니다.</div>
       </div>
 
-      <!-- AI Story & Visual/Audio Styling Card -->
+      <!-- 🔎 유튜브 유사 스토리 검색 — 키워드로 실제 검색 → 대본 방향에 넣기 -->
+      <div id="ytStoryCard" class="glass-panel rounded-2xl p-4 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
+            <i data-lucide="search" class="w-4 h-4 text-rose-400"></i>
+            유튜브 유사 스토리 검색
+          </h2>
+          <span id="ytSearchBadge" class="text-[9.5px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">3~5개</span>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <input id="ytSearchInput" type="search" enterkeyhint="search" placeholder="예: 월요일 커피 끊기, 성수동 카페" class="flex-1 min-w-0 rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-rose-500" />
+          <button id="ytSearchBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-rose-600/20 hover:bg-rose-600/30 text-rose-200 border border-rose-500/40 transition shrink-0">검색</button>
+        </div>
+
+        <div id="ytSearchNote" class="text-[9.5px] leading-relaxed text-slate-500">키워드로 유튜브를 실제 검색해 비슷한 영상을 찾고, 마음에 드는 영상의 제목·주제(자막이 있으면 자막까지)를 아래 <b class="text-slate-400">AI 스토리 방향</b>에 넣습니다. 영상 파일 자체를 가져오지는 않습니다.</div>
+        <div id="ytSearchResults" class="space-y-1.5"></div>
+      </div>
+
+      <!-- ✍️ AI 스토리 — 내 클립용 대본·메타 -->
       <div class="glass-panel rounded-2xl p-4 space-y-3">
         <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
           <i data-lucide="wand-2" class="w-4 h-4 text-purple-400"></i>
-          AI 스토리 &amp; 연출 스튜디오
+          AI 스토리
         </h2>
 
         <div>
           <label for="storyPromptInput" class="block text-xs text-slate-400 mb-1">스토리 방향 / 주제 (선택)</label>
-          <textarea id="storyPromptInput" rows="2" placeholder="예: 주말 카페 투어 브이로그 느낌으로, 초반 3초에 반전 후킹 넣어줘" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-blue-500"></textarea>
+          <textarea id="storyPromptInput" rows="3" placeholder="예: 주말 카페 투어 브이로그 느낌으로, 초반 3초에 반전 후킹 넣어줘" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-blue-500"></textarea>
         </div>
 
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label for="toneSelect" class="block text-xs text-slate-400 mb-1">스토리 톤</label>
-            <select id="toneSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-blue-500">
-              <option value="energetic">유쾌한 예능·후킹</option>
-              <option value="vlog">감성 브이로그</option>
-              <option value="info">빠른 정보 요약</option>
-              <option value="dramatic">반전·긴장감</option>
-            </select>
-          </div>
-          <div>
-            <label for="captionStyleSelect" class="block text-xs text-slate-400 mb-1">자막 스타일</label>
-            <select id="captionStyleSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-blue-500">
-              <option value="capcut">캡컷 볼드 (노랑)</option>
-              <option value="neon">네온 박스 (시안)</option>
-              <option value="pop">팝업 배지 (핑크)</option>
-              <option value="minimal">미니멀 화이트</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- 🖼️ 화면 레이아웃 템플릿 6종 — 프리뷰·MP4/WebM 공통 -->
-        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <label for="layoutSelect" class="text-[11px] font-semibold text-slate-200">🖼️ 화면 레이아웃</label>
-            <span id="layoutBadge" class="idea-badge bg-slate-800 text-slate-400">기본</span>
-          </div>
-          <select id="layoutSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-[11px] text-slate-100 focus:outline-none focus:border-blue-500">
-            <option value="basic">기본 — 자막 스타일 그대로</option>
-            <option value="info">① 정보카드형 — 상단 제목 카드 · 하단 굵은 요약</option>
-            <option value="news">② 뉴스속보형 — BREAKING 티커 · 하단 뉴스 바</option>
-            <option value="dialog">③ 다이어로그형 — A/B 말풍선 좌우 교차</option>
-            <option value="meme">④ 밈폭발형 — 중앙 대형 강조 · 진동</option>
-            <option value="cinema">⑤ 시네마틱형 — 상하 레터박스 · 얇은 자막</option>
-            <option value="minimal">⑥ 미니멀형 — 여백 중심 클린 자막</option>
+        <div>
+          <label for="toneSelect" class="block text-xs text-slate-400 mb-1">스토리 톤</label>
+          <select id="toneSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-blue-500">
+            <option value="energetic">유쾌한 예능·후킹</option>
+            <option value="vlog">감성 브이로그</option>
+            <option value="info">빠른 정보 요약</option>
+            <option value="dramatic">반전·긴장감</option>
           </select>
-          <div class="text-[9.5px] text-slate-500 leading-relaxed">레이아웃을 고르면 미리보기·MP4/WebM 내보내기에 그대로 그려집니다. 자막 스타일 세부는 <b class="text-slate-400">기본</b>에서만 적용됩니다.</div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label for="lutSelect" class="block text-xs text-slate-400 mb-1">색감 필터 (LUT)</label>
-            <select id="lutSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-blue-500">
-              <option value="none">원본 색감</option>
-              <option value="vivid">비비드 쇼츠</option>
-              <option value="warm">시네마틱 웜</option>
-              <option value="cool">쿨 도시감성</option>
-              <option value="film">빈티지 필름</option>
-            </select>
-          </div>
-          <div>
-            <label for="transitionSelect" class="block text-xs text-slate-400 mb-1">컷 전환 효과</label>
-            <select id="transitionSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-blue-500">
-              <option value="fade">0.2초 크로스페이드</option>
-              <option value="flash">화이트 플래시 컷</option>
-              <option value="glitch">글리치 (RGB 분리)</option>
-              <option value="zoom">줌 펀치 전환</option>
-              <option value="cut">하드 컷</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label for="bgmMoodSelect" class="block text-xs text-slate-400 mb-1">BGM 트랙</label>
-            <select id="bgmMoodSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-blue-500">
-              <option value="upbeat">내장 Lo-fi Beat</option>
-              <option value="chill">내장 감성 피아노</option>
-              <option value="tense">내장 신스 펄스</option>
-              <option value="custom">커스텀 MP3 사용</option>
-              <option value="none">BGM 끄기</option>
-            </select>
-          </div>
-          <div>
-            <label for="sfxSelect" class="block text-xs text-slate-400 mb-1">전환 효과음 (SFX)</label>
-            <div class="flex items-center gap-1">
-              <select id="sfxSelect" class="flex-1 min-w-0 rounded-lg bg-slate-900 border border-slate-700 px-1.5 py-1.5 text-[11px] text-slate-100 focus:outline-none focus:border-blue-500">
-                <option value="whoosh">Whoosh (바람 컷)</option>
-                <option value="pop">Pop (경쾌한 팝)</option>
-                <option value="heartbeat">심장박동</option>
-                <option value="glitch">글리치</option>
-                <option value="shutter">셔터</option>
-                <option value="riser">라이저</option>
-                <option value="swoosh">스우시</option>
-                <option value="none">효과음 없음</option>
-              </select>
-              <button id="btnPreviewSfx" type="button" class="px-1.5 py-1.5 rounded-lg text-[10px] font-semibold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition shrink-0" title="지금 고른 효과음 미리듣기">▶</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Custom BGM Upload + Caption Y Position -->
-        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <label for="bgmFileInput" class="cursor-pointer text-[11px] font-medium text-blue-300 hover:text-blue-200 flex items-center gap-1">
-              <i data-lucide="music" class="w-3.5 h-3.5"></i>
-              <span id="customBgmLabel" class="truncate max-w-[120px]">내 BGM MP3 올리기</span>
-              <input id="bgmFileInput" type="file" accept="audio/*" class="hidden" />
-            </label>
-            <button id="btnAuraBgm" type="button" class="px-1.5 py-1 rounded-lg text-[10px] font-bold bg-fuchsia-600/20 hover:bg-fuchsia-600/30 text-fuchsia-200 border border-fuchsia-500/40 transition shrink-0" title="AURA 작곡 스튜디오에서 넘긴 BGM 불러오기">🎵 AURA</button>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <span class="text-[10px] text-slate-400">자막 위치</span>
-              <input id="captionYSlider" type="range" min="15" max="92" value="75" class="w-20 accent-blue-500 h-1 bg-slate-800 rounded" />
-              <span id="captionYVal" class="text-[10px] font-mono text-blue-300 tabular-nums w-7 text-right">75%</span>
-            </div>
-          </div>
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[10px] text-slate-400">자막 배경 가림막 <span class="text-[9px] text-slate-500">원본 자막 덮기</span></span>
-            <select id="captionBgSelect" class="w-[104px] shrink-0 rounded-lg bg-slate-900 border border-slate-700 px-1.5 py-1 text-[11px] text-slate-100 focus:outline-none focus:border-blue-500">
-              <option value="none">없음</option>
-              <option value="soft">반투명 검정</option>
-              <option value="solid">진한 검정 85%</option>
-            </select>
-          </div>
-          <div class="flex items-center justify-between">
-            <label class="flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer">
-              <input id="toggleKenBurns" type="checkbox" checked class="rounded border-slate-600 bg-slate-900 text-blue-500" />
-              <span>미세 줌인</span>
-            </label>
-            <label class="flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer">
-              <input id="toggleAudioDucking" type="checkbox" checked class="rounded border-slate-600 bg-slate-900 text-blue-500" />
-              <span>다이나믹 BGM 더킹</span>
-            </label>
-          </div>
         </div>
 
         <div class="pt-0.5 space-y-2">
@@ -841,82 +776,9 @@ details.se-fold>summary{position:relative;z-index:2}
             <i data-lucide="mic" class="w-3.5 h-3.5"></i>
             <span>전체 성우(TTS) + 단어 타임스탬프 동기화</span>
           </button>
+          <div class="text-[9.5px] leading-relaxed text-slate-500">자막 스타일·화면 레이아웃·성우 톤·BGM은 아래 <b class="text-slate-400">공통 꾸미기 · 오디오</b>에서 두 탭이 함께 씁니다.</div>
         </div>
       </div>
-
-      <!-- 채널 프리셋 · 워터마크 · 성우/BGM 볼륨 -->
-      <details class="se-fold glass-panel rounded-2xl p-4 space-y-2.5"><summary class="se-fold-sum"><h2 class="text-sm font-bold text-white flex items-center gap-1.5"><i data-lucide="sliders-horizontal" class="w-4 h-4 text-emerald-400"></i>채널 프리셋 · 워터마크 · 볼륨</h2><span class="se-fold-badge">고급</span><span class="se-fold-arw">▾</span></summary>
-        <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
-          <i data-lucide="sliders-horizontal" class="w-4 h-4 text-emerald-400"></i>
-          채널 프리셋 · 워터마크 · 볼륨
-        </h2>
-
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label for="presetSelect" class="block text-[10px] text-slate-400 mb-0.5">채널 프리셋</label>
-            <select id="presetSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-blue-500"></select>
-          </div>
-          <div class="flex items-end gap-1">
-            <button id="btnApplyPreset" type="button" class="flex-1 px-1.5 py-1.5 rounded-lg text-[11px] font-semibold bg-blue-600 hover:bg-blue-500 text-white transition">불러오기</button>
-            <button id="btnSavePreset" type="button" class="px-1.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">저장</button>
-            <button id="btnDeletePreset" type="button" class="px-1.5 py-1.5 rounded-lg text-[11px] bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700 transition" title="선택한 프리셋 삭제">🗑</button>
-          </div>
-        </div>
-
-        <div>
-          <label for="presetNameInput" class="block text-[10px] text-slate-400 mb-0.5">새 프리셋 이름 (저장)</label>
-          <input id="presetNameInput" type="text" placeholder="예: 폭스시그널 · 가족리뷰" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-blue-500" />
-        </div>
-
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label for="watermarkInput" class="block text-[10px] text-slate-400 mb-0.5">워터마크 문구</label>
-            <input id="watermarkInput" type="text" placeholder="예: 폭스시그널" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-blue-500" />
-          </div>
-          <div>
-            <label for="watermarkPos" class="block text-[10px] text-slate-400 mb-0.5">워터마크 위치</label>
-            <select id="watermarkPos" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-blue-500">
-              <option value="br">우하단</option>
-              <option value="bl">좌하단</option>
-              <option value="none">표시 안 함</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] text-slate-300">성우 속도 (TTS) <span class="text-[9.5px] text-slate-500">무료 서버 성우·기기 음성</span></span>
-            <span id="voiceRateVal" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-blue-300">1.00x</span>
-          </div>
-          <input id="voiceRateRange" type="range" min="1" max="1.3" step="0.05" value="1" class="se-range w-full" />
-          <div class="flex items-center justify-between gap-2 pt-0.5">
-            <span class="text-[11px] text-slate-300">성우 볼륨</span>
-            <span id="voiceVolVal" class="text-[10px] font-mono text-slate-400">100%</span>
-          </div>
-          <input id="voiceVolumeRange" type="range" min="0" max="150" step="5" value="100" class="se-range w-full" />
-          <div class="flex items-center justify-between gap-2 pt-0.5">
-            <span class="text-[11px] text-slate-300">BGM 볼륨</span>
-            <span id="bgmVolVal" class="text-[10px] font-mono text-slate-400">100%</span>
-          </div>
-          <input id="bgmVolumeRange" type="range" min="0" max="100" step="5" value="100" class="se-range w-full" />
-          <div class="border-t border-slate-800 pt-2 mt-1 space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] text-slate-300">원본 현장음 (ASMR)</span>
-              <span id="origVolVal" class="text-[10px] font-mono text-slate-400">20%</span>
-            </div>
-            <input id="origVolumeRange" type="range" min="0" max="100" step="5" value="20" class="se-range w-full" />
-            <label class="flex items-center justify-between gap-1.5 text-[11px] text-slate-300 cursor-pointer">
-              <span>J-Cut <span class="text-[9.5px] text-slate-500">다음 컷 소리 먼저 (0.35초)</span></span>
-              <input id="toggleJCut" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-blue-500" />
-            </label>
-            <div class="text-[9.5px] text-slate-500 leading-relaxed">컷 카드에서 [원본 현장음]을 켜 둔 컷에만 깔립니다. J-Cut은 장면은 그대로 두고 다음 컷 목소리만 살짝 먼저 시작합니다.</div>
-          </div>
-          <label class="flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer pt-1">
-            <input id="toggleEndFade" type="checkbox" checked class="rounded border-slate-600 bg-slate-900 text-blue-500" />
-            <span>엔딩 BGM 페이드아웃 (마지막 1.2초)</span>
-          </label>
-        </div>
-      </details>
     </section>
 
     <!-- ===== 💡 아이디어로 제작 — 왼쪽 패널 (아이디어·엔진·시리즈/프로젝트) ===== -->
@@ -1094,7 +956,7 @@ details.se-fold>summary{position:relative;z-index:2}
 
       <!-- 2) 비주얼 · 사운드 -->
       <div class="glass-panel rounded-2xl p-4 space-y-2.5">
-        <h2 class="text-sm font-bold text-white flex items-center gap-1.5"><span>🎨</span> 비주얼 · 사운드 연출</h2>
+        <h2 class="text-sm font-bold text-white flex items-center gap-1.5"><span>🖼️</span> 그림 · 생성 모델</h2>
 
         <div class="space-y-2">
           <div>
@@ -1121,7 +983,7 @@ details.se-fold>summary{position:relative;z-index:2}
         <!-- ⚡ Pollinations 모델 · 병렬 동시 생성 -->
         <details class="se-fold rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 space-y-1.5"><summary class="se-fold-sum"><span class="text-[10.5px] font-bold text-slate-200">⚡ 생성 모델 · 병렬</span><span class="se-fold-badge">고급</span><span class="se-fold-arw">▾</span></summary>
           <div class="flex items-center justify-between gap-2">
-            <span class="text-[10.5px] text-slate-300">⚡ 생성 모델</span>
+            <span class="text-[10.5px] text-slate-300">동시 생성</span>
             <label class="flex items-center gap-1 text-[10px] text-slate-300 cursor-pointer">
               <input id="ideaTurboParallel" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-amber-500" />
               <span>병렬 동시 생성</span>
@@ -1158,42 +1020,6 @@ details.se-fold>summary{position:relative;z-index:2}
 
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label for="ideaCaptionStyle" class="block text-[10.5px] text-slate-400 mb-1">자막 스타일</label>
-            <select id="ideaCaptionStyle" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-[11px] text-slate-100 focus:outline-none focus:border-amber-500">
-              <option value="capcut">캡컷 볼드 (노랑)</option>
-              <option value="neon">네온 박스 (시안)</option>
-              <option value="pop">팝업 배지 (핑크)</option>
-              <option value="minimal">미니멀 화이트</option>
-            </select>
-          </div>
-          <div>
-            <label for="ideaBgmSelect" class="block text-[10.5px] text-slate-400 mb-1">BGM 분위기</label>
-            <select id="ideaBgmSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-[11px] text-slate-100 focus:outline-none focus:border-amber-500">
-              <option value="upbeat">경쾌한 Lo-fi Beat</option>
-              <option value="chill">감성 피아노</option>
-              <option value="tense">신스 펄스</option>
-              <option value="custom">내 MP3</option>
-              <option value="none">BGM 끄기</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- 🖼️ 화면 레이아웃 6종 — 편집 탭과 같은 엔진(공용 프리뷰) -->
-        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 space-y-1">
-          <label for="ideaLayoutSelect" class="block text-[10.5px] font-semibold text-slate-300">🖼️ 화면 레이아웃 <span class="text-[9px] font-normal text-slate-500">자막·화면 틀 6종</span></label>
-          <select id="ideaLayoutSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-[11px] text-slate-100 focus:outline-none focus:border-amber-500">
-            <option value="basic">기본 — 자막 스타일 그대로</option>
-            <option value="info">① 정보카드형 — 상단 제목 카드 · 하단 요약</option>
-            <option value="news">② 뉴스속보형 — BREAKING 티커 · 뉴스 바</option>
-            <option value="dialog">③ 다이어로그형 — A/B 말풍선 좌우 교차</option>
-            <option value="meme">④ 밈폭발형 — 중앙 대형 강조 · 진동</option>
-            <option value="cinema">⑤ 시네마틱형 — 레터박스 · 얇은 자막</option>
-            <option value="minimal">⑥ 미니멀형 — 여백 중심 클린 자막</option>
-          </select>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2">
-          <div>
             <label for="ideaMascotSelect" class="block text-[10.5px] text-slate-400 mb-1">PNGTuber 마스코트</label>
             <select id="ideaMascotSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-[11px] text-slate-100 focus:outline-none focus:border-amber-500">
               <option value="none">마스코트 끄기</option>
@@ -1214,16 +1040,10 @@ details.se-fold>summary{position:relative;z-index:2}
           </div>
         </div>
 
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-[10.5px] text-slate-400">자막 높이</span>
-          <input id="ideaCaptionY" type="range" min="15" max="92" value="75" class="se-range w-28" />
-          <span id="ideaCaptionYVal" class="text-[10px] font-mono text-amber-300 tabular-nums w-8 text-right">75%</span>
-        </div>
-
         <!-- 🌧️ 배경 환경음 (BGM과 별도 볼륨 · 녹화 오디오에도 함께) -->
         <details class="se-fold rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 space-y-1.5"><summary class="se-fold-sum"><span class="text-[10.5px] font-bold text-slate-200">🌧️ 환경음 · 미리듣기</span><span class="se-fold-badge">고급</span><span class="se-fold-arw">▾</span></summary>
           <div class="flex items-center justify-between gap-2">
-            <span class="text-[10.5px] text-slate-300">🌧️ 환경음 <span class="text-[9px] text-slate-500">BGM과 따로 깔림</span></span>
+            <span class="text-[10.5px] text-slate-300">깔 소리 <span class="text-[9px] text-slate-500">BGM과 따로</span></span>
             <button id="ideaAmbiencePreview" type="button" class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">▶ 미리듣기</button>
           </div>
           <div id="ideaAmbienceChips" class="flex flex-wrap gap-1"></div>
@@ -1267,7 +1087,7 @@ details.se-fold>summary{position:relative;z-index:2}
       <!-- 2-1) 🎨 브랜드 킷 -->
       <details class="se-fold glass-panel rounded-2xl p-4 space-y-2.5"><summary class="se-fold-sum"><h2 class="text-sm font-bold text-white flex items-center gap-1.5"><span>🎨</span> 브랜드 킷</h2><span class="se-fold-badge">캐릭터 · 자막</span><span class="se-fold-arw">▾</span></summary>
         <div class="flex items-center justify-between gap-2">
-          <h2 class="text-sm font-bold text-white flex items-center gap-1.5"><span>🎨</span> 브랜드 킷</h2>
+          <span class="text-[10.5px] text-slate-400">저장된 브랜드 킷</span>
           <span id="brandKitCount" class="idea-badge bg-slate-800 text-slate-400">0개</span>
         </div>
         <p class="text-[10px] text-slate-500 leading-relaxed -mt-1">채널 색·폰트·자막·워터마크·환경음을 한 번에 저장하고 1클릭으로 적용합니다.</p>
@@ -1312,8 +1132,6 @@ details.se-fold>summary{position:relative;z-index:2}
 
       <!-- 3) 시리즈 템플릿 · 프로젝트 저장 -->
       <details class="se-fold glass-panel rounded-2xl p-4 space-y-2.5"><summary class="se-fold-sum"><h2 class="text-sm font-bold text-white flex items-center gap-1.5"><span>📌</span> 시리즈 · 프로젝트</h2><span class="se-fold-badge">템플릿</span><span class="se-fold-arw">▾</span></summary>
-        <h2 class="text-sm font-bold text-white flex items-center gap-1.5"><span>📌</span> 시리즈 · 프로젝트</h2>
-
         <div>
           <label for="ideaSeriesSelect" class="block text-[10.5px] text-slate-400 mb-1">내 시리즈 템플릿 (장르·화풍·연출 고정)</label>
           <div class="flex items-center gap-1">
@@ -1519,9 +1337,225 @@ details.se-fold>summary{position:relative;z-index:2}
           </div>
 
           <p class="text-[9.5px] leading-relaxed text-slate-500">
-            영상에 이미 박힌 자막을 지우는 기능입니다. 새 자막 자체 배경은 왼쪽 <b class="text-slate-400">자막 배경 가림막</b>에서 따로 고르세요.
+            영상에 이미 박힌 자막을 지우는 기능입니다. 새 자막 자체 배경은 아래 <b class="text-slate-400">공통 꾸미기 · 오디오</b>의 자막 배경 가림막에서 따로 고르세요.
           </p>
         </div>
+      </div>
+
+      <!-- ===== 🎨 공통 꾸미기 · 오디오 — 두 탭이 함께 쓰는 설정은 여기 한 곳에만 ===== -->
+      <div id="commonLookCard" class="glass-panel rounded-2xl p-4 w-full space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-bold text-white flex items-center gap-1.5"><span>🎨</span> 공통 꾸미기 · 오디오</h2>
+          <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/30">두 탭 공용</span>
+        </div>
+        <p class="text-[9.5px] leading-relaxed text-slate-500 -mt-1">내 클립 편집과 아이디어로 제작이 같은 9:16 캔버스를 씁니다. 자막·레이아웃·성우·BGM은 여기서 한 번만 고르면 두 탭에 그대로 적용됩니다.</p>
+
+        <!-- 🖼️ 자막 · 화면 -->
+        <details class="se-fold rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 space-y-2" open>
+          <summary class="se-fold-sum"><span class="text-[11px] font-bold text-slate-200">🖼️ 자막 · 화면</span><span class="se-fold-badge">스타일</span><span class="se-fold-arw">▾</span></summary>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="captionStyleSelect" class="block text-[10px] text-slate-400 mb-0.5">자막 스타일</label>
+              <select id="captionStyleSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-[11px] text-slate-100 focus:outline-none focus:border-blue-500">
+                <option value="capcut">캡컷 볼드 (노랑)</option>
+                <option value="neon">네온 박스 (시안)</option>
+                <option value="pop">팝업 배지 (핑크)</option>
+                <option value="minimal">미니멀 화이트</option>
+              </select>
+            </div>
+            <div>
+              <label for="layoutSelect" class="block text-[10px] text-slate-400 mb-0.5">화면 레이아웃 <span id="layoutBadge" class="ml-1 text-[9px] px-1 py-0.5 rounded bg-slate-800 text-slate-400">기본</span></label>
+              <select id="layoutSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-[11px] text-slate-100 focus:outline-none focus:border-blue-500">
+                <option value="basic">기본 — 자막 스타일 그대로</option>
+                <option value="info">① 정보카드형 — 상단 제목 카드 · 하단 요약</option>
+                <option value="news">② 뉴스속보형 — BREAKING 티커 · 뉴스 바</option>
+                <option value="dialog">③ 다이어로그형 — A/B 말풍선 좌우 교차</option>
+                <option value="meme">④ 밈폭발형 — 중앙 대형 강조 · 진동</option>
+                <option value="cinema">⑤ 시네마틱형 — 레터박스 · 얇은 자막</option>
+                <option value="minimal">⑥ 미니멀형 — 여백 중심 클린 자막</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] text-slate-400">자막 위치</span>
+            <input id="captionYSlider" type="range" min="15" max="92" value="75" class="flex-1 accent-blue-500 h-1 bg-slate-800 rounded" />
+            <span id="captionYVal" class="text-[10px] font-mono text-blue-300 tabular-nums w-8 text-right">75%</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] text-slate-400">자막 배경 가림막 <span class="text-[9px] text-slate-500">원본 자막 덮기</span></span>
+            <select id="captionBgSelect" class="w-[120px] shrink-0 rounded-lg bg-slate-900 border border-slate-700 px-1.5 py-1 text-[11px] text-slate-100 focus:outline-none focus:border-blue-500">
+              <option value="none">없음</option>
+              <option value="soft">반투명 검정</option>
+              <option value="solid">진한 검정 85%</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="lutSelect" class="block text-[10px] text-slate-400 mb-0.5">색감 필터 (LUT)</label>
+              <select id="lutSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-[11px] text-slate-100 focus:outline-none focus:border-blue-500">
+                <option value="none">원본 색감</option>
+                <option value="vivid">비비드 쇼츠</option>
+                <option value="warm">시네마틱 웜</option>
+                <option value="cool">쿨 도시감성</option>
+                <option value="film">빈티지 필름</option>
+              </select>
+            </div>
+            <div>
+              <label for="transitionSelect" class="block text-[10px] text-slate-400 mb-0.5">컷 전환 효과</label>
+              <select id="transitionSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-[11px] text-slate-100 focus:outline-none focus:border-blue-500">
+                <option value="fade">0.2초 크로스페이드</option>
+                <option value="flash">화이트 플래시 컷</option>
+                <option value="glitch">글리치 (RGB 분리)</option>
+                <option value="zoom">줌 펀치 전환</option>
+                <option value="cut">하드 컷</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="sfxSelect" class="block text-[10px] text-slate-400 mb-0.5">전환 효과음 (SFX)</label>
+            <div class="flex items-center gap-1">
+              <select id="sfxSelect" class="flex-1 min-w-0 rounded-lg bg-slate-900 border border-slate-700 px-1.5 py-1.5 text-[11px] text-slate-100 focus:outline-none focus:border-blue-500">
+                <option value="whoosh">Whoosh (바람 컷)</option>
+                <option value="pop">Pop (경쾌한 팝)</option>
+                <option value="heartbeat">심장박동</option>
+                <option value="glitch">글리치</option>
+                <option value="shutter">셔터</option>
+                <option value="riser">라이저</option>
+                <option value="swoosh">스우시</option>
+                <option value="none">효과음 없음</option>
+              </select>
+              <button id="btnPreviewSfx" type="button" class="px-2 py-1.5 rounded-lg text-[10px] font-semibold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition shrink-0" title="지금 고른 효과음 미리듣기">▶</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <label class="flex items-center gap-1.5 text-[10.5px] text-slate-300 cursor-pointer">
+              <input id="toggleKenBurns" type="checkbox" checked class="rounded border-slate-600 bg-slate-900 text-blue-500" />
+              <span>미세 줌인</span>
+            </label>
+            <label class="flex items-center gap-1.5 text-[10.5px] text-slate-300 cursor-pointer">
+              <input id="toggleAudioDucking" type="checkbox" checked class="rounded border-slate-600 bg-slate-900 text-blue-500" />
+              <span>다이나믹 BGM 더킹</span>
+            </label>
+          </div>
+        </details>
+
+        <!-- 🎙️ 성우 -->
+        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-slate-200">🎙️ 성우</span>
+            <span id="voiceEngineState" class="text-[9px] text-slate-400">무료 서버 성우</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1" id="voiceEngineTabs">
+            <button type="button" data-voice-engine="server" class="voice-engine is-on">무료 서버</button>
+            <button type="button" data-voice-engine="elevenlabs" class="voice-engine">ElevenLabs</button>
+            <button type="button" data-voice-engine="webspeech" class="voice-engine">기기 음성</button>
+          </div>
+
+          <div id="voiceServerPanel" class="space-y-1.5">
+            <div class="text-[9px] text-slate-500">톤 프리셋 6종 — 🔊 로 먼저 들어보고 고르세요 (무료 · 키 불필요)</div>
+            <div id="voicePresetGrid" class="space-y-1"></div>
+          </div>
+
+          <div id="voiceElevenPanel" class="hidden space-y-1.5">
+            <select id="elVoiceSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-[11px] text-slate-100 focus:outline-none focus:border-blue-500"></select>
+            <div class="flex items-center gap-1.5">
+              <button id="btnElLoadVoices" type="button" class="flex-1 px-2 py-1.5 rounded-lg text-[10.5px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">내 보이스 불러오기</button>
+              <button id="btnElOpenKey" type="button" class="px-2 py-1.5 rounded-lg text-[10.5px] font-semibold bg-slate-800 hover:bg-slate-700 text-amber-200 border border-slate-700 transition">🔑 키</button>
+              <button id="btnElSample" type="button" class="px-2 py-1.5 rounded-lg text-[10.5px] font-semibold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition">🔊</button>
+            </div>
+            <div id="elVoiceNote" class="text-[9px] leading-relaxed text-slate-500">API 키를 넣으면 내 계정 보이스 목록을 자동으로 불러옵니다(기본 6종은 키가 있어야 재생).</div>
+          </div>
+
+          <div id="voiceWebPanel" class="hidden text-[9px] leading-relaxed text-slate-500">기기 음성은 미리보기로만 들립니다 — <b class="text-slate-400">녹화 파일에는 담기지 않으니</b> 내보낼 땐 무료 서버 성우를 고르세요.</div>
+
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <div>
+              <div class="flex items-center justify-between text-[10px] text-slate-400 mb-0.5"><span>성우 속도</span><span id="voiceRateVal" class="font-mono text-blue-300">1.00x</span></div>
+              <input id="voiceRateRange" type="range" min="1" max="1.3" step="0.05" value="1" class="se-range w-full" />
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-[10px] text-slate-400 mb-0.5"><span>성우 볼륨</span><span id="voiceVolVal" class="font-mono text-slate-400">100%</span></div>
+              <input id="voiceVolumeRange" type="range" min="0" max="150" step="5" value="100" class="se-range w-full" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 🎵 BGM · 오디오 -->
+        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-slate-200">🎵 BGM · 오디오</span>
+            <button id="btnAuraBgm" type="button" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-fuchsia-600/20 hover:bg-fuchsia-600/30 text-fuchsia-200 border border-fuchsia-500/40 transition shrink-0" title="AURA 작곡 스튜디오에서 넘긴 BGM 불러오기">🎵 AURA 수신</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="bgmMoodSelect" class="block text-[10px] text-slate-400 mb-0.5">BGM 트랙</label>
+              <select id="bgmMoodSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-[11px] text-slate-100 focus:outline-none focus:border-blue-500">
+                <option value="upbeat">내장 Lo-fi Beat</option>
+                <option value="chill">내장 감성 피아노</option>
+                <option value="tense">내장 신스 펄스</option>
+                <option value="custom">커스텀 MP3 사용</option>
+                <option value="none">BGM 끄기</option>
+              </select>
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-[10px] text-slate-400 mb-0.5"><span>BGM 볼륨</span><span id="bgmVolVal" class="font-mono text-slate-400">100%</span></div>
+              <input id="bgmVolumeRange" type="range" min="0" max="100" step="5" value="100" class="se-range w-full" />
+            </div>
+          </div>
+          <label for="bgmFileInput" class="cursor-pointer text-[10.5px] font-medium text-blue-300 hover:text-blue-200 flex items-center gap-1">
+            <i data-lucide="music" class="w-3.5 h-3.5"></i>
+            <span id="customBgmLabel" class="truncate max-w-[190px]">내 BGM MP3 올리기</span>
+            <input id="bgmFileInput" type="file" accept="audio/*" class="hidden" />
+          </label>
+          <div class="flex items-center justify-between gap-2 flex-wrap pt-0.5">
+            <span class="text-[10px] text-slate-400">원본 현장음 (ASMR)</span>
+            <span id="origVolVal" class="text-[10px] font-mono text-slate-400">20%</span>
+          </div>
+          <input id="origVolumeRange" type="range" min="0" max="100" step="5" value="20" class="se-range w-full" />
+          <label class="flex items-center justify-between gap-1.5 text-[10.5px] text-slate-300 cursor-pointer">
+            <span>J-Cut <span class="text-[9px] text-slate-500">다음 컷 소리 먼저 (0.35초)</span></span>
+            <input id="toggleJCut" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-blue-500" />
+          </label>
+          <label class="flex items-center gap-1.5 text-[10.5px] text-slate-300 cursor-pointer">
+            <input id="toggleEndFade" type="checkbox" checked class="rounded border-slate-600 bg-slate-900 text-blue-500" />
+            <span>엔딩 BGM 페이드아웃 (마지막 1.2초)</span>
+          </label>
+        </div>
+
+        <!-- 📺 채널 프리셋 · 워터마크 -->
+        <details class="se-fold rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 space-y-2">
+          <summary class="se-fold-sum"><span class="text-[11px] font-bold text-slate-200">📺 채널 프리셋 · 워터마크</span><span class="se-fold-badge">고급</span><span class="se-fold-arw">▾</span></summary>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="presetSelect" class="block text-[10px] text-slate-400 mb-0.5">채널 프리셋</label>
+              <select id="presetSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-[11px] text-slate-100 focus:outline-none focus:border-blue-500"></select>
+            </div>
+            <div class="flex items-end gap-1">
+              <button id="btnApplyPreset" type="button" class="flex-1 px-1.5 py-1.5 rounded-lg text-[11px] font-semibold bg-blue-600 hover:bg-blue-500 text-white transition">불러오기</button>
+              <button id="btnSavePreset" type="button" class="px-1.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">저장</button>
+              <button id="btnDeletePreset" type="button" class="px-1.5 py-1.5 rounded-lg text-[11px] bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700 transition" title="선택한 프리셋 삭제">🗑</button>
+            </div>
+          </div>
+          <div>
+            <label for="presetNameInput" class="block text-[10px] text-slate-400 mb-0.5">새 프리셋 이름 (저장)</label>
+            <input id="presetNameInput" type="text" placeholder="예: 폭스시그널 · 가족리뷰" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-[11px] text-slate-100 placeholder-slate-500 focus:outline-none focus:border-blue-500" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="watermarkInput" class="block text-[10px] text-slate-400 mb-0.5">워터마크 문구</label>
+              <input id="watermarkInput" type="text" placeholder="예: 폭스시그널" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-[11px] text-slate-100 placeholder-slate-500 focus:outline-none focus:border-blue-500" />
+            </div>
+            <div>
+              <label for="watermarkPos" class="block text-[10px] text-slate-400 mb-0.5">워터마크 위치</label>
+              <select id="watermarkPos" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-[11px] text-slate-100 focus:outline-none focus:border-blue-500">
+                <option value="br">우하단</option>
+                <option value="bl">좌하단</option>
+                <option value="none">표시 안 함</option>
+              </select>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -1898,12 +1932,12 @@ details.se-fold>summary{position:relative;z-index:2}
 
         <div class="guide-step">
           <h4>② AI 스토리 · 후킹 자동 생성</h4>
-          <p><b>스토리 방향</b>에 한 문장만 적고(예: “주말 카페 투어 브이로그 톤으로”), 톤·자막 스타일을 고른 뒤 <b>🧠 Gemini로 영상 분석 &amp; 스토리·메타 생성</b>을 누르세요.</p>
+          <p><b>스토리 방향</b>에 한 문장만 적고(예: “주말 카페 투어 브이로그 톤으로”), 톤을 고른 뒤 <b>🧠 Gemini로 영상 분석 &amp; 스토리·메타 생성</b>을 누르세요. 자막 스타일·화면 레이아웃·성우 톤·BGM은 9:16 프리뷰 아래 <b>🎨 공통 꾸미기 · 오디오</b>에서 두 탭이 함께 씁니다.</p>
           <ul class="list-disc pl-4 mt-1 space-y-0.5">
             <li>영상은 앞부분·중간·끝 프레임을 뽑아서 AI가 읽습니다 — 없는 가게 이름·가격은 지어내지 않습니다.</li>
             <li>결과로 <b>컷 타임라인 · 유튜브 제목 · 설명 · 해시태그</b>가 한 번에 깔립니다.</li>
             <li>오른쪽 <b>🎯 AI 추천 후킹 3안</b>(호기심형·직설형·반전형)을 누르면 화면 상단 타이틀이 바로 바뀝니다.</li>
-            <li><b>🖼️ 화면 레이아웃 6종</b> — 자막 스타일 아래에서 <b>정보카드형 · 뉴스속보형 · 다이어로그형 · 밈폭발형 · 시네마틱형 · 미니멀형</b> 중 하나를 고르면, 미리보기와 <b>MP4/WebM 내보내기</b>에 화면 틀(카드·티커·말풍선·레터박스)까지 그대로 그려집니다. 기본은 기존 자막 엔진 그대로입니다.</li>
+            <li><b>🖼️ 화면 레이아웃 6종</b> — 공통 꾸미기 · 오디오에서 <b>정보카드형 · 뉴스속보형 · 다이어로그형 · 밈폭발형 · 시네마틱형 · 미니멀형</b> 중 하나를 고르면, 미리보기와 <b>MP4/WebM 내보내기</b>에 화면 틀(카드·티커·말풍선·레터박스)까지 그대로 그려집니다. 기본은 기존 자막 엔진 그대로입니다.</li>
           </ul>
         </div>
 
@@ -1916,7 +1950,7 @@ details.se-fold>summary{position:relative;z-index:2}
             <li><b>🔊 원본 현장음</b>: 컷 카드의 <b>🔊 원본 현장음</b>을 켜면 그 컷 현장 소리가 왼쪽 <b>원본 현장음 (ASMR)</b> 볼륨(기본 20%)으로 깔리고 녹화 오디오에도 들어갑니다. <b>J-Cut</b>을 켜면 다음 컷 목소리가 0.35초 먼저 시작해 컷이 부드러워집니다.</li>
             <li><b>시작·끝(초)</b>: 영상에서 쓸 구간을 초 단위로 직접 지정합니다. <b>배속</b>과 함께 즉시 프리뷰에 반영됩니다.</li>
             <li><b>✨ AI 다시쓰기</b>: 마음에 안 드는 한 컷의 대본·자막만 다시 씁니다.</li>
-            <li><b>성우 속도</b>: 1.0x ~ 1.3x. 왼쪽 <b>채널 프리셋 · 볼륨</b> 카드에서 전역으로, 컷 카드에서 컷별로 바꿀 수 있고, 컷 길이도 음성 길이에 맞춰 자동 조정됩니다.</li>
+            <li><b>성우 톤·속도</b>: 프리뷰 아래 <b>🎨 공통 꾸미기 · 오디오</b>에서 <b>무료 성우 6종 톤 프리셋</b>(선히 밝은 톤 +2Hz/1.12x 등)을 🔊 샘플로 들어보고 고릅니다. 속도 1.0x~1.3x는 그 위에 곱해지고, 컷 카드에서 컷별로도 바꿀 수 있습니다. 내보내기 전에 성우 음성이 빠진 컷은 자동으로 채웁니다.</li>
             <li><b>성우 생성</b>을 누르면 무료 서버 성우(MP3)가 입혀지고 단어별 강조 타이밍이 맞춰집니다.</li>
             <li><b>🩹 원본 자막 가리기</b>(프리뷰 아래): 영상에 이미 박힌 자막을 <b>블러 / 다크 밴드 / 확대 밀기</b>로 덮습니다. 컷 카드의 <b>원본 자막 가리기</b> 드롭다운으로 컷마다 예외를 두고, 내가 얹는 새 자막 배경은 옆의 <b>자막 배경 가림막</b>에서 따로 고르면 됩니다.</li>
           </ul>
@@ -2043,6 +2077,7 @@ details.se-fold>summary{position:relative;z-index:2}
         proxyUrl: '',
         ttsProvider: 'server',    // 'server' = /api/tts 무료 성우 · 'webspeech' = 기기 음성 · 'elevenlabs' = 내 키
         serverVoice: 'ko-KR-SunHiNeural',
+        voicePreset: 'ko:ko-KR-SunHiNeural',      // 🎙️ 무료 성우 톤 프리셋 키 (피치·속도 묶음)
         elevenKey: '',
         elevenVoiceId: '21m00Tcm4TlvDq8ikWAM',
         hfToken: '',            // 🤗 Hugging Face 무료 토큰 (FLUX.1-schnell 초고속 그림)
@@ -2135,6 +2170,9 @@ details.se-fold>summary{position:relative;z-index:2}
         })),
       },
       ideaSfxDone: new Set(),
+      voiceSampleAudio: null,
+      lastRecordPeak: 0,
+      voiceWarned: false,
       rafId: null,
       lastTickMs: 0,
       audioCtx: null,
@@ -2164,6 +2202,13 @@ details.se-fold>summary{position:relative;z-index:2}
       syncSettingsUI();
     }
 
+    function openSettingsModal() {
+      syncSettingsUI();
+      if (!state.server.checked) pingServerAI();
+      const m = document.getElementById('settingsModal');
+      if (m) m.classList.remove('hidden');
+    }
+
     function syncSettingsUI() {
       const g = (id) => document.getElementById(id);
       if (g('keyModeServer')) g('keyModeServer').checked = state.settings.keyMode !== 'own';
@@ -2173,7 +2218,14 @@ details.se-fold>summary{position:relative;z-index:2}
       if (g('inputProxyUrl')) g('inputProxyUrl').value = state.settings.proxyUrl || '';
       if (g('selectTtsProvider')) g('selectTtsProvider').value = state.settings.ttsProvider || 'server';
       if (g('inputHfToken') && document.activeElement !== g('inputHfToken')) g('inputHfToken').value = state.settings.hfToken || '';
-      if (g('selectServerVoice')) g('selectServerVoice').value = state.settings.serverVoice || 'ko-KR-SunHiNeural';
+      if (g('selectServerVoice')) {
+        const sel = g('selectServerVoice');
+        if (!sel.getAttribute('data-preset-filled')) {
+          sel.innerHTML = KO_VOICE_PRESETS.map((p) => '<option value="' + p.key + '">' + p.name + ' · ' + p.meta + '</option>').join('');
+          sel.setAttribute('data-preset-filled', '1');
+        }
+        sel.value = currentPreset().key;
+      }
       if (g('inputElevenKey')) g('inputElevenKey').value = state.settings.elevenKey || '';
       if (g('inputElevenVoiceId')) g('inputElevenVoiceId').value = state.settings.elevenVoiceId || '21m00Tcm4TlvDq8ikWAM';
 
@@ -2400,6 +2452,8 @@ details.se-fold>summary{position:relative;z-index:2}
           cropX: seg.cropX === undefined ? cropXValue(seg) : seg.cropX,
           ttsAudioBuffer: null,
           ttsAudioUrl: null,
+          /* 버퍼는 저장하지 않는다 — 'ready'로 남겨 두면 음성이 없는 채로 조용히 내보내진다 */
+          ttsStatus: 'idle',
         }));
         if (parsed.styles) {
           if (parsed.styles.tone) document.getElementById('toneSelect').value = parsed.styles.tone;
@@ -3511,18 +3565,72 @@ ${clipMetaLines.join('\n')}
       });
     }
 
+    /* 🎙️ 무료 서버 성우 톤 프리셋 6종 — 콘텐츠 스튜디오 v2(CSVoice)의 KO 목록과 같은 피치·속도 조합.
+       /api/tts 는 rate(+12%)·pitch(+2Hz)를 그대로 받아 실제로 톤이 바뀐다. */
+    const KO_VOICE_PRESETS = [
+      { key: 'ko:ko-KR-SunHiNeural:bright', voice: 'ko-KR-SunHiNeural', pitch: '+2Hz', rate: 1.12,
+        name: '선히 · 밝은 톤', meta: '릴스·쇼핑 · +2Hz · 1.12x' },
+      { key: 'ko:ko-KR-SunHiNeural', voice: 'ko-KR-SunHiNeural', pitch: '+0Hz', rate: 1.0,
+        name: '선히 · 기본', meta: '맑고 밝은 여성 · 0Hz · 1.00x' },
+      { key: 'ko:ko-KR-InJoonNeural', voice: 'ko-KR-InJoonNeural', pitch: '+0Hz', rate: 1.0,
+        name: '인준 · 기본', meta: '차분한 남성 · 0Hz · 1.00x' },
+      { key: 'ko:ko-KR-InJoonNeural:cute', voice: 'ko-KR-InJoonNeural', pitch: '+5Hz', rate: 1.06,
+        name: '인준 · 밝은 톤', meta: '귀여운 남자 · +5Hz · 1.06x' },
+      { key: 'ko:ko-KR-HyunsuMultilingualNeural', voice: 'ko-KR-HyunsuMultilingualNeural', pitch: '+0Hz', rate: 1.0,
+        name: '현수 · 기본', meta: '또렷한 남성 · 0Hz · 1.00x' },
+      { key: 'ko:ko-KR-HyunsuMultilingualNeural:cute', voice: 'ko-KR-HyunsuMultilingualNeural', pitch: '+5Hz', rate: 1.06,
+        name: '현수 · 밝은 톤', meta: '귀여운 남자 · +5Hz · 1.06x' },
+    ];
+
+    /* ElevenLabs 기본 6종 — 계정 보이스는 /v1/voices 로 붙는다 */
+    const EL_VOICES = [
+      { id: 'IKne3meq5aSn9XLyUdCD', n: 'Charlie · 깊고 자신감 있는 남성' },
+      { id: 'TX3LPaxmHKxFdv7VOQHJ', n: 'Liam · 에너지 넘치는 크리에이터' },
+      { id: 'nPczCjzI2devNBz1zQrb', n: 'Brian · 낮고 안정적인 목소리' },
+      { id: 'JBFqnCBsd6RMkjVDRZzb', n: 'George · 따뜻한 스토리텔러' },
+      { id: 'cgSgspJ2msm6clMCkdW9', n: 'Jessica · 밝고 경쾌한 여성' },
+      { id: 'EXAVITQu4vr4xnSDxMaL', n: 'Sarah · 성숙하고 단단한 여성' },
+    ];
+    const EL_VOICE_CACHE = 'shorts_el_voices_v1';
+
+    function presetByKey(key) {
+      const k = String(key == null ? '' : key).trim();
+      let hit = KO_VOICE_PRESETS.find((p) => p.key === k);
+      if (hit) return hit;
+      const byVoice = (v) => {
+        const list = KO_VOICE_PRESETS.filter((p) => p.voice === v);
+        return list.find((p) => p.pitch === '+0Hz') || list[0] || null;
+      };
+      if (k.indexOf('ko:') === 0) {
+        const v = k.slice(3);
+        hit = KO_VOICE_PRESETS.find((p) => p.key === v) || byVoice(v);
+        if (hit) return hit;
+      }
+      hit = byVoice(k);
+      if (hit) return hit;
+      return KO_VOICE_PRESETS[1];
+    }
+    function currentPreset() {
+      return presetByKey(state.settings.voicePreset || state.settings.serverVoice);
+    }
+    function pctRate(mult) {
+      const m = Math.max(0.5, Math.min(2, Number(mult) || 1));
+      const p = Math.round((m - 1) * 100);
+      return (p >= 0 ? '+' : '') + p + '%';
+    }
+
     /* 서버 무료 성우(/api/tts · Edge 신경망) — API 키 불필요 */
     async function generateServerTts(seg) {
-      // 🎙️ 2인 티키타카 — 화자 A/B 별로 다른 무료 성우(설정에서 바꿀 수 있다)
+      // 🎙️ 2인 티키타카 — 화자 A/B 는 각자 고른 톤 프리셋으로, 일반 컷은 공통 프리셋으로 읽는다
       const spk = seg && (seg.speaker === 'B' ? 'B' : seg.speaker === 'A' ? 'A' : '');
-      const voice = spk === 'B'
-        ? (state.settings.voiceB || 'ko-KR-InJoonNeural')
+      const preset = spk === 'B'
+        ? presetByKey(state.settings.voiceB)
         : spk === 'A'
-          ? (state.settings.voiceA || 'ko-KR-SunHiNeural')
-          : (state.settings.serverVoice || 'ko-KR-SunHiNeural');
-      const ratePct = Math.round((voiceRateForSegment(seg) - 1) * 100);
-      const rateStr = (ratePct >= 0 ? '+' : '') + ratePct + '%';
-      const q = new URLSearchParams({ text: seg.narration, voice: voice, rate: rateStr });
+          ? presetByKey(state.settings.voiceA)
+          : currentPreset();
+      const voice = preset.voice;
+      const rateStr = pctRate(preset.rate * voiceRateForSegment(seg));
+      const q = new URLSearchParams({ text: seg.narration, voice: voice, rate: rateStr, pitch: preset.pitch || '+0Hz' });
       const res = await fetch((window.SHORTS_API_BASE || '') + '/api/tts?' + q.toString(), { cache: 'no-store' });
       const ctype = res.headers.get('content-type') || '';
       if (!res.ok || ctype.indexOf('audio') < 0) {
@@ -3547,6 +3655,7 @@ ${clipMetaLines.join('\n')}
       }
       seg.ttsAudioBuffer = decoded;
       seg.ttsAudioUrl = URL.createObjectURL(new Blob([buf], { type: 'audio/mpeg' }));
+      seg.ttsVoicePreset = preset.key;
       seg.wordTimings = estimateWordTimings(seg.narration, decoded.duration);
       seg.durationSec = Number(Math.max(1.5, decoded.duration + 0.15).toFixed(1));
       seg.ttsStatus = 'ready';
@@ -3661,6 +3770,404 @@ ${clipMetaLines.join('\n')}
       btn.innerHTML = orig;
       lucide.createIcons();
       showToast('전체 성우 음성 및 컷 길이 동기화가 완료되었습니다.', 'success');
+    }
+
+
+    /* ================= 🎙️ 성우 UI — 톤 프리셋 6종 · 샘플 · ElevenLabs 목록 ================= */
+    function voiceEngine() {
+      return state.settings.ttsProvider || 'server';
+    }
+
+    function cleanElKey(raw) {
+      let k = String(raw == null ? '' : raw);
+      k = k.replace(/[\u200B-\u200F\u2028\u2029\uFEFF]/g, '');
+      k = k.replace(/^\s*(?:xi-api-key|authorization)\s*[:=]\s*/i, '').replace(/^bearer\s+/i, '');
+      k = k.trim().replace(/[^\x21-\x7E]/g, '');
+      const toks = k.match(/sk_[A-Za-z0-9_-]+/g);
+      if (toks && toks.length) {
+        let best = toks[0];
+        for (let i = 1; i < toks.length; i++) if (toks[i].length > best.length) best = toks[i];
+        return best.replace(/-+$/, '').replace(/_+$/, '');
+      }
+      return k;
+    }
+
+    function elVoiceCache() {
+      try {
+        const v = JSON.parse(localStorage.getItem(EL_VOICE_CACHE) || '[]');
+        return Array.isArray(v) ? v : [];
+      } catch (_) { return []; }
+    }
+    function elVoiceList() {
+      const out = EL_VOICES.map((v) => ({ id: v.id, n: v.n, mine: false }));
+      elVoiceCache().forEach((v) => {
+        if (!v || !v.id || !v.n) return;
+        if (out.some((o) => o.id === v.id)) return;
+        out.push({ id: v.id, n: v.n, mine: true });
+      });
+      return out;
+    }
+
+    function setVoiceEngine(engine, opts) {
+      const next = engine === 'elevenlabs' || engine === 'webspeech' ? engine : 'server';
+      state.settings.ttsProvider = next;
+      saveSettings();
+      renderVoiceBox();
+      if (!opts || !opts.silent) {
+        showToast(next === 'server'
+          ? '🎙️ 성우 엔진: 무료 서버 성우 — [전체 성우]를 누르면 이 설정으로 다시 읽습니다.'
+          : next === 'elevenlabs'
+            ? '🎙️ 성우 엔진: ElevenLabs — 내 키가 필요합니다(🔑 키). 무료로 쓰려면 무료 서버 성우를 고르세요.'
+            : '🎙️ 성우 엔진: 기기 음성 — 미리보기로만 들리고 녹화 파일에는 담기지 않습니다.', 'info');
+      }
+    }
+
+    function renderVoiceBox() {
+      const grid = document.getElementById('voicePresetGrid');
+      if (grid) {
+        const cur = currentPreset().key;
+        grid.innerHTML = KO_VOICE_PRESETS.map((p) => (
+          '<div class="voice-row' + (p.key === cur ? ' is-on' : '') + '" data-preset-row="' + p.key + '">' +
+            '<button type="button" class="voice-pick" data-preset="' + p.key + '" title="이 톤으로 성우를 읽습니다">' +
+              '<span class="vn">' + p.name + '</span>' +
+              '<span class="vm">' + p.meta + '</span>' +
+            '</button>' +
+            '<button type="button" class="voice-samp" data-voice-sample="' + p.key + '" title="샘플 미리듣기">🔊</button>' +
+          '</div>'
+        )).join('');
+      }
+
+      const eng = voiceEngine();
+      document.querySelectorAll('#voiceEngineTabs [data-voice-engine]').forEach((b) => {
+        b.classList.toggle('is-on', b.getAttribute('data-voice-engine') === eng);
+      });
+      const srv = document.getElementById('voiceServerPanel');
+      const elp = document.getElementById('voiceElevenPanel');
+      const web = document.getElementById('voiceWebPanel');
+      if (srv) srv.classList.toggle('hidden', eng !== 'server');
+      if (elp) elp.classList.toggle('hidden', eng !== 'elevenlabs');
+      if (web) web.classList.toggle('hidden', eng !== 'webspeech');
+      const st = document.getElementById('voiceEngineState');
+      if (st) st.textContent = eng === 'server' ? '무료 서버 성우 · 키 불필요'
+        : eng === 'elevenlabs' ? 'ElevenLabs · 내 키' : '기기 음성 · 녹화 미포함';
+
+      const sel = document.getElementById('elVoiceSelect');
+      if (sel) {
+        const list = elVoiceList();
+        const cur = state.settings.elevenVoiceId || EL_VOICES[0].id;
+        sel.innerHTML = list.map((v) => '<option value="' + v.id + '">' + v.n + (v.mine ? ' · 내 계정' : '') + '</option>').join('');
+        if (list.some((v) => v.id === cur)) sel.value = cur;
+      }
+      /* 🗣️ 화자 A/B 목소리도 같은 6종 톤 프리셋에서 고른다 */
+      ['ideaVoiceA', 'ideaVoiceB'].forEach((id) => {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        const want = presetByKey(id === 'ideaVoiceA' ? state.settings.voiceA : state.settings.voiceB).key;
+        if (!sel.getAttribute('data-preset-filled')) {
+          sel.innerHTML = KO_VOICE_PRESETS.map((p) => '<option value="' + p.key + '">' + p.name + ' · ' + p.meta + '</option>').join('');
+          sel.setAttribute('data-preset-filled', '1');
+        }
+        sel.value = want;
+      });
+
+      const note = document.getElementById('elVoiceNote');
+      if (note) {
+        const hasKey = !!cleanElKey(state.settings.elevenKey);
+        const n = elVoiceCache().length;
+        note.textContent = hasKey
+          ? ('키 저장됨 · 내 보이스 ' + n + '개' + (n ? '' : ' — [내 보이스 불러오기]를 눌러 주세요') + ' · 기본 6종은 키가 있어야 재생됩니다.')
+          : 'API 키가 없습니다 — 🔑 키를 넣으면 내 계정 보이스까지 불러옵니다. 무료로 쓰려면 무료 서버 성우를 고르세요.';
+      }
+    }
+
+    function applyVoicePreset(key, opts) {
+      const p = presetByKey(key);
+      state.settings.voicePreset = p.key;
+      state.settings.serverVoice = p.voice;
+      saveSettings();
+      renderVoiceBox();
+      if (!opts || !opts.silent) {
+        showToast('🎙️ 성우 톤: ' + p.name + ' (' + p.pitch + ' · ' + p.rate.toFixed(2) + 'x) — [전체 성우]를 누르면 이 톤으로 다시 읽습니다.', 'info');
+      }
+    }
+
+    const VOICE_SAMPLE_TEXT = '안녕하세요, 폭스시그널입니다. 오늘 쇼츠는 이 목소리로 읽어 드릴게요. 이렇게 들리면 됩니다.';
+
+    async function playVoiceSample(key, btn) {
+      const p = presetByKey(key);
+      if (btn) { btn.disabled = true; btn.textContent = '…'; }
+      try {
+        if (state.voiceSampleAudio) { try { state.voiceSampleAudio.pause(); } catch (_) {} }
+        const q = new URLSearchParams({
+          text: VOICE_SAMPLE_TEXT, voice: p.voice, rate: pctRate(p.rate), pitch: p.pitch || '+0Hz',
+        });
+        const res = await fetch((window.SHORTS_API_BASE || '') + '/api/tts?' + q.toString(), { cache: 'no-store' });
+        const ctype = res.headers.get('content-type') || '';
+        if (!res.ok || ctype.indexOf('audio') < 0) throw new Error('샘플 음성을 받지 못했습니다 (HTTP ' + res.status + ')');
+        const blob = await res.blob();
+        if (!blob.size) throw new Error('샘플 음성이 비어 있습니다.');
+        const url = URL.createObjectURL(blob);
+        const audio = new Audio(url);
+        state.voiceSampleAudio = audio;
+        audio.onended = () => { try { URL.revokeObjectURL(url); } catch (_) {} };
+        await audio.play();
+      } catch (err) {
+        showToast('🔊 샘플 실패: ' + (err && err.message ? err.message : '음성 서버에 연결하지 못했습니다.'), 'error');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '🔊'; }
+      }
+    }
+
+    async function playElevenSample() {
+      const id = state.settings.elevenVoiceId || EL_VOICES[0].id;
+      const key = cleanElKey(state.settings.elevenKey);
+      if (!key) {
+        showToast('ElevenLabs 샘플은 API 키가 필요합니다 — 🔑 키를 넣어 주세요.', 'warn');
+        return;
+      }
+      const btn = document.getElementById('btnElSample');
+      if (btn) { btn.disabled = true; btn.textContent = '…'; }
+      try {
+        if (state.voiceSampleAudio) { try { state.voiceSampleAudio.pause(); } catch (_) {} }
+        const res = await fetch('https://api.elevenlabs.io/v1/text-to-speech/' + encodeURIComponent(id) + '?output_format=mp3_44100_128', {
+          method: 'POST',
+          headers: { 'xi-api-key': key, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: VOICE_SAMPLE_TEXT, model_id: 'eleven_multilingual_v2',
+            voice_settings: { stability: 0.42, similarity_boost: 0.75, style: 0.3, use_speaker_boost: true } }),
+        });
+        if (!res.ok) throw new Error('ElevenLabs 오류 ' + res.status);
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const audio = new Audio(url);
+        state.voiceSampleAudio = audio;
+        audio.onended = () => { try { URL.revokeObjectURL(url); } catch (_) {} };
+        await audio.play();
+      } catch (err) {
+        showToast('🔊 ElevenLabs 샘플 실패: ' + (err && err.message ? err.message : '키·크레딧을 확인해 주세요.'), 'error');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '🔊'; }
+      }
+    }
+
+    async function loadElevenVoices(force) {
+      const key = cleanElKey(state.settings.elevenKey);
+      if (!key) {
+        showToast('ElevenLabs API 키가 없습니다 — [🔑 키]에서 넣어 주세요.', 'warn');
+        openSettingsModal();
+        return;
+      }
+      const btn = document.getElementById('btnElLoadVoices');
+      if (btn) { btn.disabled = true; btn.textContent = '불러오는 중…'; }
+      try {
+        const res = await fetch('https://api.elevenlabs.io/v1/voices', { headers: { 'xi-api-key': key }, cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const j = await res.json();
+        const slim = ((j && j.voices) || []).slice(0, 120).map((v) => {
+          const lb = v.labels || {};
+          const bits = [];
+          if (lb.language) bits.push(lb.language);
+          if (lb.gender) bits.push(lb.gender);
+          if (lb.accent) bits.push(lb.accent);
+          return { id: v.voice_id, n: (v.name || '내 보이스') + (bits.length ? ' · ' + bits.join(' · ') : '') };
+        }).filter((v) => v.id);
+        try { localStorage.setItem(EL_VOICE_CACHE, JSON.stringify(slim)); } catch (_) {}
+        renderVoiceBox();
+        showToast('내 보이스 ' + slim.length + '개를 불러왔습니다.', 'success');
+      } catch (err) {
+        showToast('보이스 목록을 불러오지 못했습니다: ' + (err && err.message ? err.message : '네트워크·키를 확인해 주세요.'), 'error');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '내 보이스 불러오기'; }
+      }
+    }
+
+    /* 내보내기·미리보기 전에 '성우 음성이 빠진 컷'을 알려 준다 */
+    function missingVoiceSegments() {
+      return state.segments.filter((s) => String(s.narration || '').trim() && !s.ttsAudioBuffer);
+    }
+
+    async function ensureVoiceForRecording(onStatus) {
+      const miss = missingVoiceSegments();
+      if (!miss.length) return { generated: 0, failed: 0, total: 0 };
+      let generated = 0, failed = 0;
+      for (let i = 0; i < miss.length; i++) {
+        const seg = miss[i];
+        if (typeof onStatus === 'function') onStatus(i, miss.length);
+        try {
+          await generateTtsForSegment(seg);
+        } catch (_) {}
+        if (seg.ttsAudioBuffer) generated++; else failed++;
+      }
+      renderSegments();
+      if (typeof renderIdeaAll === 'function') renderIdeaAll();
+      renderVisualTracks();
+      return { generated, failed, total: miss.length };
+    }
+
+
+    /* ================= 🔎 유튜브 유사 스토리 검색 (실제 검색 API) ================= */
+    function ytSearchEndpoint() {
+      return (window.SHORTS_API_BASE || '') + '/api/youtube-search';
+    }
+
+    function ytNum(v) {
+      const n = Number(String(v == null ? '' : v).toString().replace(/[^0-9.]/g, ''));
+      if (!isFinite(n) || n <= 0) return '';
+      if (n >= 100000000) return (n / 100000000).toFixed(1).replace(/\.0$/, '') + '억회';
+      if (n >= 10000) return (n / 10000).toFixed(1).replace(/\.0$/, '') + '만회';
+      return n.toLocaleString('ko-KR') + '회';
+    }
+
+    function ytDur(v) {
+      if (v == null || v === '') return '';
+      if (typeof v === 'number') {   // 초 단위
+        const m = Math.floor(v / 60), sec = Math.round(v % 60);
+        return m + ':' + String(sec).padStart(2, '0');
+      }
+      return String(v).slice(0, 12);
+    }
+
+    /* 서버 응답 형태가 조금 달라도 받아들이도록 정규화한다 (가짜 데이터는 만들지 않는다) */
+    function normalizeYtItems(j) {
+      const raw = Array.isArray(j) ? j
+        : (j && (j.items || j.videos || j.results || j.data || j.list)) || [];
+      const list = Array.isArray(raw) ? raw : [];
+      return list.slice(0, 6).map((v) => {
+        const idObj = v && v.id && typeof v.id === 'object' ? v.id : null;
+        const vid = String(
+          (v && (v.videoId || v.video_id || (idObj && idObj.videoId))) ||
+          (typeof (v && v.id) === 'string' ? v.id : '') || ''
+        );
+        const url = (v && (v.url || v.link || v.watchUrl)) ||
+          (vid ? 'https://www.youtube.com/watch?' + new URLSearchParams({ v: vid }).toString() : '');
+        return {
+          videoId: vid,
+          url: String(url || ''),
+          title: String((v && (v.title || v.name || v.headline)) || '').trim(),
+          channel: String((v && (v.channel || v.channelTitle || v.author || v.uploader)) || '').trim(),
+          duration: ytDur(v && (v.durationText || v.duration || v.lengthText || v.length)),
+          views: (v && v.viewCountText) ? String(v.viewCountText)
+            : ytNum(v && (v.views != null ? v.views : (v.viewCount != null ? v.viewCount : v.view_count))),
+          published: String((v && (v.publishedText || v.published || v.publishedAt)) || '').trim(),
+          thumb: String((v && (v.thumbnail || v.thumbnailUrl || v.thumbnail_url || v.thumb)) ||
+            (vid ? 'https://i.ytimg.com/vi/' + vid + '/mqdefault.jpg' : '')),
+        };
+      }).filter((v) => v.title && (v.url || v.videoId));
+    }
+
+    function renderYtResults(items) {
+      const box = document.getElementById('ytSearchResults');
+      const note = document.getElementById('ytSearchNote');
+      const badge = document.getElementById('ytSearchBadge');
+      if (badge) badge.textContent = items.length + '개';
+      if (note) note.classList.add('hidden');
+      if (!box) return;
+      if (!items.length) {
+        box.innerHTML = '<div class="text-[10px] text-slate-500 leading-relaxed">검색 결과가 없습니다. 다른 키워드로 다시 시도해 보세요.</div>';
+        return;
+      }
+      box.innerHTML = items.map((v, i) => (
+        '<div class="yt-card" data-yt-idx="' + i + '">' +
+          (v.thumb ? '<img src="' + v.thumb + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'">' : '') +
+          '<div class="min-w-0 flex-1">' +
+            '<div class="yt-ttl">' + esc(v.title) + '</div>' +
+            '<div class="yt-meta">' + esc(v.channel || '채널 정보 없음') +
+              (v.duration ? ' · ' + esc(v.duration) : '') +
+              (v.views ? ' · ' + esc(v.views) : '') +
+              (v.published ? ' · ' + esc(v.published) : '') + '</div>' +
+            '<div class="flex items-center gap-2 mt-1">' +
+              '<button type="button" class="yt-act" data-yt-use="' + i + '">이 스토리로 대본 →</button>' +
+              (v.url ? '<a class="text-[9px] text-slate-400 hover:text-slate-200" href="' + esc(v.url) + '" target="_blank" rel="noopener">원본 열기 ↗</a>' : '') +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      )).join('');
+      state.ytResults = items;
+    }
+
+    function ytSearchFailMessage(err, q) {
+      const box = document.getElementById('ytSearchResults');
+      const note = document.getElementById('ytSearchNote');
+      const badge = document.getElementById('ytSearchBadge');
+      const msg = String((err && err.message) || '');
+      const is404 = /HTTP 404|404/.test(msg);
+      const direct = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q || '');
+      if (badge) badge.textContent = '0개';
+      if (box) box.innerHTML = '';
+      if (note) {
+        note.classList.remove('hidden');
+        note.innerHTML = (is404
+          ? '유튜브 검색 API가 아직 배포 전입니다(HTTP 404). 검색 서버가 준비되면 여기에 실제 유사 영상 3~5개가 표시됩니다.'
+          : '유튜브 검색에 실패했습니다' + (msg ? ' (' + esc(msg) + ')' : '') + '. 잠시 뒤 다시 시도해 주세요.')
+          + '<br>지금은 <a class="text-rose-300 hover:text-rose-200 font-semibold" href="' + direct + '" target="_blank" rel="noopener">유튜브에서 직접 검색 ↗</a>해서 제목·구성을 참고하세요.';
+      }
+    }
+
+    async function ytSearchSimilar() {
+      const inp = document.getElementById('ytSearchInput');
+      const btn = document.getElementById('ytSearchBtn');
+      const q = String((inp && inp.value) || '').trim();
+      if (!q) {
+        showToast('검색어를 먼저 입력해 주세요 — 예: 월요일 커피 끊기', 'warn');
+        if (inp) inp.focus();
+        return;
+      }
+      const orig = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = '검색 중…'; }
+      const note = document.getElementById('ytSearchNote');
+      if (note) { note.classList.remove('hidden'); note.textContent = '유튜브에서 “‘' + q + '”를 검색하는 중…'; }
+      try {
+        const url = ytSearchEndpoint() + '?' + new URLSearchParams({ q: q, limit: '5' }).toString();
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const j = await res.json();
+        if (j && j.ok === false && !normalizeYtItems(j).length) {
+          throw new Error(j.message || j.reason || '검색 결과 없음');
+        }
+        const items = normalizeYtItems(j);
+        renderYtResults(items);
+        if (!items.length) showToast('유사 영상을 찾지 못했습니다. 다른 키워드로 시도해 보세요.', 'info');
+      } catch (err) {
+        ytSearchFailMessage(err, q);
+        showToast('유튜브 검색 결과를 받지 못했습니다 — 화면의 안내를 확인해 주세요.', 'warn');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = orig || '검색'; }
+      }
+    }
+
+    /* 선택한 영상의 제목·주제(자막이 있으면 자막 요약)를 AI 스토리 방향에 넣는다 */
+    async function useYtStoryAsPrompt(idx) {
+      const items = state.ytResults || [];
+      const v = items[idx];
+      if (!v) return;
+      const box = document.getElementById('storyPromptInput');
+      const base = '유튜브 참고: ' + v.title + (v.channel ? ' (' + v.channel + ')' : '');
+      if (box) {
+        box.value = base + ' — 이 주제를 내 클립에 맞게 다시 풀어줘.';
+        box.focus();
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      showToast('선택한 영상의 제목·주제를 AI 스토리 방향에 넣었습니다.', 'success');
+
+      if (!v.url) return;
+      try {
+        showToast('자막(스토리 구성)을 읽어오는 중…', 'info');
+        const res = await fetch((window.SHORTS_API_BASE || '') + '/api/content-ai', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'youtube_transcript', url: v.url }),
+        });
+        const j = await res.json().catch(() => null);
+        if (j && j.ok && j.text && String(j.text).trim()) {
+          const excerpt = String(j.text).replace(/\s+/g, ' ').trim().slice(0, 260);
+          if (box) box.value = base + '\n[참고 자막] ' + excerpt + '\n→ 이 구성의 흐름을 참고해 내 클립용 5컷 대본으로 다시 써줘.';
+          showToast('유튜브 자막 일부를 참고 자료로 붙였습니다.', 'success');
+        } else {
+          const why = (j && (j.message || j.reason)) || '자막 없음';
+          showToast('자막은 받지 못했습니다(' + why + ') — 제목·주제만 대본 방향에 들어 있습니다.', 'info');
+        }
+      } catch (_) {
+        showToast('자막을 읽지 못했습니다 — 제목·주제만 대본 방향에 들어 있습니다.', 'info');
+      }
     }
 
     // =========================================================================
@@ -5460,7 +5967,7 @@ ${clipMetaLines.join('\n')}
 
         const totalDur = getTotalDuration();
         if (state.currentTime >= totalDur) {
-          const loopPlay = state.mode === 'idea' && document.getElementById('ideaLoopPlay') && document.getElementById('ideaLoopPlay').checked;
+          const loopPlay = !state.isRecording && state.mode === 'idea' && document.getElementById('ideaLoopPlay') && document.getElementById('ideaLoopPlay').checked;
           if (loopPlay && totalDur > 0.5) {
             // 무한 반복 재생 — 끝에서 처음으로 이어 붙임
             state.currentTime = 0;
@@ -5632,6 +6139,26 @@ ${clipMetaLines.join('\n')}
       document.getElementById('exportModal').classList.add('hidden');
       stopPlayback();
       state.currentTime = 0;
+
+      /* 🎙️ 성우 음성이 빠진 컷은 내보내기 전에 무료 서버 성우로 자동으로 채운다.
+         (예전에는 버퍼 없이 조용히 무음으로 녹화됐다 — '성우 목소리가 안 나온다'의 주된 원인) */
+      if ((state.settings.ttsProvider || 'server') === 'webspeech') {
+        showToast('기기 음성은 녹화 파일에 담기지 않습니다 — 성우 엔진을 [무료 서버]로 바꾸면 목소리가 영상에 들어갑니다.', 'warn');
+      }
+      const missed = missingVoiceSegments();
+      if (missed.length) {
+        setRecordProgress(1, `성우 음성 준비 중… (${missed.length}컷)`);
+        const res = await ensureVoiceForRecording((i, n) => {
+          setRecordProgress(Math.min(95, ((i + 1) / n) * 100), `성우 음성 합성 중… ${i + 1}/${n}컷`);
+        });
+        if (res.failed) {
+          showToast(`성우 음성이 ${res.failed}컷 빠진 채로 녹화합니다 — 그 컷은 무음입니다. [전체 성우]를 다시 눌러 확인해 주세요.`, 'warn');
+        } else if (res.generated) {
+          showToast(`성우 음성 ${res.generated}컷을 새로 채운 뒤 녹화합니다.`, 'info');
+        }
+      }
+      const stillMissing = missingVoiceSegments().length;
+
       state.isRecording = true;
       document.getElementById('recordingBadge').classList.remove('hidden');
       setRecordProgress(0, `렌더링 준비 중… (.${fmt.ext})`);
@@ -5639,7 +6166,31 @@ ${clipMetaLines.join('\n')}
       const canvas = document.getElementById('previewCanvas');
       const videoStream = canvas.captureStream(30);
       const ctx = getAudioContext();
+      try { if (ctx.state !== 'running') await ctx.resume(); } catch (_) {}
       const audioDest = ctx.createMediaStreamDestination();
+
+      /* 녹화되는 오디오가 실제로 소리가 있는지 실시간으로 재 본다 */
+      let peakMeter = null;
+      let peakTimer = null;
+      try {
+        const an = ctx.createAnalyser();
+        an.fftSize = 2048;
+        const srcNode = ctx.createMediaStreamSource(audioDest.stream);
+        srcNode.connect(an);
+        const buf = new Float32Array(an.fftSize);
+        peakMeter = { peak: 0 };
+        state.lastRecordPeak = 0;
+        peakTimer = setInterval(() => {
+          try {
+            an.getFloatTimeDomainData(buf);
+            for (let i = 0; i < buf.length; i++) {
+              const v = Math.abs(buf[i]);
+              if (v > peakMeter.peak) peakMeter.peak = v;
+            }
+            state.lastRecordPeak = peakMeter.peak;
+          } catch (_) {}
+        }, 100);
+      } catch (_) {}
 
       const combinedStream = new MediaStream([
         ...videoStream.getVideoTracks(),
@@ -5667,7 +6218,12 @@ ${clipMetaLines.join('\n')}
 
       recorder.onstop = () => {
         state.isRecording = false;
+        if (peakTimer) { clearInterval(peakTimer); peakTimer = null; }
+        if (recGuard) { clearTimeout(recGuard); recGuard = null; }
         document.getElementById('recordingBadge').classList.add('hidden');
+        if (peakMeter && peakMeter.peak < 0.0005 && state.segments.some((x) => x.ttsAudioBuffer)) {
+          showToast('녹화된 오디오가 거의 무음입니다 — 성우 볼륨(현재 ' + Math.round(voiceUserVolume() * 100) + '%)과 성우 생성을 확인해 주세요.', 'warn');
+        }
         const type = fmt.type;
         const blob = new Blob(chunks, { type });
         const url = URL.createObjectURL(blob);
@@ -5681,7 +6237,11 @@ ${clipMetaLines.join('\n')}
       };
 
       recorder.start(1000);
-      showToast(`실시간 렌더링 녹화를 시작합니다 (${total.toFixed(1)}초 · .${fmt.ext})...`, 'info');
+      /* 재생이 어떤 이유로 끝나지 않아도 녹화가 영원히 돌지 않게 하는 안전장치 */
+      let recGuard = setTimeout(() => {
+        try { if (recorder.state !== 'inactive') recorder.stop(); } catch (_) {}
+      }, Math.ceil(total * 1000) + 8000);
+      showToast(`실시간 렌더링 녹화를 시작합니다 (${total.toFixed(1)}초 · .${fmt.ext})…`, 'info');
       startPlayback(
         audioDest,
         () => {
@@ -6750,22 +7310,27 @@ ${clipMetaLines.join('\n')}
     }
 
     /* ---------- 공용 엔진 컨트롤 ↔ 아이디어 탭 미러 ---------- */
+    /* 아이디어 탭에서 쓰던 ID는 이제 '공통 꾸미기 · 오디오'의 단일 컨트롤을 가리킨다 */
+    const ID_ALIAS = {
+      ideaCaptionStyle: 'captionStyleSelect',
+      ideaLayoutSelect: 'layoutSelect',
+      ideaBgmSelect: 'bgmMoodSelect',
+      ideaCaptionY: 'captionYSlider',
+    };
+    function elById(id) {
+      return document.getElementById(ID_ALIAS[id] || id);
+    }
+
     function setSel(id, value) {
-      const el = document.getElementById(id);
+      const el = elById(id);
       if (el && value != null) el.value = value;
     }
 
     function pushIdeaToShared() {
-      const capStyle = document.getElementById('ideaCaptionStyle');
-      const capY = document.getElementById('ideaCaptionY');
-      const bgm = document.getElementById('ideaBgmSelect');
+      /* 자막 스타일·레이아웃·BGM·자막 높이는 이제 공통 영역의 단일 컨트롤이다(미러 없음).
+         아이디어 전용 값만 상태로 옮긴다. */
       const particle = document.getElementById('ideaParticleSelect');
       const engine = document.getElementById('ideaEngineSelect');
-      const layout = document.getElementById('ideaLayoutSelect');
-      if (capStyle) setSel('captionStyleSelect', capStyle.value);
-      if (layout) setSel('layoutSelect', layout.value);
-      if (capY) setSel('captionYSlider', capY.value);
-      if (bgm) setSel('bgmMoodSelect', bgm.value);
       if (particle) state.idea.particle = particle.value;
       if (engine) state.idea.engine = engine.value;
       const at = document.getElementById('ideaAutoTrim');
@@ -6777,15 +7342,7 @@ ${clipMetaLines.join('\n')}
     }
 
     function pullSharedToIdea() {
-      setSel('ideaCaptionStyle', valOf('captionStyleSelect'));
-      setSel('ideaLayoutSelect', valOf('layoutSelect') || 'basic');
-      const capY = document.getElementById('ideaCaptionY');
-      if (capY) {
-        capY.value = valOf('captionYSlider') || '75';
-        const out = document.getElementById('ideaCaptionYVal');
-        if (out) out.textContent = capY.value + '%';
-      }
-      setSel('ideaBgmSelect', valOf('bgmMoodSelect'));
+      /* 공통 컨트롤이 하나뿐이라 복사하지 않는다 — 아이디어 전용 값만 화면에 채운다. */
       setSel('ideaParticleSelect', state.idea.particle || 'none');
       setSel('ideaEngineSelect', state.idea.engine || 'pollinations');
       const seedLabel = document.getElementById('ideaSeedLabel');
@@ -7303,9 +7860,15 @@ ${clipMetaLines.join('\n')}
       renderVisualTracks();
       renderPreviewFrame(state.currentTime);
       saveProjectAutosave();
-      const ready = state.segments.filter((s) => s.ttsStatus === 'ready' || s.ttsStatus === 'webspeech').length;
-      ideaSetStatus(ready + '컷 성우·길이 동기화 완료 (' + getTotalDuration().toFixed(1) + '초).', 'ok');
-      showToast('성우 음성과 컷 길이 동기화가 끝났습니다.', 'success');
+      const ready = state.segments.filter((s) => s.ttsStatus === 'ready').length;
+      const miss = missingVoiceSegments().length;
+      if (miss) {
+        ideaSetStatus(ready + '컷 완료 · ' + miss + '컷은 성우 음성이 없습니다 (무음으로 녹화됩니다).', 'warn');
+        showToast('성우 ' + ready + '컷 완료 · ' + miss + '컷 실패 — 다시 누르거나 성우 엔진을 확인해 주세요.', 'warn');
+      } else {
+        ideaSetStatus(ready + '컷 성우·길이 동기화 완료 (' + getTotalDuration().toFixed(1) + '초).', 'ok');
+        showToast('성우 음성과 컷 길이 동기화가 끝났습니다.', 'success');
+      }
     }
 
     /* ---------- 🔁 무한 루프 연결 1초 ---------- */
@@ -8249,6 +8812,7 @@ ${clipMetaLines.join('\n')}
       state.settings.watermarkPos = kit.watermark ? (kit.watermarkPos || 'br') : 'none';
       saveSettings();
       loadBrandFont(state.settings.brandFont || 'sans');
+      renderVoiceBox();
       syncBrandUi();
       syncIdeaExtras();
       renderAmbienceChips();
@@ -8853,7 +9417,7 @@ ${clipMetaLines.join('\n')}
       }[c]));
     }
     function valOf(id) {
-      const el = document.getElementById(id);
+      const el = elById(id);
       return el ? el.value : '';
     }
 
@@ -9286,14 +9850,57 @@ ${clipMetaLines.join('\n')}
       const auraBtn = document.getElementById('btnAuraBgm');
       if (auraBtn) auraBtn.addEventListener('click', () => receiveAuraBgm({ auto: false }));
 
+      /* 🎙️ 성우 UI — 엔진 전환 · 톤 프리셋 선택 · 🔊 샘플 */
+      document.querySelectorAll('#voiceEngineTabs [data-voice-engine]').forEach((b) => {
+        b.addEventListener('click', () => setVoiceEngine(b.getAttribute('data-voice-engine')));
+      });
+      const vGrid = document.getElementById('voicePresetGrid');
+      if (vGrid) {
+        vGrid.addEventListener('click', (e) => {
+          const samp = e.target.closest('[data-voice-sample]');
+          if (samp) { playVoiceSample(samp.getAttribute('data-voice-sample'), samp); return; }
+          const pick = e.target.closest('[data-preset]');
+          if (pick) applyVoicePreset(pick.getAttribute('data-preset'));
+        });
+      }
+      const elSel = document.getElementById('elVoiceSelect');
+      if (elSel) {
+        elSel.addEventListener('change', () => {
+          state.settings.elevenVoiceId = elSel.value;
+          const hid = document.getElementById('inputElevenVoiceId');
+          if (hid) hid.value = elSel.value;
+          saveSettings();
+          showToast('ElevenLabs 보이스를 바꿨습니다 — [전체 성우]를 다시 누르면 이 목소리로 합성됩니다.', 'info');
+        });
+      }
+      const elLoad = document.getElementById('btnElLoadVoices');
+      if (elLoad) elLoad.addEventListener('click', () => loadElevenVoices(true));
+      const elKey = document.getElementById('btnElOpenKey');
+      if (elKey) elKey.addEventListener('click', () => { openSettingsModal(); });
+      const elSamp = document.getElementById('btnElSample');
+      if (elSamp) elSamp.addEventListener('click', () => playElevenSample());
+
+      /* 🔎 유튜브 유사 스토리 검색 */
+      const ytBtn = document.getElementById('ytSearchBtn');
+      if (ytBtn) ytBtn.addEventListener('click', () => ytSearchSimilar());
+      const ytInput = document.getElementById('ytSearchInput');
+      if (ytInput) {
+        ytInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); ytSearchSimilar(); }
+        });
+      }
+      const ytBox = document.getElementById('ytSearchResults');
+      if (ytBox) {
+        ytBox.addEventListener('click', (e) => {
+          const use = e.target.closest('[data-yt-use]');
+          if (use) useYtStoryAsPrompt(Number(use.getAttribute('data-yt-use')));
+        });
+      }
+
       // Top bar buttons
       document.getElementById('btnLoadDemo').addEventListener('click', loadDemoProject);
       document.getElementById('btnCaptureThumb').addEventListener('click', captureThumbnailPng);
-      document.getElementById('btnOpenSettings').addEventListener('click', () => {
-        syncSettingsUI();
-        if (!state.server.checked) pingServerAI();
-        document.getElementById('settingsModal').classList.remove('hidden');
-      });
+      document.getElementById('btnOpenSettings').addEventListener('click', () => openSettingsModal());
       document.getElementById('btnCloseSettings').addEventListener('click', () => {
         document.getElementById('settingsModal').classList.add('hidden');
       });
@@ -9321,12 +9928,17 @@ ${clipMetaLines.join('\n')}
         state.settings.proxyUrl = document.getElementById('inputProxyUrl').value.trim();
         state.settings.ttsProvider = document.getElementById('selectTtsProvider').value;
         const svSel = document.getElementById('selectServerVoice');
-        if (svSel) state.settings.serverVoice = svSel.value;
+        if (svSel && svSel.value) {
+          const pv = presetByKey(svSel.value);
+          state.settings.voicePreset = pv.key;
+          state.settings.serverVoice = pv.voice;
+        }
         state.settings.elevenKey = document.getElementById('inputElevenKey').value.trim();
         const hfEl = document.getElementById('inputHfToken');
         if (hfEl) state.settings.hfToken = hfEl.value.trim();
         state.settings.elevenVoiceId = document.getElementById('inputElevenVoiceId').value.trim() || '21m00Tcm4TlvDq8ikWAM';
         saveSettings();
+        renderVoiceBox();
         document.getElementById('settingsModal').classList.add('hidden');
         if (state.settings.keyMode === 'server') pingServerAI();
         showToast('설정을 저장했습니다.', 'success');
@@ -9423,8 +10035,13 @@ ${clipMetaLines.join('\n')}
 
       // Playback & preview controls
       document.getElementById('btnPlayPause').addEventListener('click', () => {
-        if (state.isPlaying) stopPlayback();
-        else startPlayback();
+        if (state.isPlaying) { stopPlayback(); return; }
+        const miss = missingVoiceSegments();
+        if (miss.length && !state.voiceWarned) {
+          state.voiceWarned = true;
+          showToast(`성우 음성이 ${miss.length}컷 아직 없습니다 — 이대로면 무음으로 재생·녹화됩니다. [전체 성우]를 누르면 채워집니다.`, 'warn');
+        }
+        startPlayback();
       });
       document.getElementById('btnStop').addEventListener('click', () => {
         stopPlayback();
@@ -9729,7 +10346,7 @@ ${clipMetaLines.join('\n')}
       });
       ideaOn('ideaHashtagInput', 'change', () => saveProjectAutosave());
 
-      ['ideaCaptionStyle', 'ideaBgmSelect', 'ideaEngineSelect', 'ideaParticleSelect', 'ideaLayoutSelect'].forEach((id) => {
+      ['ideaEngineSelect', 'ideaParticleSelect'].forEach((id) => {
         ideaOn(id, 'change', () => {
           pushIdeaToShared();
           renderPreviewFrame(state.currentTime);
@@ -9890,6 +10507,7 @@ ${clipMetaLines.join('\n')}
       syncIdeaExtras();
       renderAmbienceChips();
       loadBrandFont(state.settings.brandFont || 'sans');
+      renderVoiceBox();
       try {
         if (document.fonts && document.fonts.ready) {
           document.fonts.load('400 38px "Black Han Sans"').catch(() => {});
