@@ -178,6 +178,17 @@
     html.light #duckingStatusText { color: #047857; }
     html.light .seg-active { border-color: #2563eb !important; background: #e0e7ff !important; }
 
+    /* ===== 📝 스토리 방향 빠른 칩 (AI 스튜디오의 quick chip 이식) ===== */
+    .qchip {
+      display: inline-flex; align-items: center; gap: 3px; padding: 3px 7px; border-radius: 8px;
+      font-size: 9.5px; font-weight: 700; color: #bfdbfe; background: rgba(37, 99, 235, .16);
+      border: 1px solid rgba(96, 165, 250, .34); white-space: nowrap; transition: filter .15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .qchip:hover { filter: brightness(1.2); }
+    .qchip:active { transform: scale(.97); }
+    html.light .qchip { color: #1d4ed8; background: #e0ecff; border-color: #93c5fd; }
+
     /* ===== 💡 상단 2탭 (내 클립 편집 · 아이디어로 제작) ===== */
     .mode-tabs-wrap { background: rgba(2, 6, 23, .92); }
     .mode-tabs { display: flex; gap: 4px; padding: 3px; border-radius: 12px; background: rgba(15, 23, 42, .9); border: 1px solid rgba(148, 163, 184, .22); }
@@ -665,7 +676,7 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
         <button id="modeTabEdit" type="button" role="tab" aria-selected="true" class="mode-tab is-active">🎬 내 클립 편집</button>
         <button id="modeTabIdea" type="button" role="tab" aria-selected="false" class="mode-tab">💡 아이디어로 제작</button>
       </div>
-      <span id="modeHint" class="hidden sm:inline text-[10.5px] text-slate-500 truncate">영상·사진을 올려 컷을 직접 편집합니다</span>
+      <span id="modeHint" class="hidden sm:inline text-[10.5px] text-slate-500 truncate">내 영상 1개(요약) 또는 여러 개(스토리 연결)를 분석해 자동 컷편집</span>
     </div>
   </div>
 
@@ -674,6 +685,13 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
 
     <!-- Left Column: Clips + AI Story & Sound Controls (3 cols) -->
     <section id="panelLeftEdit" class="lg:col-span-3 flex flex-col gap-4">
+      <!-- 🎬 이 탭의 역할 — 사용자가 올린 영상을 실제로 분석·편집하는 곳 -->
+      <div id="editRoleCard" class="glass-panel rounded-2xl p-3 space-y-1 border border-blue-500/30" style="background: linear-gradient(135deg, rgba(37,99,235,.13), rgba(99,102,241,.08));">
+        <p class="text-[11.5px] font-bold text-white flex items-center gap-1.5">🎬 내 클립 편집 — 내 영상을 실제로 자르고 입히는 곳</p>
+        <p class="text-[10px] leading-relaxed text-slate-300">내 영상 <b class="text-blue-200">1개</b>만 올려도 AI가 흐름을 훑어 <b class="text-blue-200">3~5컷으로 요약 편집</b>합니다. 여러 개면 스토리로 이어 붙이고, 자막·성우·BGM까지 여기서 완성합니다.</p>
+        <p class="text-[10px] leading-relaxed text-slate-400">영상 없이 <b>주제·아이디어만</b>으로 AI 그림 쇼츠를 만드는 곳은 상단 <b class="text-amber-200">💡 아이디어로 제작</b> 탭입니다.</p>
+      </div>
+
       <!-- Upload Clips Card -->
       <div class="glass-panel rounded-2xl p-4">
         <div class="flex items-center justify-between mb-2.5">
@@ -687,7 +705,7 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
         <label id="dropZone" for="videoFileInput" class="block border-2 border-dashed border-slate-700 hover:border-blue-500/70 rounded-xl p-3.5 text-center cursor-pointer transition bg-slate-900/50">
           <input id="videoFileInput" type="file" accept="video/*,image/*" multiple class="hidden" />
           <i data-lucide="upload-cloud" class="w-5 h-5 text-blue-400 mx-auto mb-1"></i>
-          <p class="text-xs font-medium text-slate-200">영상 3~5개 + 사진도 드래그 또는 클릭</p>
+          <p class="text-xs font-medium text-slate-200">영상 1개(자동 요약) ~ 5개 + 사진도 드래그 또는 클릭</p>
           <p class="text-[11px] text-slate-400 mt-0.5">MP4·MOV·WebM · JPG·PNG·WEBP (브라우저 내 처리)</p>
         </label>
 
@@ -769,17 +787,28 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
 
         <div>
           <label for="storyPromptInput" class="block text-xs text-slate-400 mb-1">스토리 방향 / 주제 (선택)</label>
+          <div class="flex flex-wrap gap-1 mb-1.5" id="storyQuickChips">
+            <button type="button" class="qchip" data-story="후렴에서 두 영상을 교차편집">후렴 교차편집</button>
+            <button type="button" class="qchip" data-story="인트로 → 핵심 장면 → 엔딩 순서로">인트로-본편-엔딩</button>
+            <button type="button" class="qchip" data-story="각 영상의 하이라이트만 짧게 모아서">하이라이트만</button>
+            <button type="button" class="qchip" data-story="시작은 세로 직캠, 후반은 무대 클로즈업">직캠→무대</button>
+          </div>
           <textarea id="storyPromptInput" rows="3" placeholder="예: 주말 카페 투어 브이로그 느낌으로, 초반 3초에 반전 후킹 넣어줘" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-blue-500"></textarea>
         </div>
 
         <div>
-          <label for="toneSelect" class="block text-xs text-slate-400 mb-1">스토리 톤</label>
-          <select id="toneSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-blue-500">
-            <option value="energetic">유쾌한 예능·후킹</option>
-            <option value="vlog">감성 브이로그</option>
-            <option value="info">빠른 정보 요약</option>
-            <option value="dramatic">반전·긴장감</option>
+          <label for="toneSelect" class="block text-xs text-slate-400 mb-1">스토리 · 영상 컨셉 <span class="text-[9px] text-slate-500">8종</span></label>
+          <select id="toneSelect" onchange="onToneChanged()" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-blue-500">
+            <option value="energetic">유쾌한 예능 · 후킹</option>
+            <option value="docu">다큐멘터리 · 차분한 해설</option>
+            <option value="touching">감동 · 따뜻한 스토리</option>
+            <option value="sad">슬픔 · 아련한 감성</option>
+            <option value="happy">기쁨 · 밝고 경쾌한 브이로그</option>
+            <option value="vlog">담백한 일상 브이로그</option>
+            <option value="info">빠른 정보 · 핵심 요약</option>
+            <option value="dramatic">반전 · 긴장감 스릴러</option>
           </select>
+          <div id="toneVoiceNote" class="mt-1 text-[9.5px] leading-relaxed text-slate-500">컨셉을 고르면 말투·자막 분위기와 <b class="text-slate-400">어울리는 성우 톤</b>이 함께 바뀝니다(아래 공통 꾸미기에서 언제든 다시 바꿀 수 있어요).</div>
         </div>
 
         <div class="pt-0.5 space-y-2">
@@ -1529,7 +1558,7 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
           </div>
 
           <div id="voiceServerPanel" class="space-y-1.5">
-            <div class="text-[9px] text-slate-500">톤 프리셋 6종 — 🔊 로 먼저 들어보고 고르세요 (무료 · 키 불필요)</div>
+            <div class="text-[9px] text-slate-500">톤 프리셋 8종 — 🔊 로 먼저 들어보고 고르세요 (무료 · 키 불필요 · 컨셉을 고르면 자동 매칭)</div>
             <div id="voicePresetGrid" class="space-y-1"></div>
           </div>
 
@@ -1584,6 +1613,15 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
             <span id="customBgmLabel" class="truncate max-w-[190px]">내 BGM MP3 올리기</span>
             <input id="bgmFileInput" type="file" accept="audio/*" class="hidden" />
           </label>
+          <!-- ⚖️ 목소리 : BGM 더킹 비율 — 말할 때 BGM을 이 비율까지 낮춘다 -->
+          <div class="rounded-lg bg-slate-950/60 border border-slate-800 p-2 space-y-1">
+            <div class="flex items-center justify-between gap-2 text-[10px] text-slate-400">
+              <span>⚖️ 목소리 : BGM 비율</span>
+              <span id="duckRatioVal" class="font-mono text-emerald-300">목소리 100% : BGM 5%</span>
+            </div>
+            <input id="duckRatioRange" type="range" min="0" max="30" step="5" value="5" class="se-range w-full" />
+            <div class="text-[9px] leading-relaxed text-slate-500">말하는 동안 BGM을 이 비율까지 낮춥니다(더킹). 말이 없을 땐 위 BGM 볼륨으로 돌아갑니다.</div>
+          </div>
           <div class="flex items-center justify-between gap-2 flex-wrap pt-0.5">
             <span class="text-[10px] text-slate-400">원본 현장음 (ASMR)</span>
             <span id="origVolVal" class="text-[10px] font-mono text-slate-400">20%</span>
@@ -2007,7 +2045,7 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
           <h4>① 파일 올리기 — 영상 + 사진 함께</h4>
           <p>왼쪽 위 <b>동그란 점선 박스</b>를 누르면 파일 선택창이 열립니다. 영상(MP4·MOV·WebM)과 사진(JPG·PNG·WEBP)을 함께 골라도 됩니다.</p>
           <ul class="list-disc pl-4 mt-1 space-y-0.5">
-            <li><b>영상 3~5개</b>가 가장 자연스럽습니다. 사진도 한 컷처럼 붙는데, 사진은 기본 4~5초에 살짝 줌인(켄번스)됩니다.</li>
+            <li><b>영상 1개만 올려도 됩니다</b> — 긴 영상 하나를 AI가 앞→뒤로 훑어 <b>3~5컷 요약 편집</b>을 만듭니다. 여러 개(2~5개)를 올리면 스토리로 이어 붙입니다. 사진도 한 컷처럼 붙는데, 사진은 기본 4~5초에 살짝 줌인(켄번스)됩니다.</li>
             <li>처음 써 볼 때는 상단 <b>✨ 데모 체험</b>을 누르면 샘플 프로젝트로 바로 익힐 수 있습니다.</li>
             <li>드래그 앤 드롭도 됩니다(PC 브라우저). 폰에서는 파일 선택 버튼을 쓰세요.</li>
           </ul>
@@ -2017,7 +2055,8 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
           <h4>② AI 스토리 · 후킹 자동 생성</h4>
           <p><b>스토리 방향</b>에 한 문장만 적고(예: “주말 카페 투어 브이로그 톤으로”), 톤을 고른 뒤 <b>🧠 Gemini로 영상 분석 &amp; 스토리·메타 생성</b>을 누르세요. 자막 스타일·화면 레이아웃·성우 톤·BGM은 9:16 프리뷰 아래 <b>🎨 공통 꾸미기 · 오디오</b>에서 두 탭이 함께 씁니다.</p>
           <ul class="list-disc pl-4 mt-1 space-y-0.5">
-            <li>영상은 앞부분·중간·끝 프레임을 뽑아서 AI가 읽습니다 — 없는 가게 이름·가격은 지어내지 않습니다.</li>
+            <li>영상에서 <b>키프레임을 여러 장</b>(1개면 6~8장, 여러 개면 긴 클립 3장·짧은 클립 1장) 뽑아 AI가 읽습니다 — 없는 가게 이름·가격은 지어내지 않습니다.</li>
+            <li><b>🎭 스토리·영상 컨셉 8종</b> — 유쾌한 예능 · 다큐멘터리 · 감동 · 슬픔 · 기쁨 · 담백한 브이로그 · 정보 · 반전. 컨셉을 고르면 <b>대본 말투·자막 분위기</b>가 바뀌고, 어울리는 <b>성우 톤·속도</b>까지 자동으로 맞춰집니다(직접 다시 바꿀 수 있음). 긴 영상 1개여도 흐름을 보고 <b>3~5컷</b>으로 쪼갭니다.</li>
             <li>결과로 <b>컷 타임라인 · 유튜브 제목 · 설명 · 해시태그</b>가 한 번에 깔립니다.</li>
             <li>오른쪽 <b>🎯 AI 추천 후킹 3안</b>(호기심형·직설형·반전형)을 누르면 화면 상단 타이틀이 바로 바뀝니다.</li>
             <li><b>🖼️ 화면 레이아웃 6종</b> — 공통 꾸미기 · 오디오에서 <b>정보카드형 · 뉴스속보형 · 다이어로그형 · 밈폭발형 · 시네마틱형 · 미니멀형</b> 중 하나를 고르면, 미리보기와 <b>MP4/WebM 내보내기</b>에 화면 틀(카드·티커·말풍선·레터박스)까지 그대로 그려집니다. 기본은 기존 자막 엔진 그대로입니다.</li>
@@ -2033,11 +2072,11 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
             <li><b>🔊 원본 현장음</b>: 컷 카드의 <b>🔊 원본 현장음</b>을 켜면 그 컷 현장 소리가 왼쪽 <b>원본 현장음 (ASMR)</b> 볼륨(기본 20%)으로 깔리고 녹화 오디오에도 들어갑니다. <b>J-Cut</b>은 기본 0.2초로 켜져 있어 다음 컷 목소리가 살짝 먼저 들어오고, 0.2/0.35/0.5초 중에서 고를 수 있습니다.</li>
             <li><b>🎥 그림 일관성</b>: 첫 컷이 그려지면 그 그림의 색을 뽑아 <b>팔레트로 고정</b>하고, 이후 모든 컷 프롬프트에 같은 주인공·색감·조명(35mm 시네마틱 구도)을 자동으로 붙입니다.</li>
             <li><b>💥 새 화면 연출</b>: 전환 효과에 <b>크로스 블러·빛 번짐 글로우</b>, 화면 연출에 <b>임팩트 셰이크·핸드헬드</b>, 그림 오버레이에 <b>스파크·빛망울</b>과 강도 조절이 추가되었습니다(프리뷰 = 녹화).</li>
-            <li><b>⚡ 하이라이트 후킹</b>: 영상 소리의 에너지 피크를 찾아 가장 센 3초를 <b>1번 컷</b>으로 올립니다. <b>🤖 AI 스토리</b>는 클립 중간 프레임을 실제로 보내 대사를 쓰고, 컷 길이에 맞춰 글자수를 자동으로 맞춥니다(5.5자/초).</li>
+            <li><b>⚡ 하이라이트 후킹</b>: 영상 소리의 에너지 피크를 찾아 가장 센 3초를 <b>1번 컷</b>으로 올립니다. <b>🤖 AI 스토리</b>는 키프레임을 실제로 보내 대사를 쓰고, 컷 길이에 맞춰 글자수를 자동으로 맞춥니다(5.5자/초).</li>
             <li><b>💰 수익화 대본 수신</b>: 수익화 스튜디오의 [🎬 독립 쇼츠 스튜디오로 보내기]를 누르면 제목·대본이 컷으로 자동으로 들어옵니다.</li>
             <li><b>시작·끝(초)</b>: 영상에서 쓸 구간을 초 단위로 직접 지정합니다. <b>배속</b>과 함께 즉시 프리뷰에 반영됩니다.</li>
             <li><b>✨ AI 다시쓰기</b>: 마음에 안 드는 한 컷의 대본·자막만 다시 씁니다.</li>
-            <li><b>성우 톤·속도</b>: 프리뷰 아래 <b>🎨 공통 꾸미기 · 오디오</b>에서 <b>무료 성우 6종 톤 프리셋</b>(선히 밝은 톤 +2Hz/1.12x 등)을 🔊 샘플로 들어보고 고릅니다. 속도 1.0x~1.3x는 그 위에 곱해지고, 컷 카드에서 컷별로도 바꿀 수 있습니다. 내보내기 전에 성우 음성이 빠진 컷은 자동으로 채웁니다.</li>
+            <li><b>성우 톤·속도</b>: 프리뷰 아래 <b>🎨 공통 꾸미기 · 오디오</b>에서 <b>무료 성우 8종 톤 프리셋</b>(선히 밝은 톤 +2Hz/1.12x · 인준 다큐 톤 0.92x · 선히 감성 톤 −2Hz/0.96x 등)을 🔊 샘플로 들어보고 고릅니다. 스토리 톤(컨셉)을 고르면 그 컨셉에 어울리는 성우 톤·속도가 자동으로 맞춰지고, 마음에 안 들면 직접 다시 고르면 됩니다. 속도 1.0x~1.3x는 그 위에 곱해지고, 컷 카드에서 컷별로도 바꿀 수 있습니다. 내보내기 전에 성우 음성이 빠진 컷은 자동으로 채웁니다.</li>
             <li><b>성우 생성</b>을 누르면 무료 서버 성우(MP3)가 입혀지고 단어별 강조 타이밍이 맞춰집니다.</li>
             <li><b>🩹 원본 자막 가리기</b>(프리뷰 아래): 영상에 이미 박힌 자막을 <b>블러 / 다크 밴드 / 확대 밀기</b>로 덮습니다. 컷 카드의 <b>원본 자막 가리기</b> 드롭다운으로 컷마다 예외를 두고, 내가 얹는 새 자막 배경은 옆의 <b>자막 배경 가림막</b>에서 따로 고르면 됩니다.</li>
           </ul>
@@ -2171,6 +2210,7 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
         voiceRate: 1.0,          // 성우 속도 (1.0 ~ 1.3)
         voiceVolume: 100,        // 성우 볼륨 %
         bgmVolume: 100,          // BGM 볼륨 %
+        duckBgm: 5,              // ⚖️ 말할 때 BGM 더킹 비율 % (목소리 : BGM)
         watermark: '',           // 워터마크 문구
         watermarkPos: 'br',      // br(우하단) · bl(좌하단) · none
         endFade: true,           // 엔딩 BGM 페이드아웃
@@ -2352,6 +2392,7 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
       const bv = Math.max(0, Math.min(100, Number(state.settings.bgmVolume == null ? 100 : state.settings.bgmVolume)));
       if (g('bgmVolumeRange')) g('bgmVolumeRange').value = String(bv);
       if (g('bgmVolVal')) g('bgmVolVal').textContent = bv + '%';
+      syncDuckRatioUi();
       if (g('watermarkInput')) g('watermarkInput').value = state.settings.watermark || '';
       if (g('watermarkPos')) g('watermarkPos').value = state.settings.watermarkPos || 'br';
       if (g('toggleEndFade')) g('toggleEndFade').checked = state.settings.endFade !== false;
@@ -3200,6 +3241,27 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
       setTimeout(() => { receiveContentToShorts({ manual: false }).catch(() => {}); }, 500);
     }
 
+    /* 🎞️ 영상 길이 — 보통은 메타데이터로 바로 나오지만, WebM 처럼 길이가 비어 오는 파일은
+       아주 큰 시각으로 한 번 seek 하면 브라우저가 실제 길이를 알려 준다(긴 영상 1개 요약에 꼭 필요). */
+    async function probeVideoDuration(videoEl) {
+      if (isFinite(videoEl.duration) && videoEl.duration > 0) return videoEl.duration;
+      const probed = await new Promise((resolve) => {
+        let done = false;
+        const onDur = () => { if (isFinite(videoEl.duration) && videoEl.duration > 0) finish(videoEl.duration); };
+        const finish = (d) => {
+          if (done) return;
+          done = true;
+          videoEl.removeEventListener('durationchange', onDur);
+          resolve(isFinite(d) && d > 0 ? d : 0);
+        };
+        videoEl.addEventListener('durationchange', onDur);
+        try { videoEl.currentTime = 1e6; } catch (_) {}
+        setTimeout(() => finish(videoEl.duration), 1800);
+      });
+      try { videoEl.currentTime = 0; } catch (_) {}
+      return probed;
+    }
+
     /* 영상 + 사진(JPG·PNG·WEBP)을 한 미디어 풀에 담는다 — 사진도 한 컷처럼 쓴다 */
     async function handleFilesAdded(fileList) {
       const incoming = Array.from(fileList || []).filter(
@@ -3269,7 +3331,7 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
           name: file.name,
           file,
           url,
-          duration: isFinite(videoEl.duration) && videoEl.duration > 0 ? videoEl.duration : 10,
+          duration: (await probeVideoDuration(videoEl)) || 10,
           width: videoEl.videoWidth || 1080,
           height: videoEl.videoHeight || 1920,
           videoEl,
@@ -3777,6 +3839,57 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
       return frames;
     }
 
+    /* 🎞️ 분석용 키프레임 배분 — 영상 흐름을 보려면 장면이 여러 장 필요하다.
+       · 클립 1개: 길이에 따라 균등 6~8장 (긴 영상 1개를 3~5컷으로 요약 편집하려면 앞→뒤를 봐야 한다)
+       · 여러 개: 15초 이상 긴 클립은 3장, 짧은 클립은 중간 1장 (총 15장 = 서버 상한 안쪽) */
+    const ANALYSIS_LONG_CLIP_SEC = 15;
+    function planAnalysisFrames(clips) {
+      const single = clips.length === 1;
+      return clips.map((c) => {
+        const dur = Number(c.duration) || 0;
+        if (single) {
+          const n = dur >= 30 ? 8 : dur >= 12 ? 7 : 6;
+          return { count: n, mid: false };
+        }
+        if (dur >= ANALYSIS_LONG_CLIP_SEC) return { count: 3, mid: false };
+        return { count: 1, mid: true };
+      });
+    }
+
+    /* 편집안이 1컷으로 뭉개졌는지 — 8초 이상 영상인데 컷이 3개 미만이면 요약 편집 실패로 본다 */
+    function analysisCollapsed(parsed, clips) {
+      const segs = Array.isArray(parsed && parsed.segments) ? parsed.segments : [];
+      if (segs.length >= 3) return false;
+      const longest = (clips || []).reduce((m, c) => Math.max(m, Number(c.duration) || 0), 0);
+      return longest >= 8;
+    }
+
+    /* 마지막 안전장치 — 모델이 끝내 1컷만 주면(클립 1개) 그 클립을 균등 구간 3~5컷으로 나눈다.
+       대사·자막은 첫 컷에 남기고, 빈 컷은 [✨ AI 다시쓰기]로 채우면 된다. */
+    function spreadCollapsedSegments(rawSegs, clips) {
+      if (!clips || clips.length !== 1) return rawSegs;
+      const dur = Number(clips[0].duration) || 0;
+      if (dur < 2) return rawSegs;
+      const first = (Array.isArray(rawSegs) && rawSegs[0]) || {};
+      const n = Math.max(3, Math.min(5, Math.round(dur / 6) || 3));
+      const win = dur / n;
+      const out = [];
+      for (let i = 0; i < n; i++) {
+        const start = i * win + Math.min(0.4, win * 0.08);
+        const len = Math.min(5.0, Math.max(1.5, win - 0.2));
+        out.push({
+          clipIndex: 0,
+          startSec: Number(start.toFixed(1)),
+          durationSec: Number(len.toFixed(1)),
+          speed: first.speed,
+          cropFocus: first.cropFocus,
+          narration: i === 0 ? (first.narration || '') : '',
+          subtitle: i === 0 ? (first.subtitle || '') : '',
+        });
+      }
+      return out;
+    }
+
     async function runGeminiAnalysis() {
       if (state.clips.length === 0) {
         showToast('먼저 동영상 클립을 올리거나 데모 체험을 불러와 주세요.', 'warn');
@@ -3803,11 +3916,16 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
         const clipMetaLines = [];
         const clipPayload = [];
         let frameCount = 0;
+        const plan = planAnalysisFrames(state.clips);
         for (let i = 0; i < state.clips.length; i++) {
           const c = state.clips[i];
-          clipMetaLines.push(`Clip ${i}: 파일명="${c.name}", 길이=${c.duration.toFixed(1)}초, 해상도=${c.width}x${c.height}`);
-          // 🖼️ 실제 화면 — 클립 중간 프레임 1장(작은 JPEG). 사진은 그 자체.
-          const frames = await extractKeyframesFromClip(c, 1, { mid: true, width: 320, quality: 0.5 });
+          // 🖼️ 실제 화면 — 클립 1개(또는 15초 이상 긴 클립)는 영상 앞→뒤를 골고루 보도록 균등 키프레임 여러 장.
+          //    짧은 클립만 중간 1장. (한 장만 보내면 긴 영상 1개를 여러 구간으로 요약 편집할 수 없다)
+          const frames = await extractKeyframesFromClip(c, plan[i].count, { mid: plan[i].mid, width: 320, quality: 0.45 });
+          clipMetaLines.push(
+            `Clip ${i}: 파일명="${c.name}", 길이=${c.duration.toFixed(1)}초, 해상도=${c.width}x${c.height}` +
+            (frames.length > 1 ? `, 키프레임 시각=${frames.map((fr) => fr.timeSec.toFixed(1) + 's').join(', ')}` : '')
+          );
           frameCount += frames.length;
           clipPayload.push({
             name: c.name,
@@ -3824,23 +3942,31 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
           }
         }
 
+        const singleClip = state.clips.length === 1;
+        const longestSec = state.clips.reduce((m, c) => Math.max(m, Number(c.duration) || 0), 0);
+        const cutRule = (singleClip || longestSec >= 15)
+          ? `
+[요약 편집 — 가장 중요] 클립이 1개(또는 긴 클립)여도 1컷으로 뭉개지 마세요. 그 영상의 앞→뒤 흐름에서 가장 재미있고 핵심적인 3~5개 구간을 골라 startSec·durationSec 이 서로 다른 기승전결 컷으로 쪼갭니다. startSec 은 위에 적힌 키프레임 시각(예: 0.0s, 4.3s …) 근처에서 고르고, 같은 클립 안에서 구간이 겹치지 않게 하세요. 어떤 구간에서 무슨 일이 벌어지는지 키프레임으로 확인한 뒤 고르세요.`
+          : '';
+
         const promptText = `당신은 조회수 높은 유튜브 쇼츠 전문 PD입니다.
 아래 ${state.clips.length}개의 클립 정보와 키프레임 이미지를 분석해서 15~45초 쇼츠 편집 타임라인과 유튜브 업로드 메타데이터를 JSON으로 생성하세요.
 
 [클립 목록]
 ${clipMetaLines.join('\n')}
 
-[사용자 톤]: ${tone}
-[사용자 방향]: ${userHint || '초반 3초 후킹이 강하고 자연스럽게 이어지는 스토리'}
+[사용자 컨셉(톤)]: ${tone} — ${toneBriefOf(tone)}
+[사용자 방향]: ${userHint || '초반 3초 후킹이 강하고 자연스럽게 이어지는 스토리'}${cutRule}
 
 [규칙]
 1. clipIndex는 0 ~ ${state.clips.length - 1} 사이의 정수.
-2. speed는 1.0(기본) ~ 1.3(빠른 템포) 사이.
+2. speed는 1.0(기본) ~ 1.3(빠른 템포) 사이, startSec 과 durationSec 은 그 클립 길이 안쪽.
 3. narration은 성우가 읽을 자연스러운 한국어 구어체 한 문장, subtitle은 14자 이내 임팩트 자막.
 4. youtubeTitle은 클릭을 유도하는 쇼츠 제목, youtubeDescription은 요약 설명과 추천 해시태그 5개 포함.
-5. 각 컷 대사는 그 클립의 키프레임에 실제로 보이는 것(사람·행동·장소·색)을 근거로 쓴다. 화면과 무관한 일반론 금지.
+5. 각 컷 대사는 그 컷의 키프레임에 실제로 보이는 것(사람·행동·장소·색)을 근거로 쓴다. 화면과 무관한 일반론 금지.
 6. narration은 그 컷 길이(초) × 5.5자 안쪽으로 쓴다. 길면 화면이 멈추거나 말이 잘린다.
-7. ${IDEA_ANTI_AI_BRIEF.replace(/\n/g, ' ')}`;
+7. 말투·자막 분위기는 위 [사용자 컨셉]을 따른다 — 같은 영상이라도 컨셉이 다르면 대사가 완전히 달라져야 한다.
+8. ${IDEA_ANTI_AI_BRIEF.replace(/\n/g, ' ')}`;
 
         if (!useServer) parts.push({ text: promptText });
 
@@ -3853,33 +3979,47 @@ ${clipMetaLines.join('\n')}
           const hintWithRules = (userHint ? userHint + '\n' : '') +
             '[AI 티 금지] AI 상투어(~에 대해 알아보겠습니다, 결론적으로, 주목할 필요가 있습니다, 혁신적인) 금지. 짧은 호흡(20자 안팎)의 입말로. 먼저 초안을 쓰고 출력 전에 한 번 스스로 퇴고해서 최종본만 JSON으로.\n' +
             '[화면 근거] 각 컷 대사는 그 클립의 키프레임에 실제로 보이는 것만 근거로 하고, 화면과 무관한 일반론은 쓰지 마세요.';
-          const post = async (withFrames) => {
+          const post = async (withFrames, extraHint) => {
             const res = await fetch((window.SHORTS_API_BASE || '') + '/api/content-ai', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
                 action: 'shorts_analyze',
                 tone: tone,
-                hint: hintWithRules,
+                hint: (extraHint ? extraHint + '\n' : '') + hintWithRules,
+                singleClip: singleClip,
                 clips: withFrames ? clipPayload : clipPayload.map((c) => Object.assign({}, c, { frames: [] })),
               }),
             });
             const json = await res.json().catch(() => ({}));
             return { status: res.status, json: json || {} };
           };
-          let out = await post(true);
-          const msg = String((out.json && out.json.message) || '');
-          const visionIssue = out.status === 413 || (out.json && out.json.ok === false && /(이미지|프레임|용량|payload|too large|vision)/i.test(msg));
-          if (visionIssue && frameCount) {
-            console.warn('[shorts] vision fallback:', msg);
-            out = await post(false);
+          /* 한 번의 분석 요청(비전 실패 시 프레임 빼고 재시도) */
+          const oneShot = async (extraHint) => {
+            let out = await post(true, extraHint);
+            const msg = String((out.json && out.json.message) || '');
+            const visionIssue = out.status === 413 || (out.json && out.json.ok === false && /(이미지|프레임|용량|payload|too large|vision)/i.test(msg));
+            if (visionIssue && frameCount) {
+              console.warn('[shorts] vision fallback:', msg);
+              out = await post(false, extraHint);
+            }
+            const json = out.json;
+            if (!json || !json.ok) throw new Error(apiFailureMessage(json, '영상 분석에 실패했습니다.'));
+            answeredBy = json.model || '';
+            visionUsed = Number(json.imagesUsed) || 0;
+            if (Array.isArray(json.warnings) && json.warnings.length) console.warn('[shorts]', json.warnings.join(' / '));
+            return json.data || {};
+          };
+          parsed = await oneShot('');
+          // 🧩 1컷으로 뭉개져 왔으면 한 번만 다시 요청 — 뒤에서 안전장치(spread)가 한 번 더 받진다.
+          if (analysisCollapsed(parsed, state.clips)) {
+            console.warn('[shorts] 편집안이 1컷으로 뭉개져 다시 요청');
+            try {
+              parsed = await oneShot('[다시 요청] 직전 편집안이 1~2컷으로 뭉개졌습니다. 이번에는 반드시 3~5컷으로, 같은 클립 안에서 서로 다른 startSec·durationSec 를 쓴 기승전결 컷으로 나눠 주세요. 컷마다 키프레임에서 확인한 서로 다른 장면을 씨세요.');
+            } catch (e2) {
+              console.warn('[shorts] 재요청 실패:', e2 && e2.message);
+            }
           }
-          const json = out.json;
-          if (!json || !json.ok) throw new Error(apiFailureMessage(json, '영상 분석에 실패했습니다.'));
-          parsed = json.data || {};
-          answeredBy = json.model || '';
-          visionUsed = Number(json.imagesUsed) || 0;
-          if (Array.isArray(json.warnings) && json.warnings.length) console.warn('[shorts]', json.warnings.join(' / '));
         } else {
           const endpoint = state.settings.proxyUrl
             ? `${state.settings.proxyUrl.replace(/\/$/, '')}/gemini/${encodeURIComponent(state.settings.geminiModel)}`
@@ -3953,6 +4093,14 @@ ${clipMetaLines.join('\n')}
           if (!rawJson) throw new Error('Gemini 응답에서 JSON 결과를 찾지 못했습니다.');
           parsed = JSON.parse(rawJson);
         }
+
+        // 🧩 어떤 모드든 1컷으로 뭉개져 왔으면(클립 1개) 안전장치 — 클립을 균등 3~5컷으로 나눈다
+        let collapsedFixed = false;
+        if (analysisCollapsed(parsed, state.clips)) {
+          parsed = Object.assign({}, parsed, { segments: spreadCollapsedSegments(parsed.segments, state.clips) });
+          collapsedFixed = (parsed.segments || []).length >= 3;
+        }
+
         state.storyArc = parsed.storyArc || state.storyArc;
         state.ytMeta = {
           title: parsed.youtubeTitle || '',
@@ -3967,11 +4115,19 @@ ${clipMetaLines.join('\n')}
           document.getElementById('bgmMoodSelect').value = parsed.bgmMood;
         }
 
+        const usedStarts = new Map();   // 같은 클립에서 startSec 이 겹치지 않게(서로 다른 구간 보장)
         state.segments = (parsed.segments || []).map((s) => {
           const idx = Math.min(state.clips.length - 1, Math.max(0, Number(s.clipIndex) || 0));
           const clip = state.clips[idx];
-          const start = Math.max(0, Math.min(clip.duration - 1, Number(s.startSec) || 0));
+          let start = Math.max(0, Math.min(clip.duration - 1, Number(s.startSec) || 0));
           const dur = Math.max(1.5, Math.min(clip.duration - start, Number(s.durationSec) || 3.5));
+          const used = usedStarts.get(clip.id) || [];
+          if (used.some((u) => Math.abs(u - start) < 0.45)) {
+            const shifted = Math.min(Math.max(0, clip.duration - dur), start + 1.2);
+            if (!used.some((u) => Math.abs(u - shifted) < 0.45)) start = shifted;
+          }
+          used.push(start);
+          usedStarts.set(clip.id, used);
           return {
             id: 'seg_' + Math.random().toString(36).slice(2, 8),
             clipId: clip.id,
@@ -4010,7 +4166,8 @@ ${clipMetaLines.join('\n')}
         const visionMsg = visionUsed
           ? ' 실제 프레임 ' + visionUsed + '장을 보고 썼습니다'
           : (frameCount ? ' (서버가 프레임을 읽지 못해 메타 정보로만)' : '');
-        showToast(`Gemini${answeredBy ? ' (' + answeredBy + ')' : ''}가 ${state.segments.length}개 컷과 유튜브 제목·해시태그를 완성했습니다.${visionMsg}${fitMsg}`, 'success');
+        const cutMsg = collapsedFixed ? ' · 🧩 영상이 1컷으로 나와 3~5컷으로 자동 분할했습니다(대사는 첫 컷 — 빈 컷은 ✨ AI 다시쓰기)' : '';
+        showToast(`Gemini${answeredBy ? ' (' + answeredBy + ')' : ''}가 ${state.segments.length}개 컷과 유튜브 제목·해시태그를 완성했습니다.${visionMsg}${fitMsg}${cutMsg}`, 'success');
       } catch (err) {
         console.error(err);
         showToast(err.message || 'Gemini 분석 중 오류가 발생했습니다.', 'error');
@@ -4096,7 +4253,7 @@ ${clipMetaLines.join('\n')}
       });
     }
 
-    /* 🎙️ 무료 서버 성우 톤 프리셋 6종 — 콘텐츠 스튜디오 v2(CSVoice)의 KO 목록과 같은 피치·속도 조합.
+    /* 🎙️ 무료 서버 성우 톤 프리셋 8종 — 콘텐츠 스튜디오 v2(CSVoice)의 KO 목록과 같은 피치·속도 조합 + 다큐·감성 2종.
        /api/tts 는 rate(+12%)·pitch(+2Hz)를 그대로 받아 실제로 톤이 바뀐다. */
     const KO_VOICE_PRESETS = [
       { key: 'ko:ko-KR-SunHiNeural:bright', voice: 'ko-KR-SunHiNeural', pitch: '+2Hz', rate: 1.12,
@@ -4111,7 +4268,54 @@ ${clipMetaLines.join('\n')}
         name: '현수 · 기본', meta: '또렷한 남성 · 0Hz · 1.00x' },
       { key: 'ko:ko-KR-HyunsuMultilingualNeural:cute', voice: 'ko-KR-HyunsuMultilingualNeural', pitch: '+5Hz', rate: 1.06,
         name: '현수 · 밝은 톤', meta: '귀여운 남자 · +5Hz · 1.06x' },
+      /* 🎬 컨셉 전용 2종 — 다큐는 낮고 느리게(0.92x), 감성은 조금 가라앉은 톤(−2Hz·0.96x) */
+      { key: 'ko:ko-KR-InJoonNeural:docu', voice: 'ko-KR-InJoonNeural', pitch: '+0Hz', rate: 0.92,
+        name: '인준 · 다큐 톤', meta: '차분·낮은 해설 · 0Hz · 0.92x' },
+      { key: 'ko:ko-KR-SunHiNeural:warm', voice: 'ko-KR-SunHiNeural', pitch: '-2Hz', rate: 0.96,
+        name: '선히 · 감성 톤', meta: '아린한 여성 · -2Hz · 0.96x' },
     ];
+
+    /* 🎭 스토리·영상 컨셉(톤) — 대본 말투·자막 분위기는 프롬프트로, 성우 톤은 고른 컨셉에 맞춰 자동 매칭 */
+    const TONE_BRIEF = {
+      energetic: '유쾌한 예능 말투 — 빠른 템포, 감탄사·반말 섞인 후킹. 1컷은 3초 안에 시선을 묶는 문장.',
+      docu: '차분한 다큐멘터리 해설체 — "~입니다/~습니다"로 사실을 담담하게, 과장·감탄 금지. 화면에 보이는 것 → 의미 순서로.',
+      touching: '따뜻한 감동 스토리 — 사람과 순간에 초점, 서두르지 않고 마지막 컷에 여운을 남기는 문장.',
+      sad: '아련한 슬픔 — 짧은 문장과 여백, 감정을 직접 말하기보다 장면·사물로 스며들게.',
+      happy: '밝고 경쾌한 기쁨 — 리듬 있는 구어체, 웃음·설렘·들뜬 표정을 살린 문장.',
+      vlog: '담백한 일상 브이로그 — 1인칭으로 편하게, 과장 없이 그 순간을 담담하게.',
+      info: '빠른 정보 요약 — 핵심 숫자·포인트를 앞세운 간결한 설명체, 군더더기 금지.',
+      dramatic: '반전·긴장 스릴러 — 짧은 문장으로 궁금증을 쌓고 마지막 컷에서 뒤집는 구성.',
+    };
+    /* 컨셉 → 어울리는 무료 성우 톤 + 성우 속도(전체 속도 슬라이더에 반영, 사용자가 다시 바꿀 수 있다) */
+    const TONE_VOICE = {
+      energetic: { preset: 'ko:ko-KR-SunHiNeural:bright', rate: 1.12, why: '밝고 빠른 릴스 톤' },
+      docu: { preset: 'ko:ko-KR-InJoonNeural:docu', rate: 1.0, why: '낮고 차분한 해설 톤' },
+      touching: { preset: 'ko:ko-KR-HyunsuMultilingualNeural', rate: 1.0, why: '따뜻하고 또렷한 이야기 톤' },
+      sad: { preset: 'ko:ko-KR-SunHiNeural:warm', rate: 1.0, why: '조금 가라앉은 감성 톤' },
+      happy: { preset: 'ko:ko-KR-InJoonNeural:cute', rate: 1.06, why: '들뜨고 귀여운 톤' },
+      vlog: { preset: 'ko:ko-KR-SunHiNeural', rate: 1.0, why: '맑고 담백한 톤' },
+      info: { preset: 'ko:ko-KR-HyunsuMultilingualNeural', rate: 1.15, why: '또렷하고 빠른 요약 톤' },
+      dramatic: { preset: 'ko:ko-KR-InJoonNeural', rate: 1.0, why: '낮게 긴장감을 주는 톤' },
+    };
+    function toneBriefOf(key) {
+      return TONE_BRIEF[String(key || '').trim()] || TONE_BRIEF.energetic;
+    }
+    /* 컨셉을 골랐을 때 — 말투 풀어서 성우 톤·속도를 함께 맞춘다(이후 수동 변경 가능) */
+    function onToneChanged() {
+      const tone = document.getElementById('toneSelect').value;
+      const match = TONE_VOICE[tone] || TONE_VOICE.energetic;
+      const p = presetByKey(match.preset);
+      applyVoicePreset(p.key, { silent: true });
+      state.settings.voiceRate = Math.max(1, Math.min(1.3, Number(match.rate) || 1));
+      saveSettings();
+      const rng = document.getElementById('voiceRateRange');
+      if (rng) { rng.value = String(state.settings.voiceRate); }
+      const lbl = document.getElementById('voiceRateVal');
+      if (lbl) lbl.textContent = state.settings.voiceRate.toFixed(2) + 'x';
+      const note = document.getElementById('toneVoiceNote');
+      if (note) note.innerHTML = '🎙️ 이 컨셉에는 <b class="text-emerald-300">' + esc(p.name) + '</b> · ' + state.settings.voiceRate.toFixed(2) + 'x (' + esc(match.why) + ') — 아래 공통 꾸미기에서 다시 바꿀 수 있어요.';
+      showToast('🎭 ' + document.getElementById('toneSelect').selectedOptions[0].textContent + ' — 성우 톤을 ' + p.name + '(' + state.settings.voiceRate.toFixed(2) + 'x)로 맞추었습니다.', 'info');
+    }
 
     /* ElevenLabs 기본 6종 — 계정 보이스는 /v1/voices 로 붙는다 */
     const EL_VOICES = [
@@ -4714,6 +4918,21 @@ ${clipMetaLines.join('\n')}
       const v = Number(state.settings.voiceVolume == null ? 100 : state.settings.voiceVolume);
       return Math.max(0, Math.min(1.5, (isFinite(v) ? v : 100) / 100));
     }
+    /* ⚖️ 말하는 동안 BGM 더킹 비율(0~30%) — 사용자가 슬라이더로 정한다 */
+    function duckBgmValue() {
+      const v = Number(state.settings.duckBgm == null ? 5 : state.settings.duckBgm);
+      return Math.max(0, Math.min(0.6, (isFinite(v) ? v : 5) / 100));
+    }
+    function syncDuckRatioUi() {
+      const pct = Math.round(duckBgmValue() * 100);
+      const r = document.getElementById('duckRatioRange');
+      if (r && Number(r.value) !== pct) r.value = String(pct);
+      const lbl = document.getElementById('duckRatioVal');
+      if (lbl) {
+        const vv = Math.round(Number(state.settings.voiceVolume == null ? 100 : state.settings.voiceVolume));
+        lbl.textContent = '목소리 ' + vv + '% : BGM ' + pct + '%';
+      }
+    }
     function voiceRateForSegment(seg) {
       const per = seg && Number(seg.voiceRate);
       const global = Number(state.settings.voiceRate) || 1;
@@ -4724,7 +4943,7 @@ ${clipMetaLines.join('\n')}
     function setBgmDucking(isSpeaking) {
       if (!state.bgmGainNode || !state.audioCtx) return;
       const duckEnabled = document.getElementById('toggleAudioDucking').checked;
-      const targetVol = (duckEnabled && isSpeaking ? 0.05 : 0.18) * bgmUserVolume();
+      const targetVol = (duckEnabled && isSpeaking ? duckBgmValue() : 0.18) * bgmUserVolume();
       const now = state.audioCtx.currentTime;
       state.bgmGainNode.gain.cancelScheduledValues(now);
       state.bgmGainNode.gain.setTargetAtTime(targetVol, now, 0.12);
@@ -4894,7 +5113,7 @@ ${clipMetaLines.join('\n')}
       const analyser = ctx.createAnalyser();
       analyser.fftSize = 128;
       const ducking = document.getElementById('toggleAudioDucking').checked;
-      masterGain.gain.value = (ducking ? 0.05 : 0.18) * bgmUserVolume();
+      masterGain.gain.value = (ducking ? duckBgmValue() : 0.18) * bgmUserVolume();
       masterGain.connect(analyser);
       analyser.connect(fadeGain);
       fadeGain.connect(ctx.destination);
@@ -8023,8 +8242,8 @@ ${clipMetaLines.join('\n')}
       }
       const hint = document.getElementById('modeHint');
       if (hint) hint.textContent = m === 'idea'
-        ? '아이디어·링크만 주면 5컷 대본·그림·성우까지 자동 생성'
-        : '영상·사진을 올려 컷을 직접 편집합니다';
+        ? '영상 없이 주제만으로 AI 그림·대본 쇼츠를 만드는 곳'
+        : '내 영상 1개(요약) 또는 여러 개(스토리 연결)를 분석해 자동 컷편집';
       if (m === 'idea') {
         pullSharedToIdea();
         renderIdeaAll();
@@ -10732,6 +10951,29 @@ ${clipMetaLines.join('\n')}
         if (state.bgmGainNode) setBgmDucking(false);
       });
       bvRange.addEventListener('change', () => saveSettings());
+      // ⚖️ 목소리 : BGM 더킹 비율
+      const duckRange = document.getElementById('duckRatioRange');
+      if (duckRange) {
+        duckRange.addEventListener('input', () => {
+          state.settings.duckBgm = Number(duckRange.value);
+          syncDuckRatioUi();
+          if (state.bgmGainNode) setBgmDucking(false);
+        });
+        duckRange.addEventListener('change', () => { saveSettings(); saveProjectAutosave(); });
+      }
+      // 📝 스토리 방향 빠른 칩 — 누르면 방향 칸에 그대로 들어간다
+      const sInput = document.getElementById('storyPromptInput');
+      document.querySelectorAll('#storyQuickChips [data-story]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const txt = b.getAttribute('data-story') || '';
+          if (!sInput || !txt) return;
+          const cur = sInput.value.trim();
+          sInput.value = cur ? (cur + '\n' + txt) : txt;
+          sInput.focus();
+          sInput.classList.add('ring-1', 'ring-blue-500');
+          setTimeout(() => sInput.classList.remove('ring-1', 'ring-blue-500'), 900);
+        });
+      });
       document.getElementById('toggleEndFade').addEventListener('change', (e) => {
         state.settings.endFade = e.target.checked;
         saveSettings();
