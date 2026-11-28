@@ -208,6 +208,16 @@
     }
     .idea-topic:hover { border-color: rgba(251, 191, 36, .7); background: rgba(120, 53, 15, .25); }
     .idea-thumb { width: 54px; height: 96px; border-radius: 8px; object-fit: cover; background: #0f172a; border: 1px solid rgba(148, 163, 184, .3); flex-shrink: 0; }
+    /* 🪝 오프닝 후킹 스타일 칩 (6종 + 자동) */
+    .idea-hook-chip {
+      padding: 5px 4px; border-radius: 9px; font-size: 10px; font-weight: 700; line-height: 1.2;
+      background: rgba(2, 6, 23, .55); border: 1px solid rgba(148, 163, 184, .22); color: #cbd5e1;
+      transition: border-color .15s ease, background .15s ease, color .15s ease;
+    }
+    .idea-hook-chip:hover { border-color: rgba(251, 191, 36, .65); background: rgba(120, 53, 15, .22); }
+    .idea-hook-chip.is-active { border-color: rgba(251, 191, 36, .9); background: rgba(245, 158, 11, .22); color: #fde68a; }
+    html.light .idea-hook-chip { background: #f8fafc; border-color: #e2e8f0; color: #334155; }
+    html.light .idea-hook-chip.is-active { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
     .idea-num { font-variant-numeric: tabular-nums; }
     .idea-badge { font-size: 9.5px; font-weight: 700; padding: 1.5px 5px; border-radius: 6px; white-space: nowrap; }
     html.light .idea-chip { background: #fff; border-color: #cbd5e1; color: #0f172a; }
@@ -717,6 +727,24 @@ details.se-fold>summary{position:relative;z-index:2}
           </div>
         </div>
 
+        <!-- 🖼️ 화면 레이아웃 템플릿 6종 — 프리뷰·MP4/WebM 공통 -->
+        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="layoutSelect" class="text-[11px] font-semibold text-slate-200">🖼️ 화면 레이아웃</label>
+            <span id="layoutBadge" class="idea-badge bg-slate-800 text-slate-400">기본</span>
+          </div>
+          <select id="layoutSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-[11px] text-slate-100 focus:outline-none focus:border-blue-500">
+            <option value="basic">기본 — 자막 스타일 그대로</option>
+            <option value="info">① 정보카드형 — 상단 제목 카드 · 하단 굵은 요약</option>
+            <option value="news">② 뉴스속보형 — BREAKING 티커 · 하단 뉴스 바</option>
+            <option value="dialog">③ 다이어로그형 — A/B 말풍선 좌우 교차</option>
+            <option value="meme">④ 밈폭발형 — 중앙 대형 강조 · 진동</option>
+            <option value="cinema">⑤ 시네마틱형 — 상하 레터박스 · 얇은 자막</option>
+            <option value="minimal">⑥ 미니멀형 — 여백 중심 클린 자막</option>
+          </select>
+          <div class="text-[9.5px] text-slate-500 leading-relaxed">레이아웃을 고르면 미리보기·MP4/WebM 내보내기에 그대로 그려집니다. 자막 스타일 세부는 <b class="text-slate-400">기본</b>에서만 적용됩니다.</div>
+        </div>
+
         <div class="grid grid-cols-2 gap-2">
           <div>
             <label for="lutSelect" class="block text-xs text-slate-400 mb-1">색감 필터 (LUT)</label>
@@ -990,6 +1018,25 @@ details.se-fold>summary{position:relative;z-index:2}
           </label>
         </div>
 
+        <!-- 🪝 오프닝 후킹 스타일 6종 — 대본 생성 프롬프트에 실제 주입 -->
+        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10.5px] font-semibold text-slate-300">🪝 오프닝 후킹 <span class="text-[9px] font-normal text-slate-500">첫 3초 · 1번 컷</span></span>
+            <span id="ideaHookPick" class="idea-badge bg-amber-500/15 text-amber-200">AI 자동</span>
+          </div>
+          <div id="ideaHookChips" class="grid grid-cols-3 gap-1.5">
+            <button type="button" data-hook="auto" class="idea-hook-chip is-active">🤖 자동</button>
+            <button type="button" data-hook="question" class="idea-hook-chip">① 질문형</button>
+            <button type="button" data-hook="shock" class="idea-hook-chip">② 충격 반전</button>
+            <button type="button" data-hook="number" class="idea-hook-chip">③ 숫자 강조</button>
+            <button type="button" data-hook="empathy" class="idea-hook-chip">④ 공감 썰</button>
+            <button type="button" data-hook="warn" class="idea-hook-chip">⑤ 경고</button>
+            <button type="button" data-hook="secret" class="idea-hook-chip col-span-2">⑥ 비밀 공개</button>
+            <button type="button" id="ideaHookPreview" class="idea-hook-chip" title="선택한 공식이 프롬프트에 들어갈 문장을 확인">👁 공식</button>
+          </div>
+          <div id="ideaHookNote" class="text-[9px] text-slate-500 leading-relaxed">AI가 장르에 맞춰 고릅니다. 하나를 고르면 그 공식이 대본 생성 프롬프트에 들어가 1번 컷이 그 톤으로 시작합니다.</div>
+        </div>
+
         <!-- 🤖 탈 AI 자연 말투 -->
         <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 space-y-1.5">
           <label class="flex items-center justify-between gap-2 text-[11px] text-slate-300 cursor-pointer">
@@ -1129,6 +1176,20 @@ details.se-fold>summary{position:relative;z-index:2}
               <option value="none">BGM 끄기</option>
             </select>
           </div>
+        </div>
+
+        <!-- 🖼️ 화면 레이아웃 6종 — 편집 탭과 같은 엔진(공용 프리뷰) -->
+        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 space-y-1">
+          <label for="ideaLayoutSelect" class="block text-[10.5px] font-semibold text-slate-300">🖼️ 화면 레이아웃 <span class="text-[9px] font-normal text-slate-500">자막·화면 틀 6종</span></label>
+          <select id="ideaLayoutSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-[11px] text-slate-100 focus:outline-none focus:border-amber-500">
+            <option value="basic">기본 — 자막 스타일 그대로</option>
+            <option value="info">① 정보카드형 — 상단 제목 카드 · 하단 요약</option>
+            <option value="news">② 뉴스속보형 — BREAKING 티커 · 뉴스 바</option>
+            <option value="dialog">③ 다이어로그형 — A/B 말풍선 좌우 교차</option>
+            <option value="meme">④ 밈폭발형 — 중앙 대형 강조 · 진동</option>
+            <option value="cinema">⑤ 시네마틱형 — 레터박스 · 얇은 자막</option>
+            <option value="minimal">⑥ 미니멀형 — 여백 중심 클린 자막</option>
+          </select>
         </div>
 
         <div class="grid grid-cols-2 gap-2">
@@ -1842,6 +1903,7 @@ details.se-fold>summary{position:relative;z-index:2}
             <li>영상은 앞부분·중간·끝 프레임을 뽑아서 AI가 읽습니다 — 없는 가게 이름·가격은 지어내지 않습니다.</li>
             <li>결과로 <b>컷 타임라인 · 유튜브 제목 · 설명 · 해시태그</b>가 한 번에 깔립니다.</li>
             <li>오른쪽 <b>🎯 AI 추천 후킹 3안</b>(호기심형·직설형·반전형)을 누르면 화면 상단 타이틀이 바로 바뀝니다.</li>
+            <li><b>🖼️ 화면 레이아웃 6종</b> — 자막 스타일 아래에서 <b>정보카드형 · 뉴스속보형 · 다이어로그형 · 밈폭발형 · 시네마틱형 · 미니멀형</b> 중 하나를 고르면, 미리보기와 <b>MP4/WebM 내보내기</b>에 화면 틀(카드·티커·말풍선·레터박스)까지 그대로 그려집니다. 기본은 기존 자막 엔진 그대로입니다.</li>
           </ul>
         </div>
 
@@ -1887,6 +1949,7 @@ details.se-fold>summary{position:relative;z-index:2}
             <li><b>📌 시리즈 · 💾 프로젝트</b> — 시리즈는 장르·화풍·연출 설정을, 프로젝트는 대본·그림까지 여러 개 저장·불러오기합니다.</li>
             <li><b>📱 실제 UI</b> — 프리뷰 위에 유튜브·릴스 버튼과 제목을 엎어 보여 줍니다. 자막이 버튼에 가리는지 확인용이고, 녹화 파일에는 들어가지 않습니다.</li>
             <li><b>🛡️ 세이프존</b> — 프리뷰 아래 <b>세이프존</b>을 누르면 쇼츠·릴스 우측 버튼 영역과 하단 설명 영역이 표시됩니다. 미리보기 전용이고 녹화에는 들어가지 않습니다.</li>
+            <li><b>🪝 오프닝 후킹 6종</b> — 아이디어 탭에서 <b>질문형 · 충격 반전형 · 숫자 강조형 · 공감 썰형 · 경고형 · 비밀 공개형</b> 중 하나를 고르면 그 공식이 대본 생성 프롬프트에 들어가 <b>1번 컷(0~3초)</b>이 그 톤으로 시작합니다. AI가 실패해 기본 템플릿으로 대체될 때도 1번 컷에 그 공식이 적용됩니다.</li>
           </ul>
         </div>
 
@@ -2059,6 +2122,7 @@ details.se-fold>summary{position:relative;z-index:2}
         particle: 'none',
         autoTrim: true,
         keywordSfx: true,
+        hookStyle: 'auto',         // 🪝 오프닝 후킹 — auto | question | shock | number | empathy | warn | secret
         lastImageAt: 0,
         sourceText: '',
         sourceTitle: '',
@@ -2291,6 +2355,7 @@ details.se-fold>summary{position:relative;z-index:2}
           styles: {
             tone: document.getElementById('toneSelect').value,
             captionStyle: document.getElementById('captionStyleSelect').value,
+            layout: document.getElementById('layoutSelect').value,
             lut: document.getElementById('lutSelect').value,
             transition: document.getElementById('transitionSelect').value,
             bgmMood: document.getElementById('bgmMoodSelect').value,
@@ -2339,12 +2404,15 @@ details.se-fold>summary{position:relative;z-index:2}
         if (parsed.styles) {
           if (parsed.styles.tone) document.getElementById('toneSelect').value = parsed.styles.tone;
           if (parsed.styles.captionStyle) document.getElementById('captionStyleSelect').value = parsed.styles.captionStyle;
+          if (parsed.styles.layout) document.getElementById('layoutSelect').value = parsed.styles.layout;
           if (parsed.styles.lut) document.getElementById('lutSelect').value = parsed.styles.lut;
           if (parsed.styles.transition) document.getElementById('transitionSelect').value = parsed.styles.transition;
           if (parsed.styles.bgmMood && parsed.styles.bgmMood !== 'custom') document.getElementById('bgmMoodSelect').value = parsed.styles.bgmMood;
           if (parsed.styles.sfx) document.getElementById('sfxSelect').value = parsed.styles.sfx;
           if (parsed.styles.captionY) document.getElementById('captionYSlider').value = parsed.styles.captionY;
           if (parsed.styles.captionBg) document.getElementById('captionBgSelect').value = parsed.styles.captionBg;
+          syncLayoutBadge();
+          setSel('ideaLayoutSelect', valOf('layoutSelect'));
           if (parsed.styles.ttsProvider) state.settings.ttsProvider = parsed.styles.ttsProvider;
           if (parsed.styles.serverVoice) state.settings.serverVoice = parsed.styles.serverVoice;
           if (parsed.styles.voiceRate) state.settings.voiceRate = Math.max(1, Math.min(1.3, Number(parsed.styles.voiceRate)));
@@ -4381,6 +4449,513 @@ ${clipMetaLines.join('\n')}
       ctx.restore();
     }
 
+    /* =========================================================================
+       🖼️ 화면 레이아웃 템플릿 6종 (정보카드·뉴스속보·다이어로그·밈폭발·시네마틱·미니멀)
+       · renderPreviewFrame 단일 경로에서 그리므로 프리뷰와 MP4/WebM 녹화가 동일하다.
+       · 'basic' 은 기존 자막 스타일 엔진(drawWordHighlightCaption)을 그대로 쓴다.
+       ========================================================================= */
+    const LAYOUT_LABEL = {
+      basic: '기본', info: '정보카드형', news: '뉴스속보형',
+      dialog: '다이어로그형', meme: '밈폭발형', cinema: '시네마틱형', minimal: '미니멀형',
+    };
+
+    function currentLayout() {
+      const el = document.getElementById('layoutSelect');
+      const v = el ? el.value : 'basic';
+      return LAYOUT_LABEL[v] ? v : 'basic';
+    }
+
+    function syncLayoutBadge() {
+      const b = document.getElementById('layoutBadge');
+      if (b) b.textContent = LAYOUT_LABEL[currentLayout()] || '기본';
+    }
+
+    function layoutTitleText() {
+      return String(state.topHook || state.ytMeta.title || state.storyArc.hook || '')
+        .replace(/#\S+/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    /* 글자를 폭에 맞춰 줄바꿈(한글은 글자 단위). maxLines 를 넘으면 마지막 줄에 … */
+    function layoutWrapText(ctx, text, maxWidth, maxLines) {
+      const chars = Array.from(String(text || ''));
+      const lines = [];
+      let cur = '';
+      chars.forEach((ch) => {
+        const test = cur + ch;
+        if (cur && ctx.measureText(test).width > maxWidth) { lines.push(cur); cur = ch; }
+        else cur = test;
+      });
+      if (cur) lines.push(cur);
+      if (lines.length > maxLines) {
+        const kept = lines.slice(0, maxLines);
+        let last = kept[maxLines - 1];
+        while (last && ctx.measureText(last + '…').width > maxWidth) last = last.slice(0, -1);
+        kept[maxLines - 1] = last + '…';
+        return kept;
+      }
+      return lines;
+    }
+
+    function layoutWordsOf(seg) {
+      return String((seg && seg.subtitle) || '').trim().split(/\s+/).filter(Boolean);
+    }
+
+    function layoutActiveIndex(seg, localTime, progress, count) {
+      if (!count) return 0;
+      let idx = Math.min(count - 1, Math.floor(Math.max(0, Math.min(1, progress)) * count));
+      if (Array.isArray(seg.wordTimings) && seg.wordTimings.length) {
+        const m = seg.wordTimings.findIndex((wt) => localTime >= wt.start && localTime <= wt.end + 0.15);
+        if (m !== -1) idx = Math.min(count - 1, Math.floor((m / seg.wordTimings.length) * count));
+      }
+      return Math.max(0, idx);
+    }
+
+    function layoutMeasureLines(ctx, words, maxWidth, gap) {
+      const lines = [];
+      let cur = [];
+      let curW = 0;
+      words.forEach((w, idx) => {
+        const ww = ctx.measureText(w).width;
+        if (cur.length > 0 && curW + gap + ww > maxWidth) {
+          lines.push(cur);
+          cur = [{ word: w, idx, width: ww }];
+          curW = ww;
+        } else {
+          cur.push({ word: w, idx, width: ww });
+          curW += (cur.length > 1 ? gap : 0) + ww;
+        }
+      });
+      if (cur.length) lines.push(cur);
+      return lines;
+    }
+
+    function layoutLineWidth(line, gap) {
+      return line.reduce((s, it) => s + it.width, 0) + gap * Math.max(0, line.length - 1);
+    }
+
+    function layoutCutIndex(index) {
+      const n = (state.segments || []).length || 0;
+      return String((Number(index) || 0) + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
+    }
+
+    function layoutCaptionY(fallbackPct) {
+      const v = Number((document.getElementById('captionYSlider') || {}).value) || fallbackPct || 75;
+      return Math.min(0.93, Math.max(0.3, v / 100));
+    }
+
+    /* 자간을 직접 벌려 그리는 작은 글씨 (시네마틱·상단 띠용) */
+    function layoutTracked(ctx, text, x, y, track, align) {
+      ctx.textAlign = 'left';
+      const chars = Array.from(String(text || ''));
+      let total = 0;
+      chars.forEach((ch) => { total += ctx.measureText(ch).width + track; });
+      total = Math.max(0, total - track);
+      let cx = align === 'center' ? x - total / 2 : align === 'right' ? x - total : x;
+      chars.forEach((ch) => {
+        ctx.fillText(ch, cx, y);
+        cx += ctx.measureText(ch).width + track;
+      });
+      return total;
+    }
+
+    function layoutSparkle(ctx, x, y, r, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(0, -r);
+      ctx.quadraticCurveTo(r * 0.2, -r * 0.2, r, 0);
+      ctx.quadraticCurveTo(r * 0.2, r * 0.2, 0, r);
+      ctx.quadraticCurveTo(-r * 0.2, r * 0.2, -r, 0);
+      ctx.quadraticCurveTo(-r * 0.2, -r * 0.2, 0, -r);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawLayoutTemplate(ctx, W, H, info) {
+      const layout = currentLayout();
+      if (layout === 'basic') return;
+      const k = W / 540;
+      const seg = info.seg || {};
+      const words = layoutWordsOf(seg);
+      const active = layoutActiveIndex(seg, info.localTime || 0, info.progress || 0, words.length);
+      const fam = brandFontFamily();
+      const accent = brandAccentColor() || '#FACC15';
+      const title = layoutTitleText();
+      const yPct = layoutCaptionY(75);
+
+      ctx.save();
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left';
+
+      if (layout === 'info') {
+        /* ① 상단 고정 제목 카드 + 하단 굵은 요약 자막 */
+        if (title) {
+          ctx.font = '900 ' + Math.round(20 * k) + 'px ' + fam;
+          const cardX = 20 * k;
+          const cardY = 40 * k;
+          const cardW = W - 40 * k;
+          const tLines = layoutWrapText(ctx, title, cardW - 34 * k, 2);
+          const chipH = 20 * k;
+          const cardH = 40 * k + tLines.length * 27 * k;
+          ctx.fillStyle = 'rgba(9,13,22,0.86)';
+          ctx.beginPath(); ctx.roundRect(cardX, cardY, cardW, cardH, 16 * k); ctx.fill();
+          ctx.strokeStyle = 'rgba(148,163,184,0.22)';
+          ctx.lineWidth = 1 * k;
+          ctx.stroke();
+          ctx.fillStyle = accent;
+          ctx.beginPath(); ctx.roundRect(cardX, cardY + 10 * k, 5 * k, cardH - 20 * k, 3 * k); ctx.fill();
+          ctx.font = '900 ' + Math.round(10.5 * k) + 'px ' + fam;
+          const chipW = 46 * k;
+          ctx.fillStyle = withAlpha(accent, 0.95);
+          ctx.beginPath(); ctx.roundRect(cardX + 16 * k, cardY + 11 * k, chipW, chipH, 6 * k); ctx.fill();
+          ctx.fillStyle = '#0b1220';
+          ctx.textAlign = 'center';
+          ctx.fillText('INFO', cardX + 16 * k + chipW / 2, cardY + 11 * k + chipH / 2 + 1);
+          ctx.font = '700 ' + Math.round(10.5 * k) + 'px ' + fam;
+          ctx.fillStyle = 'rgba(148,163,184,0.95)';
+          ctx.textAlign = 'right';
+          ctx.fillText(layoutCutIndex(info.index), cardX + cardW - 14 * k, cardY + 11 * k + chipH / 2 + 1);
+          ctx.textAlign = 'left';
+          ctx.font = '900 ' + Math.round(20 * k) + 'px ' + fam;
+          ctx.fillStyle = '#f8fafc';
+          tLines.forEach((line, i) => ctx.fillText(line, cardX + 16 * k, cardY + 46 * k + i * 27 * k));
+        }
+        if (words.length) {
+          const fontPx = 30 * k;
+          ctx.font = '900 ' + fontPx + 'px ' + fam;
+          const gap = Math.max(ctx.measureText(' ').width, fontPx * 0.3) + 6 * k;
+          const lines = layoutMeasureLines(ctx, words, W - 78 * k, gap);
+          const lineH = 42 * k;
+          const blockH = lines.length * lineH;
+          const centerY = Math.min(H - blockH / 2 - 46 * k, Math.max(blockH / 2 + 46 * k, H * yPct));
+          const bandH = blockH + 34 * k;
+          const bandY = centerY - bandH / 2;
+          ctx.fillStyle = 'rgba(9,13,22,0.84)';
+          ctx.beginPath(); ctx.roundRect(18 * k, bandY, W - 36 * k, bandH, 14 * k); ctx.fill();
+          ctx.strokeStyle = withAlpha(accent, 0.5);
+          ctx.lineWidth = 1.5 * k;
+          ctx.stroke();
+          lines.forEach((line, li) => {
+            let x = (W - layoutLineWidth(line, gap)) / 2;
+            const y = centerY - ((lines.length - 1) * lineH) / 2 + li * lineH;
+            line.forEach((item) => {
+              const isActive = item.idx === active;
+              if (isActive) {
+                ctx.fillStyle = accent;
+                ctx.beginPath(); ctx.roundRect(x - 6 * k, y - 19 * k, item.width + 12 * k, 38 * k, 8 * k); ctx.fill();
+              }
+              ctx.fillStyle = isActive ? '#0b1220' : '#ffffff';
+              ctx.fillText(item.word, x, y);
+              x += item.width + gap;
+            });
+          });
+        }
+      } else if (layout === 'news') {
+        /* ② 상단 빨간 BREAKING 티커 + 하단 뉴스 자막 바 */
+        const bandH = 46 * k;
+        ctx.fillStyle = '#DC2626';
+        ctx.fillRect(0, 0, W, bandH);
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.roundRect(14 * k, 11 * k, 92 * k, 24 * k, 4 * k); ctx.fill();
+        ctx.font = '900 ' + Math.round(12 * k) + 'px ' + fam;
+        ctx.fillStyle = '#DC2626';
+        ctx.textAlign = 'center';
+        ctx.fillText('BREAKING', 14 * k + 46 * k, 11 * k + 13 * k);
+        const blink = 0.35 + 0.65 * Math.abs(Math.sin((info.localTime || 0) * 3.4));
+        ctx.globalAlpha = blink;
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(118 * k, 23 * k, 3.4 * k, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.save();
+        ctx.beginPath(); ctx.rect(130 * k, 0, W - 140 * k, bandH); ctx.clip();
+        ctx.font = '800 ' + Math.round(12.5 * k) + 'px ' + fam;
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'left';
+        const ticker = (title || seg.narration || '지금 확인해야 할 소식') + '  •  ';
+        const tw = ctx.measureText(ticker).width;
+        const span = tw + 90 * k;
+        const tx = 130 * k - (((info.localTime || 0) * 48 * k) % span);
+        ctx.fillText(ticker, tx, bandH / 2 + 1);
+        ctx.fillText(ticker, tx + span, bandH / 2 + 1);
+        ctx.restore();
+        if (words.length) {
+          const fontPx = 26 * k;
+          ctx.font = '800 ' + fontPx + 'px ' + fam;
+          const gap = Math.max(ctx.measureText(' ').width, fontPx * 0.3) + 5 * k;
+          const textLeft = 80 * k;
+          const lines = layoutMeasureLines(ctx, words, W - textLeft - 18 * k, gap);
+          const lineH = 36 * k;
+          const blockH = lines.length * lineH;
+          const barH = blockH + 44 * k;
+          const barY = Math.min(H - barH - 26 * k, Math.max(bandH + 26 * k, H * yPct - barH / 2));
+          const slide = Math.min(1, (info.localTime || 0) / 0.26);
+          const eased = 1 - Math.pow(1 - slide, 3);
+          ctx.save();
+          ctx.globalAlpha = 0.72 + 0.28 * eased;
+          ctx.translate((1 - eased) * W * 0.1, 0);
+          ctx.fillStyle = 'rgba(248,250,252,0.96)';
+          ctx.fillRect(0, barY, W, barH);
+          ctx.fillStyle = '#DC2626';
+          ctx.fillRect(0, barY, W, 3 * k);
+          ctx.fillStyle = '#1D4ED8';
+          ctx.fillRect(0, barY + 3 * k, 66 * k, barH - 3 * k);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '900 ' + Math.round(15 * k) + 'px ' + fam;
+          ctx.textAlign = 'center';
+          ctx.fillText('속보', 33 * k, barY + barH / 2 + 2);
+          ctx.textAlign = 'left';
+          ctx.font = '800 ' + fontPx + 'px ' + fam;
+          lines.forEach((line, li) => {
+            let x = textLeft;
+            const y = barY + 22 * k + lineH / 2 + li * lineH;
+            line.forEach((item) => {
+              const isActive = item.idx === active;
+              ctx.fillStyle = isActive ? '#DC2626' : '#0f172a';
+              ctx.fillText(item.word, x, y);
+              if (isActive) {
+                ctx.fillRect(x, y + fontPx * 0.52, item.width, 2.5 * k);
+              }
+              x += item.width + gap;
+            });
+          });
+          ctx.restore();
+        }
+      } else if (layout === 'dialog') {
+        /* ③ 화자 A/B 말풍선 좌우 교차 */
+        if (!words.length) { ctx.restore(); return; }
+        const speaker = seg.speaker === 'B' ? 'B' : seg.speaker === 'A' ? 'A' : ((Number(info.index) || 0) % 2 === 0 ? 'A' : 'B');
+        const isB = speaker === 'B';
+        const fontPx = 23 * k;
+        ctx.font = '800 ' + fontPx + 'px ' + fam;
+        const gap = Math.max(ctx.measureText(' ').width, fontPx * 0.28) + 4 * k;
+        const maxTextW = W * 0.62;
+        const lines = layoutMeasureLines(ctx, words, maxTextW, gap);
+        const textW = Math.max.apply(null, lines.map((l) => layoutLineWidth(l, gap)));
+        const bubbleW = Math.min(W * 0.7, textW + 40 * k);
+        const lineH = 34 * k;
+        const bubbleH = lines.length * lineH + 26 * k;
+        const marginX = 46 * k;
+        const bx = isB ? W - marginX - bubbleW : marginX;
+        const by = Math.min(H - bubbleH - 58 * k, Math.max(150 * k, H * yPct - bubbleH / 2));
+
+        // 직전 화자 말풍선(반투명) — 좌우 교차가 눈에 보이게
+        const prev = info.prevSeg;
+        if (prev && String(prev.subtitle || '').trim()) {
+          const pIsB = !isB;
+          ctx.save();
+          ctx.globalAlpha = 0.34;
+          ctx.font = '700 ' + Math.round(17 * k) + 'px ' + fam;
+          const pWords = layoutWordsOf(prev);
+          const pGap = Math.max(ctx.measureText(' ').width, 17 * k * 0.25) + 3 * k;
+          const pLines = layoutMeasureLines(ctx, pWords, W * 0.46, pGap).slice(0, 2);
+          const pTextW = Math.max.apply(null, pLines.map((l) => layoutLineWidth(l, pGap)));
+          const pW = pTextW + 30 * k;
+          const pH = pLines.length * 26 * k + 18 * k;
+          const pX = pIsB ? W - marginX - pW : marginX;
+          const pY = Math.max(120 * k, by - pH - 14 * k);
+          ctx.fillStyle = pIsB ? 'rgba(37,99,235,0.9)' : 'rgba(248,250,252,0.92)';
+          ctx.beginPath(); ctx.roundRect(pX, pY, pW, pH, 14 * k); ctx.fill();
+          ctx.fillStyle = pIsB ? '#ffffff' : '#0f172a';
+          pLines.forEach((line, li) => {
+            let x = pX + 15 * k;
+            const y = pY + 14 * k + 13 * k + li * 26 * k;
+            line.forEach((item) => { ctx.fillText(item.word, x, y); x += item.width + pGap; });
+          });
+          ctx.restore();
+        }
+
+        // 말풍선 + 꼬리
+        ctx.fillStyle = isB ? 'rgba(37,99,235,0.96)' : 'rgba(248,250,252,0.97)';
+        ctx.beginPath(); ctx.roundRect(bx, by, bubbleW, bubbleH, 18 * k); ctx.fill();
+        ctx.beginPath();
+        if (isB) {
+          ctx.moveTo(bx + bubbleW - 34 * k, by + bubbleH - 1);
+          ctx.lineTo(bx + bubbleW - 18 * k, by + bubbleH + 13 * k);
+          ctx.lineTo(bx + bubbleW - 54 * k, by + bubbleH - 1);
+        } else {
+          ctx.moveTo(bx + 34 * k, by + bubbleH - 1);
+          ctx.lineTo(bx + 18 * k, by + bubbleH + 13 * k);
+          ctx.lineTo(bx + 54 * k, by + bubbleH - 1);
+        }
+        ctx.closePath(); ctx.fill();
+
+        // 화자 라벨 + 아바타
+        const label = isB ? 'B · 전문가' : 'A · 질문자';
+        ctx.font = '900 ' + Math.round(11 * k) + 'px ' + fam;
+        const labelW = ctx.measureText(label).width + 16 * k;
+        const labelX = isB ? bx + bubbleW - labelW : bx;
+        const labelY = by - 24 * k;
+        ctx.fillStyle = isB ? 'rgba(37,99,235,0.96)' : 'rgba(248,250,252,0.97)';
+        ctx.beginPath(); ctx.roundRect(labelX, labelY, labelW, 20 * k, 10 * k); ctx.fill();
+        ctx.fillStyle = isB ? '#ffffff' : '#0f172a';
+        ctx.textAlign = 'center';
+        ctx.fillText(label, labelX + labelW / 2, labelY + 10 * k + 1);
+        const avX = isB ? bx + bubbleW + 20 * k : bx - 20 * k;
+        ctx.beginPath(); ctx.arc(avX, by + 20 * k, 15 * k, 0, Math.PI * 2);
+        ctx.fillStyle = isB ? 'rgba(37,99,235,0.96)' : 'rgba(248,250,252,0.97)';
+        ctx.fill();
+        ctx.fillStyle = isB ? '#ffffff' : '#0f172a';
+        ctx.font = '900 ' + Math.round(13 * k) + 'px ' + fam;
+        ctx.fillText(speaker, avX, by + 21 * k);
+
+        // 대사
+        ctx.textAlign = 'left';
+        ctx.font = '800 ' + fontPx + 'px ' + fam;
+        lines.forEach((line, li) => {
+          let x = bx + 20 * k;
+          const y = by + 13 * k + lineH / 2 + li * lineH;
+          line.forEach((item) => {
+            const isActive = item.idx === active;
+            ctx.fillStyle = isB ? (isActive ? '#FDE68A' : '#ffffff') : (isActive ? '#1D4ED8' : '#0f172a');
+            ctx.fillText(item.word, x, y);
+            if (isActive) ctx.fillRect(x, y + fontPx * 0.56, item.width, 2.5 * k);
+            x += item.width + gap;
+          });
+        });
+      } else if (layout === 'meme') {
+        /* ④ 중앙 대형 강조 자막 + 반짝·진동 */
+        if (!words.length) { ctx.restore(); return; }
+        const lt = info.localTime || 0;
+        const fontPx = 42 * k;
+        ctx.font = '900 ' + fontPx + 'px ' + fam;
+        const gap = Math.max(ctx.measureText(' ').width, fontPx * 0.3) + 8 * k;
+        const lines = layoutMeasureLines(ctx, words, W - 76 * k, gap);
+        const lineH = 52 * k;
+        const cy = H * 0.46;
+        const vig = ctx.createRadialGradient(W / 2, cy, 24 * k, W / 2, cy, W * 0.78);
+        vig.addColorStop(0, 'rgba(0,0,0,0.52)');
+        vig.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, W, H);
+        const pop = 1 + Math.max(0, 1 - lt / 0.26) * 0.06;
+        const shakeAmp = lt < 0.55 ? (1 - lt / 0.55) * 6 * k : 0;
+        const dx = Math.sin(lt * 47) * shakeAmp;
+        const dy = Math.cos(lt * 39) * shakeAmp * 0.6;
+        ctx.save();
+        ctx.translate(W / 2 + dx, cy + dy);
+        ctx.scale(pop, pop);
+        ctx.translate(-W / 2, -cy);
+        ctx.lineJoin = 'round';
+        lines.forEach((line, li) => {
+          let x = (W - layoutLineWidth(line, gap)) / 2;
+          const y = cy - ((lines.length - 1) * lineH) / 2 + li * lineH;
+          line.forEach((item) => {
+            const isActive = item.idx === active;
+            ctx.lineWidth = 10 * k;
+            ctx.strokeStyle = '#000000';
+            ctx.strokeText(item.word, x, y);
+            if (isActive) {
+              ctx.save();
+              ctx.translate(x + item.width / 2, y);
+              ctx.rotate(Math.sin(lt * 9) * 0.035);
+              ctx.scale(1.12, 1.12);
+              ctx.lineWidth = 10 * k;
+              ctx.strokeStyle = '#7F1D1D';
+              ctx.strokeText(item.word, -item.width / 2, 0);
+              ctx.fillStyle = accent;
+              ctx.fillText(item.word, -item.width / 2, 0);
+              ctx.restore();
+            } else {
+              ctx.fillStyle = '#ffffff';
+              ctx.fillText(item.word, x, y);
+            }
+            x += item.width + gap;
+          });
+        });
+        ctx.restore();
+        // 반짝이 6개
+        for (let i = 0; i < 6; i++) {
+          const ang = (Math.PI * 2 * i) / 6 + lt * 0.6;
+          const rad = Math.min(W, H) * (0.19 + (i % 3) * 0.035);
+          const sx = W / 2 + Math.cos(ang) * rad * 1.15;
+          const sy = cy + Math.sin(ang) * rad * 0.62;
+          const tw = 0.35 + 0.65 * Math.abs(Math.sin(lt * 5 + i * 1.3));
+          ctx.globalAlpha = tw;
+          layoutSparkle(ctx, sx, sy, (5 + (i % 3) * 2) * k, i % 2 ? '#FDE68A' : '#ffffff');
+          ctx.globalAlpha = 1;
+        }
+      } else if (layout === 'cinema') {
+        /* ⑤ 상하 레터박스 + 하단 얇고 세련된 자막 */
+        const barH = Math.round(H * 0.115);
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(0, 0, W, barH);
+        ctx.fillRect(0, H - barH, W, barH);
+        ctx.font = '500 ' + Math.round(10.5 * k) + 'px ' + fam;
+        ctx.fillStyle = 'rgba(248,250,252,0.66)';
+        if (title) layoutTracked(ctx, title.slice(0, 34), W / 2, barH / 2 + 1, 1.6 * k, 'center');
+        ctx.fillStyle = 'rgba(148,163,184,0.75)';
+        ctx.textAlign = 'left';
+        ctx.fillText(layoutCutIndex(info.index), 18 * k, barH / 2 + 1);
+        ctx.textAlign = 'right';
+        ctx.fillText('SHORTS', W - 18 * k, barH / 2 + 1);
+        ctx.fillStyle = withAlpha(accent, 0.55);
+        ctx.fillRect(W * 0.38, H - barH - 1.5 * k, W * 0.24, 1.5 * k);
+        if (words.length) {
+          const fontPx = 19 * k;
+          ctx.font = '500 ' + fontPx + 'px ' + fam;
+          const track = 1 * k;
+          const gap = Math.max(ctx.measureText(' ').width, fontPx * 0.3) + track * 2;
+          const lines = layoutMeasureLines(ctx, words, W - 80 * k, gap);
+          const lineH = 30 * k;
+          const baseY = H - barH - 42 * k - (lines.length - 1) * lineH;
+          ctx.globalAlpha = 0.5 + 0.5 * Math.min(1, (info.localTime || 0) / 0.22);
+          ctx.shadowColor = 'rgba(0,0,0,0.85)';
+          ctx.shadowBlur = 8 * k;
+          lines.forEach((line, li) => {
+            let x = (W - layoutLineWidth(line, gap)) / 2;
+            const y = baseY + li * lineH;
+            line.forEach((item) => {
+              const isActive = item.idx === active;
+              ctx.fillStyle = isActive ? accent : 'rgba(248,250,252,0.92)';
+              const chars = Array.from(item.word);
+              chars.forEach((ch) => {
+                ctx.fillText(ch, x, y);
+                x += ctx.measureText(ch).width + track;
+              });
+              x += gap - track;
+            });
+          });
+          ctx.shadowBlur = 0;
+          ctx.globalAlpha = 1;
+        }
+      } else if (layout === 'minimal') {
+        /* ⑥ 여백 중심 클린 자막 */
+        ctx.font = '800 ' + Math.round(10.5 * k) + 'px ' + fam;
+        ctx.fillStyle = 'rgba(226,232,240,0.6)';
+        ctx.fillText(layoutCutIndex(info.index), 30 * k, 36 * k);
+        if (words.length) {
+          const fontPx = 23 * k;
+          ctx.font = '700 ' + fontPx + 'px ' + fam;
+          const gap = Math.max(ctx.measureText(' ').width, fontPx * 0.28) + 4 * k;
+          const lines = layoutMeasureLines(ctx, words, W - 130 * k, gap);
+          const lineH = 34 * k;
+          const blockH = lines.length * lineH;
+          const centerY = Math.min(H - blockH / 2 - 60 * k, Math.max(blockH / 2 + 120 * k, H * yPct));
+          const topY = centerY - blockH / 2 - 18 * k;
+          ctx.fillStyle = accent;
+          ctx.fillRect(30 * k, topY, 24 * k, 2.5 * k);
+          lines.forEach((line, li) => {
+            let x = 30 * k;
+            const y = centerY - ((lines.length - 1) * lineH) / 2 + li * lineH;
+            line.forEach((item) => {
+              const isActive = item.idx === active;
+              ctx.fillStyle = isActive ? accent : 'rgba(248,250,252,0.94)';
+              ctx.fillText(item.word, x, y);
+              if (isActive) {
+                ctx.globalAlpha = 0.55;
+                ctx.fillRect(x, y + fontPx * 0.62, item.width, 2 * k);
+                ctx.globalAlpha = 1;
+              }
+              x += item.width + gap;
+            });
+          });
+        }
+      }
+
+      ctx.restore();
+    }
+
     function drawTopTitleBanner(ctx, W, H) {
       if (!document.getElementById('toggleTitleBanner').checked) return;
       const title = (state.topHook || state.ytMeta.title || state.storyArc.hook || '').replace(/#\S+/g, '').trim();
@@ -4818,15 +5393,26 @@ ${clipMetaLines.join('\n')}
 
       // 🎬 시네마 레터박스 (상하 검은 띠) — 타이틀·자막보다 먼저 깔아 글자가 띠 위에 놓인다
       const lbBox = document.getElementById('toggleLetterbox');
-      if (lbBox && lbBox.checked) {
+      if (lbBox && lbBox.checked && currentLayout() !== 'cinema') {
         const barH = Math.round(H * 0.09);
         ctx.fillStyle = '#000000';
         ctx.fillRect(0, 0, W, barH);
         ctx.fillRect(0, H - barH, W, barH);
       }
 
-      drawTopTitleBanner(ctx, W, H);
-      drawWordHighlightCaption(ctx, W, H, seg, localTime, progress);
+      // 🖼️ 화면 레이아웃 — 기본이면 기존 자막 엔진, 아니면 레이아웃 엔진이 틀+자막을 함께 그린다
+      if (currentLayout() === 'basic') {
+        drawTopTitleBanner(ctx, W, H);
+        drawWordHighlightCaption(ctx, W, H, seg, localTime, progress);
+      } else {
+        drawLayoutTemplate(ctx, W, H, {
+          seg,
+          localTime,
+          progress,
+          index: hit.index,
+          prevSeg: hit.index > 0 ? state.segments[hit.index - 1] : null,
+        });
+      }
       drawWatermark(ctx, W, H);
       drawSubscribeEndcard(ctx, W, H, timeSec);
       drawWaveform(ctx, W, H);
@@ -5734,6 +6320,48 @@ ${clipMetaLines.join('\n')}
       science: '우주·물리·생물 상식을 "이게 사실이었다고?" 하는 규모감으로 보여 준다. 비유 하나로 핵심을 잡아 준다.',
       health: '수면·식사·자세 같은 생활 루틴을 아침부터 밤까지 시간 순서로 알려 준다. 의학적 진단·치료 효과를 보장하지 않는다.',
     };
+    /* 🪝 오프닝 후킹 스타일 6종 — 선택한 공식이 idea_story 프롬프트에 그대로 들어간다 */
+    const IDEA_HOOK_LABEL = {
+      auto: 'AI 자동', question: '질문형', shock: '충격 반전형', number: '숫자 강조형',
+      empathy: '공감 썰형', warn: '경고형', secret: '비밀 공개형',
+    };
+    const IDEA_HOOK_BRIEF = {
+      question: '질문형 — "아직도 ~하세요?", "~라고 생각하세요?"처럼 시청자가 지금 하고 있는 행동을 콕 집어 묻는 의문문으로 연다.',
+      shock: '충격 반전형 — "99%가 모르는 ~", "사실 그거 틀렸습니다"처럼 상식이 뒤집히는 반전을 첫 문장에 던진다.',
+      number: '숫자 강조형 — "딱 3가지", "단 10초면"처럼 구체적인 숫자를 앞세워 부담을 낮추고 기대를 만든다.',
+      empathy: '공감 썰형 — "솔직히 다들 이렇잖아요", "저도 그랬어요"처럼 누구나 겪는 상황을 대신 말해 주며 시작한다.',
+      warn: '경고형 — "절대 ~하지 마세요", "이거 모르고 하면 손해"처럼 손실 회피를 자극하는 경고로 연다. 과장 협박은 쓰지 않는다.',
+      secret: '비밀 공개형 — "업계 사람만 아는 ~", "아무도 안 알려 주는 ~"처럼 숨겨진 정보를 폭로하듯 연다.',
+    };
+    const IDEA_HOOK_FIRST = {
+      question: '{주제} — 아직도 이렇게 하고 계셨어요?',
+      shock: '99%가 모르는 {주제}의 진실',
+      number: '{주제}, 딱 3가지만 기억하세요',
+      empathy: '솔직히 {주제}, 다들 이렇잖아요?',
+      warn: '{주제}, 이거 모르고 하면 손해입니다',
+      secret: '업계 사람만 아는 {주제} 이야기',
+    };
+
+    function ideaHookKey() {
+      const v = (state.idea && state.idea.hookStyle) || 'auto';
+      return IDEA_HOOK_BRIEF[v] ? v : 'auto';
+    }
+
+    function syncIdeaHookChips() {
+      const cur = ideaHookKey();
+      document.querySelectorAll('#ideaHookChips [data-hook]').forEach((b) => {
+        b.classList.toggle('is-active', b.getAttribute('data-hook') === cur);
+      });
+      const badge = document.getElementById('ideaHookPick');
+      if (badge) badge.textContent = IDEA_HOOK_LABEL[cur] || 'AI 자동';
+      const note = document.getElementById('ideaHookNote');
+      if (note) {
+        note.textContent = cur === 'auto'
+          ? 'AI가 장르에 맞춰 고릅니다. 하나를 고르면 그 공식이 대본 생성 프롬프트에 들어가 1번 컷이 그 톤으로 시작합니다.'
+          : IDEA_HOOK_BRIEF[cur];
+      }
+    }
+
     const GENRE_PRESETS = {
       psychology: { style: 'webtoon', particle: 'dust', ambience: 'cafe', bgm: 'chill' },
       story: { style: 'anime', particle: 'grain', ambience: 'cafe', bgm: 'chill' },
@@ -5865,6 +6493,10 @@ ${clipMetaLines.join('\n')}
       const o = opts || {};
       const lines = ['[작성 지침 — 아래는 내용이 아니라 글쓰기 지시입니다]'];
       lines.push('장르: ' + (IDEA_GENRE_LABEL[genreKey] || genreKey) + ' — ' + (IDEA_GENRE_BRIEF[genreKey] || ''));
+      if (o.hook && IDEA_HOOK_BRIEF[o.hook]) {
+        lines.push('오프닝 후킹(0~3초, 1번 컷): ' + IDEA_HOOK_BRIEF[o.hook]);
+        lines.push('규칙: 1번 컷의 dubbing 첫 문장과 subtitle 모두 위 후킹 공식을 따른다. 1번 컷 자막은 14자 이내로 짧게, 화면에 바로 뜨는 한 줄. 1번 컷 길이는 3초 안팎. 2번 컷부터는 본론으로 자연스럽게 이어진다. 예: "' + (IDEA_HOOK_FIRST[o.hook] || '').replace('{주제}', '[주제]') + '"');
+      }
       if (o.antiAi) {
         lines.push('말투: AI 티 나는 표현(결론적으로, 다음과 같습니다, "~라는 사실 알고 계셨나요", "여러분" 남발)을 쓰지 말고, 사람이 옆에서 말하듯 자연스러운 구어체로 쓴다.');
       }
@@ -6120,7 +6752,9 @@ ${clipMetaLines.join('\n')}
       const bgm = document.getElementById('ideaBgmSelect');
       const particle = document.getElementById('ideaParticleSelect');
       const engine = document.getElementById('ideaEngineSelect');
+      const layout = document.getElementById('ideaLayoutSelect');
       if (capStyle) setSel('captionStyleSelect', capStyle.value);
+      if (layout) setSel('layoutSelect', layout.value);
       if (capY) setSel('captionYSlider', capY.value);
       if (bgm) setSel('bgmMoodSelect', bgm.value);
       if (particle) state.idea.particle = particle.value;
@@ -6130,10 +6764,12 @@ ${clipMetaLines.join('\n')}
       if (at) state.idea.autoTrim = at.checked;
       if (ks) state.idea.keywordSfx = ks.checked;
       syncCaptionYValue();
+      syncLayoutBadge();
     }
 
     function pullSharedToIdea() {
       setSel('ideaCaptionStyle', valOf('captionStyleSelect'));
+      setSel('ideaLayoutSelect', valOf('layoutSelect') || 'basic');
       const capY = document.getElementById('ideaCaptionY');
       if (capY) {
         capY.value = valOf('captionYSlider') || '75';
@@ -6256,7 +6892,7 @@ ${clipMetaLines.join('\n')}
       const antiAi = !!(document.getElementById('ideaAntiAi') || {}).checked;
       const toneSampleEl = document.getElementById('ideaToneSample');
       const toneSample = toneSampleEl ? (toneSampleEl.value || '').trim().slice(0, 220) : '';
-      const brief = ideaToneBrief(genreKey, { antiAi, toneSample });
+      const brief = ideaToneBrief(genreKey, { antiAi, toneSample, hook: ideaHookKey() });
       try {
         const json = await ideaApi('idea_story', {
           idea: brief ? (idea + '\n\n' + brief) : idea,
@@ -6272,7 +6908,7 @@ ${clipMetaLines.join('\n')}
         });
         if (!json.ok) {
           // AI 실패 — 기본 4컷 템플릿으로도 화면이 비지 않게 한다(정직하게 알린다)
-          const fb = ideaFallbackStory(idea || state.idea.sourceTitle, !!document.getElementById('ideaDialogueToggle').checked);
+          const fb = ideaFallbackStory(idea || state.idea.sourceTitle, !!document.getElementById('ideaDialogueToggle').checked, ideaHookKey());
           applyIdeaStory(fb);
           const why = apiFailureMessage(json, 'AI가 응답하지 않았습니다.');
           ideaSetStatus(why + ' → 기본 4컷 템플릿으로 만들었습니다.', 'error');
@@ -6281,7 +6917,10 @@ ${clipMetaLines.join('\n')}
         }
         if (antiAi) applyAntiAiToStory(json.story);
         applyIdeaStory(json.story);
-        ideaSetStatus(json.story.scenes.length + '컷 스토리보드를 만들었습니다. 이제 [2. 그림 생성]을 누르세요.', 'ok');
+        const hookKey = ideaHookKey();
+        ideaSetStatus(json.story.scenes.length + '컷 스토리보드를 만들었습니다.'
+          + (hookKey === 'auto' ? '' : ' (1번 컷 후킹: ' + IDEA_HOOK_LABEL[hookKey] + ')')
+          + ' 이제 [2. 그림 생성]을 누르세요.', 'ok');
         showToast(json.story.scenes.length + '컷 스토리보드 완성 — 2번 그림 생성을 눌러 주세요.', 'success');
       } catch (err) {
         console.error(err);
@@ -6296,7 +6935,7 @@ ${clipMetaLines.join('\n')}
     }
 
     /* AI 가 응답하지 않을 때(한도·장애) — 아이디어만으로 쓰는 기본 4컷 템플릿 */
-    function ideaFallbackStory(idea, dialogue) {
+    function ideaFallbackStory(idea, dialogue, hookKey) {
       const seed = String(idea || '오늘의 이야기').trim();
       const head = seed.length > 26 ? seed.slice(0, 26) + '…' : seed;
       const lines = dialogue
@@ -6312,6 +6951,12 @@ ${clipMetaLines.join('\n')}
             ['A', '관점만 살짝 바꿔도 결과가 완전히 달라집니다.', '관점 하나로 반전'],
             ['A', '저장해 두시고 오늘 바로 한 번 적용해 보세요.', '저장하고 바로 적용'],
           ];
+      // 🪝 고른 후킹 공식을 기본 템플릿 1번 컷에도 반영 (AI 실패 시에도 톤 유지)
+      if (IDEA_HOOK_BRIEF[hookKey]) {
+        const full = String(IDEA_HOOK_FIRST[hookKey] || '').replace('{주제}', head);
+        const short = full.length > 14 ? full.slice(0, 13) + '…' : full;
+        lines[0] = [lines[0][0], full, short];
+      }
       const palettes = [['#1e1b4b', '#4338ca'], ['#3b0764', '#9333ea'], ['#0f172a', '#0284c7'], ['#7c2d12', '#f97316']];
       const icons = ['🔥', '🔍', '⚡', '✨'];
       const motions = ['zoom_in', 'pan_lr', 'zoom_out', 'shake'];
@@ -7421,6 +8066,8 @@ ${clipMetaLines.join('\n')}
         engine: state.idea.engine,
         particle: state.idea.particle,
         captionStyle: valOf('ideaCaptionStyle'),
+        layout: valOf('ideaLayoutSelect'),
+        hookStyle: ideaHookKey(),
         captionY: valOf('ideaCaptionY'),
         bgm: valOf('ideaBgmSelect'),
         accent: brandAccentColor(),
@@ -7454,6 +8101,9 @@ ${clipMetaLines.join('\n')}
       if (cfg.engine) state.idea.engine = cfg.engine;
       if (cfg.particle) state.idea.particle = cfg.particle;
       setSel('ideaCaptionStyle', cfg.captionStyle);
+      setSel('ideaLayoutSelect', cfg.layout || 'basic');
+      if (cfg.hookStyle) state.idea.hookStyle = IDEA_HOOK_BRIEF[cfg.hookStyle] ? cfg.hookStyle : 'auto';
+      syncIdeaHookChips();
       const capY = document.getElementById('ideaCaptionY');
       if (capY && cfg.captionY) { capY.value = cfg.captionY; const o = document.getElementById('ideaCaptionYVal'); if (o) o.textContent = cfg.captionY + '%'; }
       setSel('ideaBgmSelect', cfg.bgm);
@@ -7520,6 +8170,7 @@ ${clipMetaLines.join('\n')}
         font: state.settings.brandFont || 'sans',
         artStyle: valOf('ideaArtStyleSelect'),
         captionStyle: valOf('ideaCaptionStyle'),
+        layout: valOf('ideaLayoutSelect'),
         captionY: Number(valOf('ideaCaptionY')) || 75,
         bgm: valOf('ideaBgmSelect'),
         particle: valOf('ideaParticleSelect') || 'none',
@@ -7566,6 +8217,7 @@ ${clipMetaLines.join('\n')}
       if (!kit) return;
       setSel('ideaArtStyleSelect', kit.artStyle);
       setSel('ideaCaptionStyle', kit.captionStyle);
+      if (kit.layout) setSel('ideaLayoutSelect', kit.layout);
       setSel('ideaBgmSelect', kit.bgm);
       setSel('ideaParticleSelect', kit.particle || 'none');
       setSel('ideaEngineSelect', kit.engine || state.idea.engine || 'pollinations');
@@ -8365,6 +9017,7 @@ ${clipMetaLines.join('\n')}
       return {
         tone: valOf('toneSelect'),
         captionStyle: valOf('captionStyleSelect'),
+        layout: valOf('layoutSelect'),
         lut: valOf('lutSelect'),
         transition: valOf('transitionSelect'),
         bgmMood: valOf('bgmMoodSelect'),
@@ -8390,6 +9043,7 @@ ${clipMetaLines.join('\n')}
       const setIf = (id, v) => { const el = document.getElementById(id); if (el && v != null) el.value = v; };
       if (p.tone) setIf('toneSelect', p.tone);
       if (p.captionStyle) setIf('captionStyleSelect', p.captionStyle);
+      if (p.layout) setIf('layoutSelect', p.layout);
       if (p.lut) setIf('lutSelect', p.lut);
       if (p.transition) setIf('transitionSelect', p.transition);
       if (p.bgmMood && p.bgmMood !== 'custom') setIf('bgmMoodSelect', p.bgmMood);
@@ -8408,10 +9062,12 @@ ${clipMetaLines.join('\n')}
       if (p.brandFont) { state.settings.brandFont = p.brandFont; loadBrandFont(p.brandFont); }
       saveSettings();
       syncCaptionYValue();
+      syncLayoutBadge();
+      setSel('ideaLayoutSelect', valOf('layoutSelect'));
       syncBrandUi();
       renderPreviewFrame(state.currentTime);
       saveProjectAutosave();
-      showToast(`🏷️ '${name}' 프리셋을 불러왔습니다. (자막·색감·성우·볼륨·워터마크)`, 'success');
+      showToast(`🏷️ '${name}' 프리셋을 불러왔습니다. (자막·레이아웃·색감·성우·볼륨·워터마크)`, 'success');
     }
 
     function savePresetFromUI() {
@@ -8824,17 +9480,21 @@ ${clipMetaLines.join('\n')}
         document.getElementById('duckingStatusText').textContent = e.target.checked ? 'BGM 더킹 활성' : 'BGM 더킹 꺼짐';
       });
 
-      ['captionStyleSelect', 'lutSelect', 'transitionSelect', 'toggleKenBurns', 'toggleTitleBanner', 'captionYSlider', 'captionBgSelect'].forEach((id) => {
+      ['captionStyleSelect', 'layoutSelect', 'lutSelect', 'transitionSelect', 'toggleKenBurns', 'toggleTitleBanner', 'captionYSlider', 'captionBgSelect'].forEach((id) => {
         document.getElementById(id).addEventListener('input', () => {
           if (id === 'captionYSlider') syncCaptionYValue();
+          if (id === 'layoutSelect') { syncLayoutBadge(); setSel('ideaLayoutSelect', valOf('layoutSelect')); }
           renderPreviewFrame(state.currentTime);
         });
         document.getElementById(id).addEventListener('change', () => {
           if (id === 'captionYSlider') syncCaptionYValue();
+          if (id === 'layoutSelect') { syncLayoutBadge(); setSel('ideaLayoutSelect', valOf('layoutSelect')); }
           renderPreviewFrame(state.currentTime);
+          saveProjectAutosave();
         });
       });
       syncCaptionYValue();
+      syncLayoutBadge();
 
       // 🩹 원본 자막 가리기 (전체 적용) — 미리보기에 즉시 반영
       document.querySelectorAll('[data-mask-btn]').forEach((btn) => {
@@ -9061,13 +9721,40 @@ ${clipMetaLines.join('\n')}
       });
       ideaOn('ideaHashtagInput', 'change', () => saveProjectAutosave());
 
-      ['ideaCaptionStyle', 'ideaBgmSelect', 'ideaEngineSelect', 'ideaParticleSelect'].forEach((id) => {
+      ['ideaCaptionStyle', 'ideaBgmSelect', 'ideaEngineSelect', 'ideaParticleSelect', 'ideaLayoutSelect'].forEach((id) => {
         ideaOn(id, 'change', () => {
           pushIdeaToShared();
           renderPreviewFrame(state.currentTime);
           saveProjectAutosave();
         });
       });
+
+      // 🪝 오프닝 후킹 칩 — 선택은 대본 생성 프롬프트에 반영된다(생성 전에 고르는 값)
+      document.querySelectorAll('#ideaHookChips [data-hook]').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const key = chip.getAttribute('data-hook');
+          state.idea.hookStyle = IDEA_HOOK_BRIEF[key] ? key : 'auto';
+          syncIdeaHookChips();
+          saveProjectAutosave();
+          showToast(key === 'auto'
+            ? '🪝 후킹 스타일: AI가 장르에 맞춰 고릅니다.'
+            : '🪝 후킹 스타일: ' + IDEA_HOOK_LABEL[key] + ' — 다음 [1. 스토리보드] 생성 때 1번 컷에 적용됩니다.', 'info');
+        });
+      });
+      const hookPreview = document.getElementById('ideaHookPreview');
+      if (hookPreview) {
+        hookPreview.addEventListener('click', () => {
+          const key = ideaHookKey();
+          if (key === 'auto') {
+            showToast('AI 자동 — 장르에 맞는 후킹을 AI가 고릅니다. 6종 중 하나를 누르면 공식을 확인할 수 있어요.', 'info');
+            return;
+          }
+          document.getElementById('ideaHookNote').textContent =
+            '프롬프트 주입 문장 → "오프닝 후킹(0~3초, 1번 컷): ' + IDEA_HOOK_BRIEF[key] + '" 예: "'
+            + String(IDEA_HOOK_FIRST[key] || '').replace('{주제}', '[주제]') + '"';
+        });
+      }
+      syncIdeaHookChips();
       const ideaCapY = document.getElementById('ideaCaptionY');
       if (ideaCapY) {
         ideaCapY.addEventListener('input', () => {
