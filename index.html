@@ -424,6 +424,9 @@ details.se-fold>summary{position:relative;z-index:2}
 .yt-card img{width:84px;height:47px;flex:0 0 auto;object-fit:cover;border-radius:6px;background:#0f172a}
 .yt-card .yt-ttl{font-size:10.5px;font-weight:700;color:#e2e8f0;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .yt-card .yt-meta{font-size:9px;color:#94a3b8}
+.yt-card .yt-badge{display:inline-block;margin-right:4px;padding:0 4px;border-radius:4px;font-size:8.5px;font-weight:700;line-height:14px;vertical-align:1px}
+.yt-card .yt-badge.shorts{background:rgba(244,63,94,.18);color:#fda4af;border:1px solid rgba(244,63,94,.35)}
+.yt-card .yt-badge.video{background:rgba(59,130,246,.16);color:#93c5fd;border:1px solid rgba(59,130,246,.35)}
 .yt-card .yt-act{font-size:9.5px;font-weight:700;color:#0ea5e9}
 html.light .voice-pick{background:#fff;border-color:#cbd5e1}
 html.light .voice-pick .vn{color:#0f172a}
@@ -767,6 +770,12 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
             유튜브 유사 스토리 검색
           </h2>
           <span id="ytSearchBadge" class="text-[9.5px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">3~5개</span>
+        </div>
+
+        <div id="ytTypeChips" class="grid grid-cols-3 gap-1">
+          <button type="button" data-yt-type="all" class="py-1 rounded-lg text-[10.5px] font-semibold border transition bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700">전체</button>
+          <button type="button" data-yt-type="video" class="py-1 rounded-lg text-[10.5px] font-semibold border transition bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700">🎬 일반 영상</button>
+          <button type="button" data-yt-type="shorts" class="py-1 rounded-lg text-[10.5px] font-semibold border transition bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700">📱 쇼츠</button>
         </div>
 
         <div class="flex items-center gap-1.5">
@@ -1312,6 +1321,57 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
           </div>
         </div>
 
+        <!-- 🎛️ 프리뷰 바로 아래 — 화면 맞춤(9:16 꽉 채우기 / 전체 보기) + 현재 컷 좌우 위치(panX) -->
+        <div id="previewFitPanCard" class="w-full mt-2 rounded-xl border border-slate-800 bg-slate-900/70 p-2 space-y-1.5">
+          <div id="fitModeCard" class="grid grid-cols-2 gap-1.5">
+            <button type="button" id="fitModeCoverBtn" data-fit-mode-btn="cover" class="py-1.5 rounded-lg text-[10.5px] font-semibold border transition bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700" title="가로 영상을 9:16에 꽉 차게 크롭합니다. 이 컷의 좌우 위치(panX)를 쓸 수 있습니다.">9:16 꽉 채우기</button>
+            <button type="button" id="fitModeContainBtn" data-fit-mode-btn="contain_blur" class="py-1.5 rounded-lg text-[10.5px] font-semibold border transition bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700" title="원본 비율 그대로 넣고 남는 위·아래를 같은 영상의 블러 배경으로 채웁니다(좌우 잘림 없음).">🖼️ 전체 보기</button>
+            <input id="toggleFitMode" type="checkbox" class="hidden" tabindex="-1" aria-hidden="true" />
+          </div>
+          <div id="fitModeHint" class="text-[9px] leading-snug text-slate-500 px-0.5">9:16을 꽉 채우는 크롭 — 좌우 위치를 쓸 수 있습니다.</div>
+
+          <div class="rounded-lg bg-slate-950/70 border border-slate-800 px-2 py-1.5 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] text-slate-400">↔️ 화면 좌우 위치 <span class="text-[9px] text-slate-500">(현재 컷)</span></span>
+              <span id="previewPanCutLabel" class="text-[10px] font-mono text-blue-300">컷 없음</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1">
+              <button type="button" data-preview-pan="-1" class="px-1 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-[10px] text-slate-300 transition" title="이 컷을 맨 왼쪽 기준으로 잡습니다">⬅️ 왼쪽</button>
+              <button type="button" data-preview-pan="0" class="px-1 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-[10px] text-slate-300 transition" title="가운데로 되돌립니다">⏺️ 가운데</button>
+              <button type="button" data-preview-pan="1" class="px-1 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-[10px] text-slate-300 transition" title="이 컷을 맨 오른쪽 기준으로 잡습니다">➡️ 오른쪽</button>
+            </div>
+            <input id="previewPanSlider" type="range" min="-100" max="100" step="1" value="0" disabled class="se-range w-full mt-1" title="왼쪽 끝(-100%) ~ 오른쪽 끝(+100%) 미세 조절" />
+            <div class="flex justify-between text-[9px] text-slate-500 mt-0.5"><span>← -100%</span><span>가운데</span><span>+100% →</span></div>
+            <div id="previewPanNote" class="hidden text-[9.5px] leading-snug text-amber-300/85">🖼️ 전체 보기 중 — 원본이 다 보여 좌우가 잘리지 않습니다. 좌우 위치를 잡으면 <b>9:16 꽉 채우기</b>로 바꿔 적용합니다.</div>
+          </div>
+
+          <!-- 🖼️ 전체 보기 전용 — ↕️ 위아래 위치 · 🔍 영상 크기(블러 두께) -->
+          <div id="containFitControls" class="hidden rounded-lg bg-slate-950/70 border border-slate-800 px-2 py-1.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] text-slate-400">↕️ 위아래 위치</span>
+              <span id="containYVal" class="text-[10px] font-mono text-blue-300">가운데</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1">
+              <button type="button" data-contain-y="-40" class="px-1 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-[10px] text-slate-300 transition" title="영상을 위로 올립니다(위쪽 블러 여백이 넓어짐)">⬆️ 위</button>
+              <button type="button" data-contain-y="0" class="px-1 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-[10px] text-slate-300 transition" title="가운데로 되돌립니다">⏺️ 가운데</button>
+              <button type="button" data-contain-y="40" class="px-1 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-[10px] text-slate-300 transition" title="영상을 아래로 내립니다(아래쪽 블러 여백이 넓어짐)">⬇️ 아래</button>
+            </div>
+            <input id="containYSlider" type="range" min="-40" max="40" step="1" value="0" class="se-range w-full mt-1" title="위 -40% ~ 가운데 0% ~ 아래 +40%" />
+            <div class="flex justify-between text-[9px] text-slate-500 mt-0.5"><span>위 -40%</span><span>가운데</span><span>아래 +40%</span></div>
+
+            <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-800/70">
+              <span class="text-[10px] text-slate-400">🔍 영상 크기 <span class="text-[9px] text-slate-500">(크면 블러 얇아짐)</span></span>
+              <span id="containScaleVal" class="text-[10px] font-mono text-blue-300">100%</span>
+            </div>
+            <input id="containScaleSlider" type="range" min="75" max="135" step="1" value="100" class="se-range w-full mt-1" title="75%(작게·블러 두껍게) ~ 100%(원본 맞춤) ~ 135%(크게·블러 얇게)" />
+            <div class="flex items-center justify-between text-[9px] text-slate-500 mt-0.5">
+              <span>75% 두껍게</span>
+              <button id="containFitReset" type="button" class="text-[9.5px] font-semibold text-slate-300 hover:text-white px-1.5 py-0.5 rounded border border-slate-700 bg-slate-800" title="위치 가운데 · 크기 100%로 되돌립니다">↺ 초기화</button>
+              <span>135% 얇게</span>
+            </div>
+          </div>
+        </div>
+
         <!-- Playback Controls -->
         <div class="w-full mt-3 space-y-2">
           <input id="timelineScrubber" type="range" min="0" max="100" step="0.1" value="0" class="w-full accent-blue-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg" />
@@ -1366,13 +1426,6 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
             <label class="flex items-center justify-center gap-1 text-[10.5px] text-slate-300 cursor-pointer bg-slate-800/80 px-1.5 py-1 rounded-lg border border-slate-700" title="핸드헬드 캠처럼 미세하게 흔들리는 손맛">
               <input id="toggleHandheld" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-blue-500" />
               <span>핸드헬드</span>
-            </label>
-          </div>
-          <!-- 🖼️ 전체 보기(블러 배경) — 가로 영상을 9:16에 잘리지 않게 넣고 위아래를 블러로 채운다 -->
-          <div class="grid grid-cols-1 gap-1.5">
-            <label id="fitModeCard" class="flex items-center justify-center gap-1.5 text-[11px] text-slate-300 cursor-pointer bg-slate-800/80 px-1.5 py-1.5 rounded-lg border border-slate-700 transition" title="가로 영상(16:9 등)을 9:16 캔버스에 좌우 잘림 없이 원본 비율 그대로 넣고, 남는 위·아래를 같은 영상의 블러 배경으로 채웁니다 (프리뷰·녹화 공통). 끄면 9:16을 꽉 채우는 크롭(cover)으로 돌아갑니다.">
-              <input id="toggleFitMode" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-blue-500" />
-              <span>🖼️ 전체 보기(블러 배경)</span>
             </label>
           </div>
         </div>
@@ -2237,6 +2290,8 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
         cutShake: false,         // 컷 진입 임팩트 셰이크
         handheld: false,         // 핸드헬드 미세 흔들림
         fitMode: 'cover',        // ‘cover’ = 9:16 꽉 채우기(기본) · ‘contain_blur’ = 전체 보기(블러 배경)
+        containScale: 100,       // 🖼️ 전체 보기 전용 — 영상 크기/블러 두께 (75~135%, 100=원본 가로 맞춤)
+        containY: 0,             // 🖼️ 전체 보기 전용 — 위아래 위치 (-40~+40%, +면 아래로)
         waveform: false,         // 실시간 음파 파형
         beatPulse: false,        // BGM 비트 펄스
         endcard: true,           // 마지막 1.5초 구독 엔드카드
@@ -2573,6 +2628,8 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
             watermarkPos: state.settings.watermarkPos || 'br',
             endFade: state.settings.endFade !== false,
             fitMode: state.settings.fitMode === 'contain_blur' ? 'contain_blur' : 'cover',
+            containScale: containScaleValue(),
+            containY: containYValue(),
           },
         };
         localStorage.setItem('shorts_ai_studio_autosave_v2', JSON.stringify(payload));
@@ -2627,6 +2684,8 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
           if (parsed.styles.watermarkPos) state.settings.watermarkPos = parsed.styles.watermarkPos;
           if (parsed.styles.endFade != null) state.settings.endFade = parsed.styles.endFade !== false;
           if (parsed.styles.fitMode) state.settings.fitMode = parsed.styles.fitMode === 'contain_blur' ? 'contain_blur' : 'cover';
+          if (parsed.styles.containScale != null) state.settings.containScale = Math.max(75, Math.min(135, Number(parsed.styles.containScale) || 100));
+          if (parsed.styles.containY != null) state.settings.containY = Math.max(-40, Math.min(40, Number(parsed.styles.containY) || 0));
           syncSettingsUI();
         }
         if (parsed.idea && (allIdea || parsed.mode === 'idea')) applyIdeaCfg(parsed.idea);
@@ -4775,6 +4834,24 @@ ${clipMetaLines.join('\n')}
       return (window.SHORTS_API_BASE || '') + '/api/youtube-search';
     }
 
+    /* 🔎 검색 종류 — 전체(all) / 🎬 일반 영상(video) / 📱 쇼츠(shorts) — 서버에 type 으로 넘긴다 */
+    let ytSearchType = 'all';
+    const YT_TYPE_LABEL = { all: '전체', video: '일반 영상', shorts: '쇼츠' };
+    function ytSetSearchType(t) {
+      ytSearchType = (t === 'video' || t === 'shorts') ? t : 'all';
+      document.querySelectorAll('[data-yt-type]').forEach((b) => {
+        const on = b.getAttribute('data-yt-type') === ytSearchType;
+        b.classList.toggle('bg-rose-600/25', on);
+        b.classList.toggle('text-rose-100', on);
+        b.classList.toggle('border-rose-500/50', on);
+        b.classList.toggle('bg-slate-900', !on);
+        b.classList.toggle('text-slate-300', !on);
+        b.classList.toggle('border-slate-700', !on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      return ytSearchType;
+    }
+
     function ytNum(v) {
       const n = Number(String(v == null ? '' : v).toString().replace(/[^0-9.]/g, ''));
       if (!isFinite(n) || n <= 0) return '';
@@ -4805,12 +4882,15 @@ ${clipMetaLines.join('\n')}
         );
         const url = (v && (v.url || v.link || v.watchUrl)) ||
           (vid ? 'https://www.youtube.com/watch?' + new URLSearchParams({ v: vid }).toString() : '');
+        const dur = ytDur(v && (v.durationText || v.duration || v.lengthText || v.length));
+        const isShorts = !!(v && v.isShorts) || /\/shorts\//i.test(String(url || '')) || String(dur) === 'Shorts';
         return {
           videoId: vid,
           url: String(url || ''),
           title: String((v && (v.title || v.name || v.headline)) || '').trim(),
           channel: String((v && (v.channel || v.channelTitle || v.author || v.uploader)) || '').trim(),
-          duration: ytDur(v && (v.durationText || v.duration || v.lengthText || v.length)),
+          duration: dur,
+          isShorts,
           views: (v && v.viewCountText) ? String(v.viewCountText)
             : ytNum(v && (v.views != null ? v.views : (v.viewCount != null ? v.viewCount : v.view_count))),
           published: String((v && (v.publishedText || v.published || v.publishedAt)) || '').trim(),
@@ -4871,7 +4951,9 @@ ${clipMetaLines.join('\n')}
         '<div class="yt-card" data-yt-idx="' + i + '">' +
           (v.thumb ? '<img src="' + v.thumb + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'">' : '') +
           '<div class="min-w-0 flex-1">' +
-            '<div class="yt-ttl">' + esc(v.title) + '</div>' +
+            '<div class="yt-ttl">' +
+              '<span class="yt-badge ' + (v.isShorts ? 'shorts">📱 쇼츠' : 'video">🎬 일반') + '</span>' +
+              esc(v.title) + '</div>' +
             '<div class="yt-meta">' + esc(v.channel || '채널 정보 없음') +
               (v.duration ? ' · ' + esc(v.duration) : '') +
               (v.views ? ' · ' + esc(v.views) : '') +
@@ -4916,9 +4998,9 @@ ${clipMetaLines.join('\n')}
       const orig = btn ? btn.textContent : '';
       if (btn) { btn.disabled = true; btn.textContent = '검색 중…'; }
       const note = document.getElementById('ytSearchNote');
-      if (note) { note.classList.remove('hidden'); note.textContent = '유튜브에서 “‘' + q + '”를 검색하는 중…'; }
+      if (note) { note.classList.remove('hidden'); note.textContent = '유튜브에서 “‘' + q + '”를 ' + YT_TYPE_LABEL[ytSearchType] + '에서 검색하는 중…'; }
       try {
-        const url = ytSearchEndpoint() + '?' + new URLSearchParams({ q: q, limit: '5' }).toString();
+        const url = ytSearchEndpoint() + '?' + new URLSearchParams({ q: q, limit: '5', type: ytSearchType }).toString();
         const res = await fetch(url, { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const j = await res.json();
@@ -5660,9 +5742,67 @@ ${clipMetaLines.join('\n')}
       ctx.drawImage(el, sx, sy, sw, sh, -W / 2 + (panX || 0), -H / 2 + (panY || 0), W, H);
     }
 
+    /* 🖼️ 전체 보기 전용 — 영상 크기(블러 두께) · 위아래 위치 */
+    function containScaleValue() {
+      const v = Number(state.settings.containScale);
+      return isFinite(v) && v > 0 ? Math.max(75, Math.min(135, v)) : 100;
+    }
+
+    function containYValue() {
+      const v = Number(state.settings.containY);
+      return isFinite(v) ? Math.max(-40, Math.min(40, v)) : 0;
+    }
+
+    function containYLabel() {
+      const v = Math.round(containYValue());
+      if (v === 0) return '가운데';
+      return v < 0 ? '위 ' + v + '%' : '아래 +' + v + '%';
+    }
+
+    /* 전체 보기 위치·크기를 한 곳에서 바꾼다 — 프리뷰·녹화·FFmpeg 가 같은 값을 본다 */
+    function setContainFit(patch, opts) {
+      const o = opts || {};
+      if (patch && patch.scale != null) {
+        state.settings.containScale = Math.max(75, Math.min(135, Math.round(Number(patch.scale) || 100)));
+      }
+      if (patch && patch.y != null) {
+        state.settings.containY = Math.max(-40, Math.min(40, Math.round(Number(patch.y) || 0)));
+      }
+      paintContainFitUI();
+      if (!o.skipSave) saveSettings();
+      if (!o.skipRender) renderPreviewFrame(state.currentTime);
+    }
+
+    /* 🖼️ 전체 보기 전용 컨트롤(위아래 위치·크기)을 현재 값으로 다시 칠한다 */
+    function paintContainFitUI() {
+      const onMode = state.settings.fitMode === 'contain_blur';
+      const box = document.getElementById('containFitControls');
+      if (box) box.classList.toggle('hidden', !onMode);
+      const s = Math.round(containScaleValue());
+      const y = Math.round(containYValue());
+      const ys = document.getElementById('containYSlider');
+      if (ys && Number(ys.value) !== y) ys.value = String(y);
+      const yv = document.getElementById('containYVal');
+      if (yv) yv.textContent = containYLabel();
+      const ss = document.getElementById('containScaleSlider');
+      if (ss && Number(ss.value) !== s) ss.value = String(s);
+      const sv = document.getElementById('containScaleVal');
+      if (sv) sv.textContent = s + '%';
+      document.querySelectorAll('[data-contain-y]').forEach((b) => {
+        const on = Math.abs(Number(b.getAttribute('data-contain-y')) - y) < 1;
+        b.classList.toggle('ring-1', on);
+        b.classList.toggle('ring-blue-400', on);
+        b.classList.toggle('text-blue-200', on);
+        b.classList.toggle('border-blue-500/60', on);
+        b.classList.toggle('bg-blue-500/15', on);
+      });
+    }
+
     /* 🖼️ 전체 보기(블러 배경) — 원본 비율 그대로(contain) + 남는 위·아래를 같은 미디어의 블러로 채운다.
        · 배경: 같은 프레임을 9:16에 cover로 꽉 채우고 blur + 어둡게(가장자리 테두리 방지용 1.16배 확대)
-       · 전경: Math.min(W/srcW, H/srcH) 로 비율 유지 → 기본 상태(줌 1.0)에서 좌우가 1px도 잘리지 않는다 */
+       · 전경: Math.min(W/srcW, H/srcH) 로 비율 유지(좌우가 1px도 잘리지 않음)
+         · containScale(75~135%) 만큼 곱해서 크기를 키우거나 줄인다 — 키우면 위아래 블러 띠이 읽어진다
+         · containY(-40~+40%) 만큼 캔버스 높이 대비 위아래로 옮긴다 */
     function drawContainBlurFrame(ctx, el, vw, vh, seg, W, H, zoom, panX, panY, filterParts) {
       const sW = Math.max(1, Number(vw) || 1080);
       const sH = Math.max(1, Number(vh) || 1920);
@@ -5682,11 +5822,12 @@ ${clipMetaLines.join('\n')}
       /* ② 전경 레이어 — 원본 비율 유지, 중앙 배치
          · 전체 보기에서는 원본이 1px도 잘리면 안 되므로 컷별 좌우 위치(panX)는 적용하지 않고 항상 중앙에 둔다
            (좌우 위치는 9:16 꽉 채우기(cover)에서 쓰는 값 — 카드에 안내 문구를 띄운다) */
-      const fit = Math.min(W / sW, H / sH);
+      const fit = Math.min(W / sW, H / sH) * (containScaleValue() / 100);
       const fw = sW * fit;
       const fh = sH * fit;
+      const offsetY = H * (containYValue() / 100);
       ctx.save();
-      ctx.translate(W / 2, H / 2);
+      ctx.translate(W / 2, H / 2 + offsetY);
       if (zoom && zoom !== 1) ctx.scale(zoom, zoom);
       ctx.drawImage(el, -fw / 2 + (panX || 0), -fh / 2 + (panY || 0), fw, fh);
       ctx.restore();
@@ -5705,20 +5846,105 @@ ${clipMetaLines.join('\n')}
       return next;
     }
 
-    /* 켜져 있을 때만 파란 테두리로 눈에 띄게 */
+    /* 화면 맞춤 모드 — 프리뷰 바로 아래 두 버튼(9:16 꽉 채우기 / 🖼️ 전체 보기)을 칠한다 */
     function paintFitModeCard() {
       const onMode = state.settings.fitMode === 'contain_blur';
       /* 모드를 바꾸면 컷 카드의 안내 문구도 바로 따라간다(카드를 다시 그리지 않고 표시만 토글) */
       document.querySelectorAll('[data-fit-note]').forEach((el) => { el.style.display = onMode ? '' : 'none'; });
+      const paintBtn = (btn, active) => {
+        if (!btn) return;
+        btn.classList.toggle('bg-blue-600', active);
+        btn.classList.toggle('hover:bg-blue-500', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-blue-500', active);
+        btn.classList.toggle('bg-slate-900', !active);
+        btn.classList.toggle('hover:bg-slate-800', !active);
+        btn.classList.toggle('text-slate-300', !active);
+        btn.classList.toggle('border-slate-700', !active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      };
+      paintBtn(document.getElementById('fitModeCoverBtn'), !onMode);
+      paintBtn(document.getElementById('fitModeContainBtn'), onMode);
       const card = document.getElementById('fitModeCard');
-      if (!card) return;
-      const on = onMode;
-      card.classList.toggle('border-blue-500/70', on);
-      card.classList.toggle('bg-blue-500/10', on);
-      card.classList.toggle('text-blue-100', on);
-      card.classList.toggle('border-slate-700', !on);
-      card.classList.toggle('bg-slate-800/80', !on);
-      card.classList.toggle('text-slate-300', !on);
+      if (card) {
+        card.classList.toggle('ring-1', onMode);
+        card.classList.toggle('ring-blue-500/40', onMode);
+      }
+      const hint = document.getElementById('fitModeHint');
+      if (hint) {
+        hint.textContent = onMode
+          ? '원본 비율 유지 · 위·아래 블러 — 좌우 위치는 9:16 꽉 채우기에서 씁니다.'
+          : '9:16을 꽉 채우는 크롭 — 좌우 위치를 쓸 수 있습니다.';
+        hint.classList.toggle('text-amber-300/80', onMode);
+        hint.classList.toggle('text-slate-500', !onMode);
+      }
+      const note = document.getElementById('previewPanNote');
+      if (note) note.classList.toggle('hidden', !onMode);
+      paintContainFitUI();
+    }
+
+    /* ================= 🎛️ 프리뷰 바로 아래 좌우 위치(panX) 컨트롤 =================
+       대상 컷: 재생 중이면 지금 재생 중인 컷 → 없으면 선택된 컷 → 현재 시각의 컷 → 1번 컷.
+       상단 조절 ↔ 아래 컷 카드 ↔ 프리뷰 캔버스를 한 몸으로 움직인다. */
+    function previewPanTargetSeg() {
+      if (!state.segments.length) return null;
+      /* 프리뷰에 지금 보이는 컷(재생 중이면 재생 컷) → 선택된 컷 → 1번 컷 */
+      const at = findSegmentAtTime(state.currentTime);
+      if (at && at.seg) return at.seg;
+      const sel = state.segments.find((s) => s.id === state.selectedSegmentId);
+      if (sel) return sel;
+      return state.segments[0];
+    }
+
+    let previewPanSig = '';
+    /* 프리뷰 프레임이 그려질 때마다 호출 — 컷이 바뀌거나 값이 달라질 때만 DOM을 고친다 */
+    function syncPreviewPanUI(force) {
+      const seg = previewPanTargetSeg();
+      const val = seg ? Math.round(panXOf(seg) * 100) : 0;
+      const sig = (seg ? seg.id : 'none') + '|' + val + '|' + state.segments.length;
+      const note = document.getElementById('previewPanNote');
+      const slider = document.getElementById('previewPanSlider');
+      if (slider) slider.disabled = !seg;
+      if (!force && sig === previewPanSig) return;
+      previewPanSig = sig;
+      const label = document.getElementById('previewPanCutLabel');
+      if (label) {
+        label.textContent = seg
+          ? '컷 ' + (state.segments.indexOf(seg) + 1) + '/' + state.segments.length + ' · ' + panLabelOf(seg)
+          : '컷 없음';
+      }
+      if (slider && seg) slider.value = String(val);
+      document.querySelectorAll('[data-preview-pan]').forEach((b) => {
+        const on = !!seg && Math.abs(Number(b.getAttribute('data-preview-pan')) * 100 - val) < 1;
+        b.classList.toggle('ring-1', on);
+        b.classList.toggle('ring-blue-400', on);
+        b.classList.toggle('text-blue-200', on);
+        b.classList.toggle('border-blue-500/60', on);
+        b.classList.toggle('bg-blue-500/15', on);
+      });
+      if (note) note.classList.toggle('hidden', state.settings.fitMode !== 'contain_blur');
+    }
+
+    /* 상단 컨트롤로 panX 를 적용 — 전체 보기 중이면 9:16 꽉 채우기로 바꿔서 적용한다(명확히 알린다) */
+    function applyPreviewPan(pan, opts) {
+      const o = opts || {};
+      const seg = previewPanTargetSeg();
+      if (!seg) { showToast('먼저 클립을 올려 컷을 만들어 주세요.', 'warn'); return null; }
+      if (state.settings.fitMode === 'contain_blur') {
+        setFitMode('cover', { skipRender: true });
+        showToast('🖼️ 전체 보기에서는 좌우 이동이 적용되지 않아 9:16 꽉 채우기로 전환했습니다 — 되돌리려면 [🖼️ 전체 보기]를 다시 누르세요.', 'info');
+      }
+      setSegPanX(seg, pan);
+      state.selectedSegmentId = seg.id;
+      paintSegPanX(document, seg);
+      highlightSelectedSegment();
+      renderPreviewFrame(state.currentTime);
+      syncPreviewPanUI(true);
+      saveProjectAutosave();
+      if (!o.quiet) {
+        showToast('↔️ 컷 ' + (state.segments.indexOf(seg) + 1) + ' 화면 위치: ' + panLabelOf(seg) + ' (프리뷰·녹화 공통)', 'info');
+      }
+      return seg;
     }
 
     function drawWatermark(ctx, W, H) {
@@ -6700,8 +6926,12 @@ ${clipMetaLines.join('\n')}
         ctx.font = '600 20px "Noto Sans KR", sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText('클립을 올리거나 [데모 체험]을 눌러주세요', W / 2, H / 2);
+        syncPreviewPanUI();
         return;
       }
+
+      /* 🎛️ 프리뷰 바로 아래 좌우 위치 컨트롤 — 재생·선택이 바뀌면 컷 번호·슬라이더도 따라간다 */
+      syncPreviewPanUI();
 
       const { seg, localTime, segDuration } = hit;
       const clip = state.clips.find((c) => c.id === seg.clipId);
@@ -7367,8 +7597,10 @@ ${clipMetaLines.join('\n')}
         const ptsExpr = speed !== 1.0 ? `setpts=${(1 / speed).toFixed(3)}*PTS,` : '';
         const cx = (cropXValue(seg) / 100).toFixed(2);
         /* 🖼️ 전체 보기(블러 배경) — 브라우저 프리뷰/녹화와 같은 결과를 내는 ffmpeg 필터 */
+        const containCs = (containScaleValue() / 100).toFixed(3);
+        const containDy = Math.round(1920 * (containYValue() / 100));
         const cropExpr = state.settings.fitMode === 'contain_blur'
-          ? 'split=2[bg][fg];[bg]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,scale=1242:2208,gblur=sigma=18,eq=brightness=-0.16[bgb];[fg]scale=1080:1920:force_original_aspect_ratio=decrease[fgs];[bgb][fgs]overlay=(W-w)/2:(H-h)/2'
+          ? `split=2[bg][fg];[bg]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,scale=1242:2208,gblur=sigma=18,eq=brightness=-0.16[bgb];[fg]scale=1080:1920:force_original_aspect_ratio=decrease,scale=trunc(iw*${containCs}/2)*2:-2[fgs];[bgb][fgs]overlay=(W-w)/2:(H-h)/2+${containDy}`
           : `scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920:(iw-1080)*${cx}:(ih-1920)/2`;
         const zoomFilter = useZoom ? `,zoompan=z='min(zoom+0.0008,1.07)':d=1:s=1080x1920:fps=30` : '';
         const safeSub = (seg.subtitle || '').replace(/[:'\\]/g, '');
@@ -7531,7 +7763,7 @@ ${clipMetaLines.join('\n')}
         const cx = Math.round(cropXValue(seg));
         const panVal = Math.round(panXOf(seg) * 100);
         const panLabel = panLabelOf(seg);
-        const fitNote = `<div data-fit-note class="text-[9.5px] leading-snug text-amber-300/85 mt-1" style="display:${state.settings.fitMode === 'contain_blur' ? '' : 'none'}">🖼️ 전체 보기 중 — 원본이 다 보여 좌우가 잘리지 않으므로 <b>이 컷의 좌우 위치는 중앙 고정</b>입니다. 좌우로 잡아당기려면 위 <b>전체 보기</b>를 끄고(9:16 꽉 채우기) 쓰세요.</div>`;
+        const fitNote = `<div data-fit-note class="text-[9.5px] leading-snug text-amber-300/85 mt-1" style="display:${state.settings.fitMode === 'contain_blur' ? '' : 'none'}">🖼️ 전체 보기 중 — 원본이 다 보여 좌우가 잘리지 않으므로 <b>이 컷의 좌우 위치는 중앙 고정</b>입니다. 위아래 위치·크기는 프리뷰 아래 <b>↕️ 위아래 위치 / 🔍 영상 크기</b>에서 조절하세요(좌우로 잡아당기려면 9:16 꽉 채우기).</div>`;
         const rateSel = seg.voiceRate && Number(seg.voiceRate) > 0 ? Number(seg.voiceRate) : '';
         const rateOpts = [['', '전역'], ['1', '1.0x'], ['1.1', '1.1x'], ['1.15', '1.15x'], ['1.2', '1.2x'], ['1.25', '1.25x'], ['1.3', '1.3x']]
           .map(([v, l]) => `<option value="${v}" ${String(rateSel) === v ? 'selected' : ''}>${l}</option>`).join('');
@@ -10964,6 +11196,8 @@ ${clipMetaLines.join('\n')}
         watermarkPos: state.settings.watermarkPos || 'br',
         endFade: state.settings.endFade !== false,
         fitMode: state.settings.fitMode === 'contain_blur' ? 'contain_blur' : 'cover',
+        containScale: containScaleValue(),
+        containY: containYValue(),
         brandAccent: brandAccentColor(),
         brandFont: state.settings.brandFont || 'sans',
       };
@@ -10991,6 +11225,11 @@ ${clipMetaLines.join('\n')}
       state.settings.watermarkPos = p.watermarkPos || (p.watermark ? 'br' : 'none');
       state.settings.endFade = p.endFade !== false;
       if (p.fitMode) setFitMode(p.fitMode, { skipRender: true, skipSave: true });
+      if (p.containScale != null || p.containY != null) {
+        if (p.containScale != null) state.settings.containScale = Math.max(75, Math.min(135, Number(p.containScale) || 100));
+        if (p.containY != null) state.settings.containY = Math.max(-40, Math.min(40, Number(p.containY) || 0));
+        paintContainFitUI();
+      }
       if (p.brandAccent) state.settings.brandAccent = p.brandAccent;
       if (p.brandFont) { state.settings.brandFont = p.brandFont; loadBrandFont(p.brandFont); }
       saveSettings();
@@ -11264,9 +11503,19 @@ ${clipMetaLines.join('\n')}
       const elSamp = document.getElementById('btnElSample');
       if (elSamp) elSamp.addEventListener('click', () => playElevenSample());
 
-      /* 🔎 유튜브 유사 스토리 검색 */
+      /* 🔎 유튜브 유사 스토리 검색 — 전체 / 🎬 일반 영상 / 📱 쇼츠 */
       const ytBtn = document.getElementById('ytSearchBtn');
       if (ytBtn) ytBtn.addEventListener('click', () => ytSearchSimilar());
+      document.querySelectorAll('[data-yt-type]').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          ytSetSearchType(chip.getAttribute('data-yt-type'));
+          const q = String((document.getElementById('ytSearchInput') || {}).value || '').trim();
+          const hasResult = !!(state.ytResults && state.ytResults.length);
+          if (q && hasResult) ytSearchSimilar();
+          else showToast('검색 종류: ' + YT_TYPE_LABEL[ytSearchType] + ' — 검색을 누르면 이 종류로만 찾습니다.', 'info');
+        });
+      });
+      ytSetSearchType(ytSearchType);
       const ytInput = document.getElementById('ytSearchInput');
       if (ytInput) {
         ytInput.addEventListener('keydown', (e) => {
@@ -11745,21 +11994,74 @@ ${clipMetaLines.join('\n')}
           showToast(shakeEl.checked ? '💥 컷 진입 임팩트 셰이크 ON' : '임팩트 셰이크 OFF', 'info');
         });
       }
+      /* 🖼️ 화면 맞춤 — 프리뷰 바로 아래 두 버튼(9:16 꽉 채우기 / 🖼️ 전체 보기) */
       const fitEl = document.getElementById('toggleFitMode');
-      if (fitEl) {
-        fitEl.checked = state.settings.fitMode === 'contain_blur';
-        fitEl.addEventListener('change', () => {
-          setFitMode(fitEl.checked ? 'contain_blur' : 'cover', { skipRender: true });
+      if (fitEl) fitEl.checked = state.settings.fitMode === 'contain_blur';
+      document.querySelectorAll('[data-fit-mode-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-fit-mode-btn') === 'contain_blur' ? 'contain_blur' : 'cover';
+          setFitMode(mode, { skipRender: true });
           renderPreviewFrame(state.currentTime);
           showToast(
-            fitEl.checked
-              ? '🖼️ 전체 보기(블러 배경) ON — 가로 영상이 잘리지 않고 위아래가 같은 영상 블러로 채워집니다'
-              : '전체 보기 OFF — 9:16을 꽉 채우는 크롭(cover)으로 돌아갑니다',
+            mode === 'contain_blur'
+              ? '🖼️ 전체 보기(블러 배경) — 가로 영상이 잘리지 않고 위아래가 같은 영상 블러로 채워집니다'
+              : '9:16 꽉 채우기 — 좌우 위치(panX)로 이 컷의 화면 위치를 조절할 수 있습니다',
             'info'
           );
         });
-        paintFitModeCard();
+      });
+      paintFitModeCard();
+
+      /* ↔️ 프리뷰 바로 아래 좌우 위치 — 지금 보이는 컷에 바로 적용 */
+      document.querySelectorAll('[data-preview-pan]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyPreviewPan(Number(btn.getAttribute('data-preview-pan')) || 0);
+        });
+      });
+      const previewPanRange = document.getElementById('previewPanSlider');
+      if (previewPanRange) {
+        previewPanRange.addEventListener('input', () => {
+          applyPreviewPan((Number(previewPanRange.value) || 0) / 100, { quiet: true });
+        });
+        previewPanRange.addEventListener('change', () => {
+          const seg = previewPanTargetSeg();
+          if (seg) showToast('↔️ 컷 ' + (state.segments.indexOf(seg) + 1) + ' 화면 위치: ' + panLabelOf(seg) + ' (프리뷰·녹화 공통)', 'info');
+        });
       }
+      syncPreviewPanUI(true);
+
+      /* ↕️🔍 전체 보기(블러 배경) 전용 — 위아래 위치 · 영상 크기(블러 두께) */
+      document.querySelectorAll('[data-contain-y]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setContainFit({ y: Number(btn.getAttribute('data-contain-y')) || 0 });
+          showToast('🖼️ 전체 보기 위아래 위치: ' + containYLabel() + ' (프리뷰·녹화 공통)', 'info');
+        });
+      });
+      const containYRange = document.getElementById('containYSlider');
+      if (containYRange) {
+        containYRange.addEventListener('input', () => setContainFit({ y: Number(containYRange.value) || 0 }, { skipSave: true }));
+        containYRange.addEventListener('change', () => {
+          setContainFit({ y: Number(containYRange.value) || 0 });
+          showToast('🖼️ 전체 보기 위아래 위치: ' + containYLabel() + ' (프리뷰·녹화 공통)', 'info');
+        });
+      }
+      const containScaleRange = document.getElementById('containScaleSlider');
+      if (containScaleRange) {
+        containScaleRange.addEventListener('input', () => setContainFit({ scale: Number(containScaleRange.value) || 100 }, { skipSave: true }));
+        containScaleRange.addEventListener('change', () => {
+          setContainFit({ scale: Number(containScaleRange.value) || 100 });
+          const s = Math.round(containScaleValue());
+          showToast('🖼️ 전체 보기 영상 크기: ' + s + '% — 위아래 블러 여백이 ' + (s > 100 ? '얇아졌습니다' : s < 100 ? '두꺼워졌습니다' : '기본입니다'), 'info');
+        });
+      }
+      const containReset = document.getElementById('containFitReset');
+      if (containReset) {
+        containReset.addEventListener('click', () => {
+          setContainFit({ scale: 100, y: 0 });
+          showToast('🖼️ 전체 보기 — 위치 가운데 · 크기 100%로 되돌렸습니다.', 'info');
+        });
+      }
+      paintContainFitUI();
       const handEl = document.getElementById('toggleHandheld');
       if (handEl) {
         handEl.checked = !!state.settings.handheld;

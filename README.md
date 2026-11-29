@@ -6,9 +6,18 @@
 |---|---|
 | 사이트 | https://shorts-studio-pro.vercel.app |
 | 화면 | `index.html` (sd_live/public/shorts-editor.html 기반) |
-| PWA | `manifest.json` (id·start_url·scope = `/`), `sw.js` (`shorts-studio-pro-v15`) |
+| PWA | `manifest.json` (id·start_url·scope = `/`), `sw.js` (`shorts-studio-pro-v16`) |
 | API | `https://stock-dashboard-live-bice.vercel.app/api/content-ai`, `/api/tts` (크로스 오리진) |
 | 잠금 | 가족 PIN 0623 (화면 가림) |
+
+## 최근 추가 (2026-11-29 · 프리뷰 아래 좌우 위치 · 전체 보기 위아래/크기 · 유튜브 일반·쇼츠 분리 · sw v16)
+
+| 위치 | 기능 | 조작 |
+|---|---|---|
+| 편집·아이디어 공통 | 🎛️ **프리뷰 바로 아래 조절 카드** | 9:16 캔버스 **바로 밑**에 `9:16 꽉 채우기 / 🖼️ 전체 보기` 두 버튼과 `↔️ 화면 좌우 위치`(⬅️ 왼쪽 / ⏺️ 가운데 / ➡️ 오른쪽 + `-100%~+100%` 슬라이더 + `컷 N/M · 위치`)가 함께 온다. 보면서 바로 잡고, 아래 컷 카드의 panX UI·프리뷰 캔버스와 **양방향 동기화**된다(카드에서 컷을 고르거나 재생이 다음 컷으로 넘어가면 컷 번호·슬라이더도 따라간다). 전체 보기 중에 좌우 위치를 건드리면 **9:16 꽉 채우기로 자동 전환**하고 토스트로 알린다(두 버튼으로 언제든 되돌린다) |
+| 편집·아이디어 공통 | ↕️🔍 **전체 보기 위치·크기** | 전체 보기가 켜져 있을 때만 나타난다. `⬆️ 위 / ⏺️ 가운데 / ⬇️ 아래` + `-40%~+40%` 슬라이더(`containY`), `🔍 영상 크기` `75%~135%` 슬라이더(`containScale`, 키우면 위아래 블러 띠가 얇아짐) + `↺ 초기화`. 프리뷰 캔버스·MP4 녹화·FFmpeg 필터(`overlay` y 오프셋)가 같은 값을 쓴다 |
+| 편집 | 🔎 **유튜브 검색 종류** | 검색창 위 `전체 / 🎬 일반 영상 / 📱 쇼츠` 칩. `/api/youtube-search` 에 `type=all|video|shorts` 로 보내고, 결과 카드에 `📱 쇼츠 / 🎬 일반` 배지를 붙인다. `video` 는 유튜브 **동영상 필터(`sp=EgIQAQ`) + `!isShorts`** 로 쇼츠 선반을 빼고 가로·롱폼만 받는다 |
+| 공통·저장 | 유지 | `state.settings.containScale`(기본 100) · `containY`(기본 0) — 설정·프로젝트 자동 저장(`styles.containScale/containY`)에 저장·복원되고 채널 프리셋에도 담긴다 |
 
 ## 최근 추가 (2026-11-28 · 가로 영상 전체 보기(블러 배경) · sw v15)
 
