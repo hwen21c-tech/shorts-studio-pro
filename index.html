@@ -7625,20 +7625,37 @@ ${clipMetaLines.join('\n')}
           });
         }
       } else if (t.kind === 'quote') {
-        /* 우드·크림 북카드 — 큰 따옴표 + 핵심 3줄 자리 */
+        /* 우드·크림 북카드 — 큰 따옴표 + 이 컷의 한 문장(없으면 3줄 자리) */
+        const qText = String((seg && (seg.subtitle || seg.narration)) || '').trim();
         ctx.textAlign = 'left';
         ctx.textBaseline = 'alphabetic';
-        ctx.font = '700 ' + (54 * k) + 'px "Nanum Myeongjo", "Noto Serif KR", serif';
-        ctx.fillStyle = withAlpha(t.cardAccent, 0.75);
-        ctx.fillText('“', bx - 3 * k, by + bh * 0.86);
+        ctx.font = '700 ' + (52 * k) + 'px "Nanum Myeongjo", "Noto Serif KR", serif';
+        ctx.fillStyle = withAlpha(t.cardAccent, 0.7);
+        ctx.fillText('“', bx - 3 * k, by + bh * 0.9);
         const lineXs = bx + 40 * k;
         const lineW = bw - 46 * k;
-        [1, 0.88, 0.6].forEach((f, i) => {
-          ctx.fillStyle = withAlpha('#3B2A1E', 0.2 - i * 0.045);
+        if (qText) {
+          ctx.textBaseline = 'middle';
+          ctx.font = '700 ' + (12.5 * k) + 'px "Nanum Myeongjo", "Noto Serif KR", serif';
+          const qLines = layoutWrapText(ctx, qText, lineW, 2);
+          qLines.forEach((ln, i) => {
+            ctx.fillStyle = withAlpha('#3B2A1E', 0.92);
+            ctx.fillText(ln, lineXs, by + 12 * k + i * 19 * k);
+          });
+          /* 문장 아래 얇은 밑줄 — 북카드 느낌 */
+          ctx.fillStyle = withAlpha(t.cardAccent, 0.45);
           ctx.beginPath();
-          ctx.roundRect(lineXs, by + 8 * k + i * 15 * k, lineW * f, 5.5 * k, 2.75 * k);
+          ctx.roundRect(lineXs, by + 12 * k + qLines.length * 19 * k + 2 * k, Math.min(lineW, 54 * k), 2 * k, 1 * k);
           ctx.fill();
-        });
+        } else {
+          ctx.textBaseline = 'middle';
+          [1, 0.88, 0.6].forEach((f, i) => {
+            ctx.fillStyle = withAlpha('#3B2A1E', 0.2 - i * 0.045);
+            ctx.beginPath();
+            ctx.roundRect(lineXs, by + 8 * k + i * 15 * k, lineW * f, 5.5 * k, 2.75 * k);
+            ctx.fill();
+          });
+        }
         ctx.textBaseline = 'middle';
         ctx.font = '800 ' + (8.5 * k) + 'px "Noto Sans KR", sans-serif';
         ctx.fillStyle = withAlpha(t.cardAccent, 0.9);
@@ -7664,22 +7681,32 @@ ${clipMetaLines.join('\n')}
         ctx.fill();
         ctx.fillStyle = '#ffffff';
         ctx.fillText(badge, bx + bgW / 2, bgY + bgH / 2 + 0.5 * k);
-        /* 오른쪽 — 정가(취소선) / 할인가 */
-        const rx = bx + bgW + 12 * k;
-        const rw = Math.max(20 * k, bw - bgW - 12 * k);
-        ctx.fillStyle = withAlpha(t.ink, 0.28);
+        /* 오른쪽 — 정가(취소선) / 할인가 (작은 라벨까지 붙여 빈 카드로 보이지 않게) */
+        const rx = bx + bgW + 11 * k;
+        const rw = Math.max(20 * k, bw - bgW - 11 * k);
+        const labelW = 34 * k;
+        const barX = rx + labelW;
+        const barW = Math.max(14 * k, rw - labelW);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.font = '700 ' + (8.5 * k) + 'px "Noto Sans KR", sans-serif';
+        ctx.fillStyle = withAlpha(t.ink, 0.45);
+        ctx.fillText('정가', rx, by + 11 * k);
+        ctx.fillStyle = withAlpha(t.ink, 0.26);
         ctx.beginPath();
-        ctx.roundRect(rx, by + 9 * k, rw * 0.9, 5 * k, 2.5 * k);
+        ctx.roundRect(barX, by + 9 * k, barW * 0.92, 5 * k, 2.5 * k);
         ctx.fill();
-        ctx.strokeStyle = withAlpha(t.cardAccent, 0.9);
+        ctx.strokeStyle = withAlpha(t.cardAccent, 0.85);
         ctx.lineWidth = 1.4 * k;
         ctx.beginPath();
-        ctx.moveTo(rx, by + 11.5 * k);
-        ctx.lineTo(rx + rw * 0.9, by + 24 * k);
+        ctx.moveTo(barX, by + 9 * k);
+        ctx.lineTo(barX + barW * 0.92, by + 14 * k);
         ctx.stroke();
+        ctx.fillStyle = withAlpha(t.ink, 0.5);
+        ctx.fillText('할인가', rx, by + 31 * k);
         ctx.fillStyle = withAlpha(t.cardAccent, 0.95);
         ctx.beginPath();
-        ctx.roundRect(rx, by + 27 * k, rw * 0.62, 6 * k, 3 * k);
+        ctx.roundRect(barX, by + 28 * k, barW * 0.62, 6 * k, 3 * k);
         ctx.fill();
         /* 아래 점선 + 안내 */
         ctx.setLineDash([4 * k, 4 * k]);
