@@ -1321,11 +1321,25 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
           </div>
         </div>
 
+        <!-- 🔥 이슈·밈 쇼츠 스타일 프리셋 — 한 번에 세팅 -->
+        <div id="stylePresetCard" class="w-full mt-2 rounded-xl border border-amber-500/35 bg-gradient-to-br from-amber-500/10 via-slate-900/80 to-rose-500/10 p-2 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-amber-200">🔥 이슈·밈 쇼츠 스타일</span>
+            <span class="text-[9px] text-slate-400">누르면 한 번에</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" data-style-preset="base" class="px-1 py-1.5 rounded-lg text-[10px] font-bold border transition bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700" title="기본 쇼츠 — 블러 배경 · 기본 자막 위치로 되돌립니다">🎬 기본 쇼츠</button>
+            <button type="button" data-style-preset="dark" class="px-1 py-1.5 rounded-lg text-[10px] font-bold border transition bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700" title="전체 보기 + 검정 여백 + 흰/노랑 2줄 제목 + 하단 자막(74%)">🔥 다크 이슈형</button>
+            <button type="button" data-style-preset="white" class="px-1 py-1.5 rounded-lg text-[10px] font-bold border transition bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700" title="전체 보기 + 흰 여백 + 검정/빨강 2줄 제목 + 하단 자막(74%)">💬 화이트형</button>
+          </div>
+          <div id="stylePresetHint" class="text-[9px] leading-snug text-slate-400">다크·화이트형은 <b class="text-slate-300">전체 보기 + 상단 2줄 제목 + 하단 자막</b>을 한 번에 맞춥니다. 아래에서 위치·크기를 바로 다듬으세요.</div>
+        </div>
+
         <!-- 🎛️ 프리뷰 바로 아래 — 화면 맞춤(9:16 꽉 채우기 / 전체 보기) + 현재 컷 좌우 위치(panX) -->
         <div id="previewFitPanCard" class="w-full mt-2 rounded-xl border border-slate-800 bg-slate-900/70 p-2 space-y-1.5">
           <div id="fitModeCard" class="grid grid-cols-2 gap-1.5">
             <button type="button" id="fitModeCoverBtn" data-fit-mode-btn="cover" class="py-1.5 rounded-lg text-[10.5px] font-semibold border transition bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700" title="가로 영상을 9:16에 꽉 차게 크롭합니다. 이 컷의 좌우 위치(panX)를 쓸 수 있습니다.">9:16 꽉 채우기</button>
-            <button type="button" id="fitModeContainBtn" data-fit-mode-btn="contain_blur" class="py-1.5 rounded-lg text-[10.5px] font-semibold border transition bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700" title="원본 비율 그대로 넣고 남는 위·아래를 같은 영상의 블러 배경으로 채웁니다(좌우 잘림 없음).">🖼️ 전체 보기</button>
+            <button type="button" id="fitModeContainBtn" data-fit-mode-btn="contain_blur" class="py-1.5 rounded-lg text-[10.5px] font-semibold border transition bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700" title="원본 비율 그대로 넣고 남는 위·아래를 여백(블러/검정/흰색)으로 채웁니다(좌우 잘림 없음).">🖼️ 전체 보기</button>
             <input id="toggleFitMode" type="checkbox" class="hidden" tabindex="-1" aria-hidden="true" />
           </div>
           <div id="fitModeHint" class="text-[9px] leading-snug text-slate-500 px-0.5">9:16을 꽉 채우는 크롭 — 좌우 위치를 쓸 수 있습니다.</div>
@@ -1347,28 +1361,84 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
 
           <!-- 🖼️ 전체 보기 전용 — ↕️ 위아래 위치 · 🔍 영상 크기(블러 두께) -->
           <div id="containFitControls" class="hidden rounded-lg bg-slate-950/70 border border-slate-800 px-2 py-1.5 space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] text-slate-400">🖼️ 여백 배경</span>
+                <span id="containBgVal" class="text-[10px] font-mono text-blue-300">블러</span>
+              </div>
+              <div class="grid grid-cols-3 gap-1">
+                <button type="button" data-contain-bg="blur" class="px-1 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-[10px] text-slate-300 transition" title="같은 영상을 흐리게 채운 블러 여백">🌫️ 블러</button>
+                <button type="button" data-contain-bg="black" class="px-1 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-[10px] text-slate-300 transition" title="깔끔한 검정 여백 (다크 이슈형)">⬛ 검정</button>
+                <button type="button" data-contain-bg="white" class="px-1 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-[10px] text-slate-300 transition" title="깔끔한 흰 여백 (화이트 커뮤니티형)">⬜ 흰색</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-800/70">
               <span class="text-[10px] text-slate-400">↕️ 위아래 위치</span>
               <span id="containYVal" class="text-[10px] font-mono text-blue-300">가운데</span>
             </div>
             <div class="grid grid-cols-3 gap-1">
-              <button type="button" data-contain-y="-40" class="px-1 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-[10px] text-slate-300 transition" title="영상을 위로 올립니다(위쪽 블러 여백이 넓어짐)">⬆️ 위</button>
+              <button type="button" data-contain-y="-40" class="px-1 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-[10px] text-slate-300 transition" title="영상을 위로 올립니다(위쪽 여백이 넓어짐)">⬆️ 위</button>
               <button type="button" data-contain-y="0" class="px-1 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-[10px] text-slate-300 transition" title="가운데로 되돌립니다">⏺️ 가운데</button>
-              <button type="button" data-contain-y="40" class="px-1 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-[10px] text-slate-300 transition" title="영상을 아래로 내립니다(아래쪽 블러 여백이 넓어짐)">⬇️ 아래</button>
+              <button type="button" data-contain-y="40" class="px-1 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-[10px] text-slate-300 transition" title="영상을 아래로 내립니다(아래쪽 여백이 넓어짐)">⬇️ 아래</button>
             </div>
             <input id="containYSlider" type="range" min="-40" max="40" step="1" value="0" class="se-range w-full mt-1" title="위 -40% ~ 가운데 0% ~ 아래 +40%" />
             <div class="flex justify-between text-[9px] text-slate-500 mt-0.5"><span>위 -40%</span><span>가운데</span><span>아래 +40%</span></div>
 
             <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-800/70">
-              <span class="text-[10px] text-slate-400">🔍 영상 크기 <span class="text-[9px] text-slate-500">(크면 블러 얇아짐)</span></span>
+              <span class="text-[10px] text-slate-400">🔍 영상 크기 <span class="text-[9px] text-slate-500">(크면 여백 얇아짐)</span></span>
               <span id="containScaleVal" class="text-[10px] font-mono text-blue-300">100%</span>
             </div>
-            <input id="containScaleSlider" type="range" min="75" max="135" step="1" value="100" class="se-range w-full mt-1" title="75%(작게·블러 두껍게) ~ 100%(원본 맞춤) ~ 135%(크게·블러 얇게)" />
+            <input id="containScaleSlider" type="range" min="75" max="135" step="1" value="100" class="se-range w-full mt-1" title="75%(작게·여백 두껍게) ~ 100%(원본 맞춤) ~ 135%(크게·여백 얇게)" />
             <div class="flex items-center justify-between text-[9px] text-slate-500 mt-0.5">
               <span>75% 두껍게</span>
               <button id="containFitReset" type="button" class="text-[9.5px] font-semibold text-slate-300 hover:text-white px-1.5 py-0.5 rounded border border-slate-700 bg-slate-800" title="위치 가운데 · 크기 100%로 되돌립니다">↺ 초기화</button>
               <span>135% 얇게</span>
             </div>
+          </div>
+        </div>
+
+        <!-- 🎨 자막 · 제목 빠른 조절 — 프리뷰 바로 아래에서 위 영상을 보며 수정 -->
+        <div id="quickCaptionCard" class="w-full mt-2 rounded-xl border border-blue-500/30 bg-slate-900/70 p-2 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-slate-200">🎨 자막 · 제목 빠른 조절</span>
+            <span class="text-[9px] text-slate-500">위 영상을 보며 바로</span>
+          </div>
+
+          <div class="rounded-lg bg-slate-950/70 border border-slate-800 px-2 py-1.5 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] text-slate-400">자막 위치</span>
+              <span id="quickCaptionYVal" class="text-[10px] font-mono text-blue-300">75%</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1">
+              <button type="button" data-quick-caption-y="22" class="px-1 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-[10px] text-slate-300 transition" title="얼굴 아래·위쪽에 자막">⬆️ 위</button>
+              <button type="button" data-quick-caption-y="50" class="px-1 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-[10px] text-slate-300 transition" title="화면 가운데에 자막">⏺️ 가운데</button>
+              <button type="button" data-quick-caption-y="74" class="px-1 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-[10px] text-slate-300 transition" title="영상 하단 경계에 자막 (이슈·밈 쇼츠 기본)">⬇️ 영상 아래</button>
+            </div>
+            <input id="quickCaptionYSlider" type="range" min="15" max="92" value="75" class="se-range w-full mt-1" title="15%(맨 위) ~ 92%(맨 아래)" />
+            <div class="flex justify-between text-[9px] text-slate-500"><span>15% 위</span><span>92% 아래</span></div>
+
+            <div class="flex items-center justify-between pt-1 border-t border-slate-800/70">
+              <span class="text-[10px] text-slate-400">자막 크기</span>
+              <span id="quickCaptionScaleVal" class="text-[10px] font-mono text-blue-300">100%</span>
+            </div>
+            <input id="quickCaptionScaleSlider" type="range" min="80" max="130" step="5" value="100" class="se-range w-full mt-1" title="80%(작게) ~ 100%(기본) ~ 130%(크게)" />
+          </div>
+
+          <div class="rounded-lg bg-slate-950/70 border border-slate-800 px-2 py-1.5 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] text-slate-400">상단 2줄 제목 <span class="text-[9px] text-slate-500">(투톤)</span></span>
+              <label class="flex items-center gap-1 text-[10px] text-slate-300 cursor-pointer bg-slate-900/80 px-1.5 py-0.5 rounded-lg border border-slate-700">
+                <input id="quickTitleToggle" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-blue-500" />
+                <span>표시</span>
+              </label>
+            </div>
+            <textarea id="quickTitleInput" rows="2" placeholder="1줄째…&#10;2줄째… (Enter 또는 /)" class="w-full resize-none rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-[11px] leading-snug text-slate-100 placeholder-slate-500 focus:outline-none focus:border-blue-500"></textarea>
+            <div class="grid grid-cols-2 gap-1">
+              <button id="quickTitleSplit" type="button" class="px-1 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-[10px] text-slate-300 transition" title="띄어쓰기 기준으로 자연스럽게 2줄로 나눕니다">✂️ 2줄로 나누기</button>
+              <button id="quickTitleClear" type="button" class="px-1 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-[10px] text-slate-300 transition" title="직접 넣은 제목을 비우면 AI·유튜브 제목이 자동으로 나옵니다">비우기(자동)</button>
+            </div>
+            <div id="quickTitleNote" class="text-[9px] leading-snug text-slate-500">비우면 AI·유튜브 제목이 자동으로 들어갑니다. 입력하는 즉시 프리뷰에 반영됩니다.</div>
           </div>
         </div>
 
@@ -1512,6 +1582,12 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
           <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/30">두 탭 공용</span>
         </div>
         <p class="text-[9.5px] leading-relaxed text-slate-500 -mt-1">내 클립 편집과 아이디어로 제작이 같은 9:16 캔버스를 씁니다. 자막·레이아웃·성우·BGM은 여기서 한 번만 고르면 두 탭에 그대로 적용됩니다.</p>
+
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" data-style-preset="base" class="px-1 py-1.5 rounded-lg text-[10px] font-semibold bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition" title="기본 쇼츠 — 블러 배경 · 기본 자막">🎬 기본</button>
+          <button type="button" data-style-preset="dark" class="px-1 py-1.5 rounded-lg text-[10px] font-semibold bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition" title="전체 보기 + 검정 여백 + 흰/노랑 2줄 제목 + 하단 자막">🔥 다크 이슈형</button>
+          <button type="button" data-style-preset="white" class="px-1 py-1.5 rounded-lg text-[10px] font-semibold bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition" title="전체 보기 + 흰 여백 + 검정/빨강 2줄 제목 + 하단 자막">💬 화이트형</button>
+        </div>
 
         <!-- 🖼️ 자막 · 화면 -->
         <details class="se-fold rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 space-y-2" open>
@@ -2101,6 +2177,69 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
       </div>
 
       <div class="overflow-y-auto px-3 sm:px-5 py-4 space-y-2.5" id="guideBody">
+        <!-- ===== 🎯 30초 빠른 시작 ===== -->
+        <div class="guide-step" style="border-color: rgba(59,130,246,.5); background: rgba(30,58,138,.18);">
+          <h4>🎯 30초 빠른 시작 — 무엇을 만드나요?</h4>
+          <p>아래 셋 중 <b>하나만</b> 골라 화살표 순서대로 누르면 됩니다. 나머지 기능은 나중에 하나씩 익혀도 충분해요.</p>
+          <div class="space-y-2 mt-1.5">
+            <div class="rounded-xl border border-slate-700 bg-slate-950/60 p-2.5">
+              <div class="text-[12px] font-bold text-slate-100">① 내 영상 브이로그 · 요약</div>
+              <p class="mt-0.5">왼쪽 <b>동그란 점선 박스</b>에 영상·사진 올리기 → <b>🧠 Gemini로 영상 분석 &amp; 스토리·메타 생성</b> → 프리뷰 확인 → <b>내보내기</b>. 긴 영상 1개도 AI가 3~5컷으로 나눠 줍니다.</p>
+            </div>
+            <div class="rounded-xl border border-amber-500/40 bg-amber-500/10 p-2.5">
+              <div class="text-[12px] font-bold text-amber-200">② 유튜브 이슈 · 밈 쇼츠 (참고 영상 스타일)</div>
+              <p class="mt-0.5">영상 올리기 → 프리뷰 바로 아래 <b>🔥 다크 이슈형</b> 또는 <b>💬 화이트 커뮤니티형</b> 누르기 → <b>🎨 자막·제목 빠른 조절</b>에서 제목 2줄과 자막 위치만 다듬기 → <b>내보내기</b>. 검정/흰 여백 + 상단 2줄 투톤 + 하단 자막이 한 번에 잡힙니다.</p>
+            </div>
+            <div class="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-2.5">
+              <div class="text-[12px] font-bold text-emerald-200">③ 글 · 아이디어로 5컷 쇼츠</div>
+              <p class="mt-0.5">상단 <b>💡 아이디어로 제작</b> 탭 → 아이디어 한 줄 적고 <b>스토리보드 만들기</b> → <b>그림 생성</b> → <b>성우</b> → 프리뷰 확인 → <b>내보내기</b>. 사진·영상 없이도 완성됩니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== 🧭 헷갈리는 버튼 3개 ===== -->
+        <div class="guide-step" style="border-color: rgba(244,63,94,.4); background: rgba(76,5,25,.16);">
+          <h4>🧭 헷갈리는 버튼 3개 — 이것만 구분하면 끝</h4>
+          <div class="space-y-1.5 mt-1">
+            <div class="rounded-xl border border-blue-500/35 bg-blue-500/10 p-2.5">
+              <div class="text-[12px] font-bold text-blue-200">① 9:16 꽉 채우기 — 화면 비율(크롭)</div>
+              <p class="mt-0.5">가로 영상을 세로 화면에 <b>꽉 차게 확대</b>합니다. 대신 양옆이 잘려서 <b>⬅️ 왼쪽 · ⏺️ 가운데 · ➡️ 오른쪽</b>으로 보여줄 부분을 고릅니다. 얼굴이 한쪽에 있으면 여기서 맞추세요.</p>
+            </div>
+            <div class="rounded-xl border border-amber-500/40 bg-amber-500/10 p-2.5">
+              <div class="text-[12px] font-bold text-amber-200">② 🖼️ 전체 보기 — 화면 비율(여백)</div>
+              <p class="mt-0.5">원본이 <b>1px도 잘리지 않게 축소</b>하고 남는 위·아래를 여백으로 채웁니다. 여백은 <b>🌫️ 블러 / ⬛ 검정 / ⬜ 흰색</b> 중에서 고르고, <b>🔍 영상 크기(75~135%)</b>로 여백 두께를, <b>↕️ 위아래 위치</b>로 영상 위치를 조절합니다. 가로 영상을 올리면 자동으로 켜집니다.</p>
+            </div>
+            <div class="rounded-xl border border-rose-500/40 bg-rose-500/10 p-2.5">
+              <div class="text-[12px] font-bold text-rose-200">③ 🩹 원본 자막 가리기 → 블러 — 옛 자막 지우기</div>
+              <p class="mt-0.5">화면 비율과 <b>전혀 무관</b>합니다. 영상에 이미 박혀 있는 자막 위에 <b>블러 · 다크 밴드 · 확대 밀기</b>로 덮어 가리는 기능이에요. 자막 없는 내 영상이면 <b>끄기</b>로 두세요. 내가 얹는 새 자막의 배경은 <b>자막 배경 가림막</b>에서 따로 고릅니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== 🔥 이슈·밈 프리셋 ===== -->
+        <div class="guide-step" style="border-color: rgba(245,158,11,.5); background: rgba(120,53,15,.16);">
+          <h4>🔥 이슈·밈 쇼츠 스타일 3종 — 누르면 한 번에</h4>
+          <p>프리뷰 바로 아래 <b>🔥 이슈·밈 쇼츠 스타일</b>에서 고릅니다(공통 꾸미기 맨 위에도 같은 버튼이 있어요).</p>
+          <ul class="list-disc pl-4 mt-1 space-y-0.5">
+            <li><b>🎬 기본 쇼츠</b> — 블러 여백 · 자막 75% · 기본 제목으로 되돌립니다.</li>
+            <li><b>🔥 다크 이슈형</b> — 전체 보기 + <b>검정 여백</b> + 상단 2줄 제목(<b>1줄 흰색 / 2줄 노랑</b>) + 자막 <b>74%(영상 아래)</b> + 굵은 검은 외곽선.</li>
+            <li><b>💬 화이트 커뮤니티형</b> — 전체 보기 + <b>흰 여백</b> + 상단 2줄 제목(<b>1줄 검정 / 2줄 빨강</b>) + 자막 <b>74%</b> + 굵은 외곽선.</li>
+          </ul>
+          <p>여백 색만 바꾸고 싶으면 <b>🖼️ 전체 보기</b>를 켠 뒤 <b>여백 배경 [🌫️ 블러 / ⬛ 검정 / ⬜ 흰색]</b>을 누르면 됩니다. 검정·흰색을 누르면 전체 보기로 자동 전환돼요.</p>
+        </div>
+
+        <!-- ===== 🎨 자막·제목 빠른 조절 ===== -->
+        <div class="guide-step" style="border-color: rgba(59,130,246,.45); background: rgba(30,58,138,.14);">
+          <h4>🎨 자막 · 제목 빠른 조절 — 영상을 보며 바로</h4>
+          <ul class="list-disc pl-4 mt-1 space-y-0.5">
+            <li><b>자막 위치</b> — <b>⬆️ 위(22%) / ⏺️ 가운데(50%) / ⬇️ 영상 아래(74%)</b> 버튼 또는 15~92% 슬라이더. 아래 <b>공통 꾸미기</b>의 자막 위치와 양방향으로 같이 움직입니다.</li>
+            <li><b>자막 크기</b> — 80~130%. 키우면 자막이 커지고 프리뷰·내보내기(MP4)에 똑같이 적용됩니다.</li>
+            <li><b>상단 2줄 제목</b> — <b>표시</b>를 켜고 입력칸에 적으면 <b>입력 즉시</b> 캔버스에 반영됩니다. <b>Enter(줄바꿈)</b> 또는 <b>/</b>로 2줄을 나누고, <b>✂️ 2줄로 나누기</b>를 누르면 단어 균형에 맞춰 자동으로 나눠 줍니다.</li>
+            <li><b>자동 채움</b> — 입력칸을 비우면 AI 후킹·유튜브 제목이 자동으로 상단 제목이 됩니다. 직접 고친 제목은 그대로 유지됩니다.</li>
+            <li><b>여백 두께</b> — <b>🖼️ 전체 보기</b>를 켜면 <b>🔍 영상 크기(75% 두껍게 ~ 135% 얇게)</b>와 <b>↕️ 위아래 위치</b>가 열립니다. 위아래를 비우면 제목·자막 자리가 넓어집니다.</li>
+          </ul>
+        </div>
+
         <div class="guide-step">
           <h4>① 파일 올리기 — 영상 + 사진 함께</h4>
           <p>왼쪽 위 <b>동그란 점선 박스</b>를 누르면 파일 선택창이 열립니다. 영상(MP4·MOV·WebM)과 사진(JPG·PNG·WEBP)을 함께 골라도 됩니다.</p>
@@ -2116,10 +2255,9 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
           <p><b>스토리 방향</b>에 한 문장만 적고(예: “주말 카페 투어 브이로그 톤으로”), 톤을 고른 뒤 <b>🧠 Gemini로 영상 분석 &amp; 스토리·메타 생성</b>을 누르세요. 자막 스타일·화면 레이아웃·성우 톤·BGM은 9:16 프리뷰 아래 <b>🎨 공통 꾸미기 · 오디오</b>에서 두 탭이 함께 씁니다.</p>
           <ul class="list-disc pl-4 mt-1 space-y-0.5">
             <li>영상에서 <b>키프레임을 여러 장</b>(1개면 6~8장, 여러 개면 긴 클립 3장·짧은 클립 1장) 뽑아 AI가 읽습니다 — 없는 가게 이름·가격은 지어내지 않습니다.</li>
-            <li><b>🎭 스토리·영상 컨셉 8종</b> — 유쾌한 예능 · 다큐멘터리 · 감동 · 슬픔 · 기쁨 · 담백한 브이로그 · 정보 · 반전. 컨셉을 고르면 <b>대본 말투·자막 분위기</b>가 바뀌고, 어울리는 <b>성우 톤·속도</b>까지 자동으로 맞춰집니다(직접 다시 바꿀 수 있음). 긴 영상 1개여도 흐름을 보고 <b>3~5컷</b>으로 쪼갭니다.</li>
-            <li>결과로 <b>컷 타임라인 · 유튜브 제목 · 설명 · 해시태그</b>가 한 번에 깔립니다.</li>
+            <li><b>🎭 스토리·영상 컨셉 8종</b> — 유쾌한 예능 · 다큐멘터리 · 감동 · 슬픔 · 기쁨 · 담백한 브이로그 · 정보 · 반전. 컨셉을 고르면 <b>대본 말투·자막 분위기</b>가 바뀌고, 어울리는 <b>성우 톤·속도</b>까지 자동으로 맞춰집니다.</li>
+            <li>결과로 <b>컷 타임라인 · 유튜브 제목 · 설명 · 해시태그</b>가 한 번에 깔립니다. 이 제목이 상단 2줄 제목의 기본값이 됩니다.</li>
             <li>오른쪽 <b>🎯 AI 추천 후킹 3안</b>(호기심형·직설형·반전형)을 누르면 화면 상단 타이틀이 바로 바뀝니다.</li>
-            <li><b>🖼️ 화면 레이아웃 6종</b> — 공통 꾸미기 · 오디오에서 <b>정보카드형 · 뉴스속보형 · 다이어로그형 · 밈폭발형 · 시네마틱형 · 미니멀형</b> 중 하나를 고르면, 미리보기와 <b>MP4/WebM 내보내기</b>에 화면 틀(카드·티커·말풍선·레터박스)까지 그대로 그려집니다. 기본은 기존 자막 엔진 그대로입니다.</li>
           </ul>
         </div>
 
@@ -2127,18 +2265,13 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
           <h4>③ 컷 편집 — 좌우 크롭 · 자르기 · 다시쓰기 · 성우 속도</h4>
           <p>오른쪽 <b>타임라인 세그먼트 편집</b>에서 컷마다 직접 손볼 수 있습니다.</p>
           <ul class="list-disc pl-4 mt-1 space-y-0.5">
-            <li><b>가로 영상 좌·우 위치</b>: 슬라이더를 밀면 9:16 안에서 피사체를 가운데로 맞출 수 있습니다.</li>
-            <li><b>⏱️ 대본 맞춤</b>: 컷 카드의 <b>⏱️ 대본 맞춤</b>을 누르면 그 컷 <b>길이(초)</b>가 대본·성우 분량에 맞춰지고, 패널 오른쪽 위 <b>⏱️ 전체 대본 맞춤</b>은 모든 컷을 한 번에 맞춥니다.</li>
-            <li><b>🔊 원본 현장음</b>: 컷 카드의 <b>🔊 원본 현장음</b>을 켜면 그 컷 현장 소리가 왼쪽 <b>원본 현장음 (ASMR)</b> 볼륨(기본 20%)으로 깔리고 녹화 오디오에도 들어갑니다. <b>J-Cut</b>은 기본 0.2초로 켜져 있어 다음 컷 목소리가 살짝 먼저 들어오고, 0.2/0.35/0.5초 중에서 고를 수 있습니다.</li>
-            <li><b>🎥 그림 일관성</b>: 첫 컷이 그려지면 그 그림의 색을 뽑아 <b>팔레트로 고정</b>하고, 이후 모든 컷 프롬프트에 같은 주인공·색감·조명(35mm 시네마틱 구도)을 자동으로 붙입니다.</li>
-            <li><b>💥 새 화면 연출</b>: 전환 효과에 <b>크로스 블러·빛 번짐 글로우</b>, 화면 연출에 <b>임팩트 셰이크·핸드헬드</b>, 그림 오버레이에 <b>스파크·빛망울</b>과 강도 조절이 추가되었습니다(프리뷰 = 녹화).</li>
-            <li><b>⚡ 하이라이트 후킹</b>: 영상 소리의 에너지 피크를 찾아 가장 센 3초를 <b>1번 컷</b>으로 올립니다. <b>🤖 AI 스토리</b>는 키프레임을 실제로 보내 대사를 쓰고, 컷 길이에 맞춰 글자수를 자동으로 맞춥니다(5.5자/초).</li>
-            <li><b>💰 수익화 대본 수신</b>: 수익화 스튜디오의 [🎬 독립 쇼츠 스튜디오로 보내기]를 누르면 제목·대본이 컷으로 자동으로 들어옵니다.</li>
+            <li><b>가로 영상 좌·우 위치</b>: 슬라이더를 밀면 9:16 안에서 피사체를 가운데로 맞출 수 있습니다(프리뷰 바로 아래에서도 가능).</li>
+            <li><b>⏱️ 대본 맞춤</b>: 그 컷 <b>길이(초)</b>가 대본·성우 분량에 맞춰지고, 패널 오른쪽 위 <b>⏱️ 전체 대본 맞춤</b>은 모든 컷을 한 번에 맞춥니다.</li>
+            <li><b>🔊 원본 현장음</b>: 컷 카드의 <b>🔊 원본 현장음</b>을 켜면 그 컷 현장 소리가 왼쪽 <b>원본 현장음 (ASMR)</b> 볼륨(기본 20%)으로 깔리고 녹화 오디오에도 들어갑니다. <b>J-Cut</b>은 기본 0.2초로 켜져 있어 다음 컷 목소리가 살짝 먼저 들어옵니다.</li>
             <li><b>시작·끝(초)</b>: 영상에서 쓸 구간을 초 단위로 직접 지정합니다. <b>배속</b>과 함께 즉시 프리뷰에 반영됩니다.</li>
             <li><b>✨ AI 다시쓰기</b>: 마음에 안 드는 한 컷의 대본·자막만 다시 씁니다.</li>
-            <li><b>성우 톤·속도</b>: 프리뷰 아래 <b>🎨 공통 꾸미기 · 오디오</b>에서 <b>무료 성우 8종 톤 프리셋</b>(선히 밝은 톤 +2Hz/1.12x · 인준 다큐 톤 0.92x · 선히 감성 톤 −2Hz/0.96x 등)을 🔊 샘플로 들어보고 고릅니다. 스토리 톤(컨셉)을 고르면 그 컨셉에 어울리는 성우 톤·속도가 자동으로 맞춰지고, 마음에 안 들면 직접 다시 고르면 됩니다. 속도 1.0x~1.3x는 그 위에 곱해지고, 컷 카드에서 컷별로도 바꿀 수 있습니다. 내보내기 전에 성우 음성이 빠진 컷은 자동으로 채웁니다.</li>
-            <li><b>성우 생성</b>을 누르면 무료 서버 성우(MP3)가 입혀지고 단어별 강조 타이밍이 맞춰집니다.</li>
-            <li><b>🩹 원본 자막 가리기</b>(프리뷰 아래): 영상에 이미 박힌 자막을 <b>블러 / 다크 밴드 / 확대 밀기</b>로 덮습니다. 컷 카드의 <b>원본 자막 가리기</b> 드롭다운으로 컷마다 예외를 두고, 내가 얹는 새 자막 배경은 옆의 <b>자막 배경 가림막</b>에서 따로 고르면 됩니다.</li>
+            <li><b>성우 톤·속도</b>: <b>무료 성우 8종 톤 프리셋</b>을 🔊 샘플로 들어보고 고릅니다. 컨셉을 고르면 어울리는 톤·속도가 자동으로 맞춰지고, 속도 1.0x~1.3x는 그 위에 곱해집니다.</li>
+            <li><b>🩹 원본 자막 가리기</b>: 영상에 박힌 자막을 <b>블러 / 다크 밴드 / 확대 밀기</b>로 덮습니다. 컷마다 예외를 둘 수 있습니다.</li>
           </ul>
         </div>
 
@@ -2146,63 +2279,9 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
           <h4>④ 내보내기 — MP4/WebM + SRT + 업로드 세트</h4>
           <p>상단 <b>내보내기</b> 버튼을 누르면 세 가지 방법이 나옵니다.</p>
           <ul class="list-disc pl-4 mt-1 space-y-0.5">
-            <li><b>방법 1 · 바로 녹화</b>: 영상 길이만큼 실시간으로 그려서 저장합니다(진행률 % 표시). MP4가 되면 <b>.mp4</b>, 안 되면 <b>.webm</b>으로 저장됩니다.</li>
+            <li><b>방법 1 · 바로 녹화</b>: 영상 길이만큼 실시간으로 그려서 저장합니다(진행률 % 표시). MP4가 되면 <b>.mp4</b>, 안 되면 <b>.webm</b>으로 저장됩니다. 프리뷰와 녹화는 같은 캔버스라 <b>지금 보이는 그대로</b> 나옵니다.</li>
             <li><b>방법 3 · .srt 자막</b>: 컷 타임라인 기준 자막 파일을 받아 캡컷·유튜브 스튜디오에 올리면 자막을 다시 손볼 수 있습니다.</li>
             <li><b>📋 유튜브 업로드 세트 복사</b>: 오른쪽 <b>유튜브 제목·태그</b> 탭에서 제목·설명·해시태그·고정 댓글을 한 번에 복사합니다.</li>
-          </ul>
-        </div>
-
-        <div class="guide-step" style="border-color: rgba(245,158,11,.45); background: rgba(120,53,15,.14);">
-          <h4>💡 아이디어로 제작 탭 — 글만 주면 5컷 쇼츠</h4>
-          <p>상단 탭에서 <b>💡 아이디어로 제작</b>을 누르면 왼쪽이 아이디어 전용 화면으로 바뀝니다. 오른쪽 9:16 프리뷰·자막·성우·BGM·내보내기는 그대로 함께 씁니다.</p>
-          <ul class="list-disc pl-4 mt-1 space-y-0.5">
-            <li><b>1. 스토리보드</b> — 아이디어 한 줄(예: “월요일마다 커피가 간절한 이유”)을 적고 장르·화풍·주인공 외형을 고른 뒤 버튼을 누르면 5컷 대사·자막·그림 프롬프트가 깔립니다.</li>
-            <li><b>⚡ 주제 추천</b> — “오늘 뭐 찍지?” 싶으면 누르세요. 조회수가 나올 만한 주제 3안을 눌러 바로 넣을 수 있습니다.</li>
-            <li><b>🔗 링크 → 5컷</b> — 뉴스·블로그 링크는 본문, 유튜브 링크는 자막을 읽어 참고 자료로 씁니다.</li>
-            <li><b>2. 그림 생성</b> — 무료 Pollinations가 기본입니다. 실패하면 같은 컷을 내장 모션그래픽으로 보여 줍니다(빈 화면 없음).</li>
-            <li><b>3. 성우</b> — 대화 모드(A 여성 · B 남성)로 자동 교차되고, 무음 자동 제거로 컷 길이가 말소리에 맞춰집니다.</li>
-            <li><b>🎨 다시 그리기</b> — 컷 카드의 수정 요청칸에 “더 밝게”, “비 오는 밤”처럼 쓰고 누르면 그 컷만 다시 그립니다.</li>
-            <li><b>📊 카드 컷</b> — 숫자·비교 컷은 그림 대신 선명한 인포그래픽 카드로 그립니다(체크로 직접 바꿀 수 있음).</li>
-            <li><b>🎥 카메라 모션</b> — 줌인·줌아웃·좌우 패닝·임팩트 흔들림을 컷마다 고를 수 있습니다.</li>
-            <li><b>➡️ 편집기로</b> — 아이디어 컷을 그대로 타임라인에 두고 내 사진·영상을 추가하면 뒤에 이어 붙습니다.</li>
-            <li><b>🔁 루프 연결 1초</b> — 마지막 1초 → 첫 1초를 이어 재생해 무한 루프가 자연스러운지 확인합니다.</li>
-            <li><b>📌 시리즈 · 💾 프로젝트</b> — 시리즈는 장르·화풍·연출 설정을, 프로젝트는 대본·그림까지 여러 개 저장·불러오기합니다.</li>
-            <li><b>📱 실제 UI</b> — 프리뷰 위에 유튜브·릴스 버튼과 제목을 엎어 보여 줍니다. 자막이 버튼에 가리는지 확인용이고, 녹화 파일에는 들어가지 않습니다.</li>
-            <li><b>🛡️ 세이프존</b> — 프리뷰 아래 <b>세이프존</b>을 누르면 쇼츠·릴스 우측 버튼 영역과 하단 설명 영역이 표시됩니다. 미리보기 전용이고 녹화에는 들어가지 않습니다.</li>
-            <li><b>🪝 오프닝 후킹 6종</b> — 아이디어 탭에서 <b>질문형 · 충격 반전형 · 숫자 강조형 · 공감 썰형 · 경고형 · 비밀 공개형</b> 중 하나를 고르면 그 공식이 대본 생성 프롬프트에 들어가 <b>1번 컷(0~3초)</b>이 그 톤으로 시작합니다. AI가 실패해 기본 템플릿으로 대체될 때도 1번 컷에 그 공식이 적용됩니다.</li>
-          </ul>
-        </div>
-
-        <div class="guide-step" style="border-color: rgba(56,189,248,.45); background: rgba(8,47,73,.18);">
-          <h4>📊 아이디어 탭 새 도구 10가지</h4>
-          <ul class="list-disc pl-4 mt-1 space-y-0.5">
-            <li><b>📊 바이럴 점수 진단</b> — 대본의 3초 후킹·전개 리듬·CTA·사운드를 100점으로 채점하고, 고칠 곳을 카드로 알려 줍니다. 스토리보드를 만들면 기기 안 규칙 점수가 먼저 뜨고, <b>🔍 AI 진단</b>을 누르면 Gemini가 대본을 읽고 다시 채점합니다(실패하면 로컬 점수로 안내).</li>
-            <li><b>🎯 A/B 후킹 3안</b> — 오프닝 첫 줄을 궁금증·숫자·반전 같은 다른 톤으로 3안 보여 줍니다. 카드를 누르면 <b>1번 컷 자막·대사와 상단 배너</b>에 바로 적용되고, <b>🎲 다시 뽑기</b>로 새 3안을 받습니다.</li>
-            <li><b>🎨 브랜드 킷</b> — 채널 색(상단 배너)·자막 폰트·자막 스타일·워터마크·환경음·마스코트를 한 묶음으로 저장해 1클릭으로 적용합니다. 같은 이름이 편집 탭 <b>채널 프리셋</b>에도 함께 등록됩니다.</li>
-            <li><b>🌧️ 환경음</b> — 빗소리·모닥불·카페·바람·도시 소음을 BGM과 <b>별도 볼륨</b>으로 깝니다. 재생·녹화 오디오 믹서에 함께 들어가고, <b>▶ 미리듣기</b>로 먼저 확인할 수 있습니다.</li>
-            <li><b>🗣️ 화자 A/B 티키타카</b> — 컷 카드에서 화자를 A(질문자)·B(전문가)로 바꾸면 <b>화자별 목소리</b>로 성우가 갈라지고, 자막 위에 <b>A/B 라벨</b>이 붙습니다. 왼쪽에서 A·B 목소리와 라벨 켜기를 고르세요.</li>
-            <li><b>🌐 1클릭 다국어 복제</b> — 제목·자막·대사를 영어·일본어·스페인어·중국어로 바꿔 글로벌 쇼츠로 내보냅니다. <b>↩</b>를 누르면 원본으로 돌아가고, 번역본 성우는 기기 음성(그 언어)로 읽습니다(서버 무료 성우는 한국어 전용).</li>
-            <li><b>🐱 마스코트 · 🔴 바이럴 오버레이</b> — 9:16 캔버스에 고양이·로봇·여우·곰 아바타와 뉴스 속보바·카톡 말풍선·베댓 카드를 그립니다. 프리뷰뿐 아니라 <b>녹화 영상에도 함께 들어갑니다</b>.</li>
-            <li><b>🎛️ 화면 효과 3종</b> — <b>실시간 음파 파형</b>(BGM 에너지가 막대로), <b>BGM 비트 펄스</b>(저역에 맞춰 테두리가 울림), <b>마지막 1.5초 구독 엔드카드</b>(구독·좋아요 유도 카드)를 각각 켜고 끕니다. 켜면 프리뷰·녹화에 함께 들어가고, 기본은 모두 꺼짐입니다.</li>
-          </ul>
-        </div>
-
-        <div class="guide-step" style="border-color: rgba(16,185,129,.45); background: rgba(6,78,59,.18);">
-          <h4>🆕 이번에 추가된 기능</h4>
-          <ul class="list-disc pl-4 mt-1 space-y-0.5">
-            <li><b>🖼️ 전체 보기(블러 배경)</b> — 가로 영상(16:9 등)을 9:16 세로 캔버스에 <b>좌우 잘림 없이 원본 비율 그대로</b> 넣고, 남는 위·아래를 같은 영상의 블러 배경으로 채웁니다. 프리뷰 바로 아래 <b>[9:16 꽉 채우기 / 🖼️ 전체 보기]</b> 버튼으로 켜고 끄며, 가로 영상을 올리면 자동으로 켜집니다. 전체 보기에서는 <b>↕️ 위아래 위치(-40~+40%)</b>와 <b>🔍 영상 크기(75~135%, 키우면 위아래 블러가 얇아짐)</b>를 같은 자리에서 조절하고 [↺ 초기화]로 되돌립니다.</li>
-            <li><b>↔️ 프리뷰 아래 좌우 위치</b> — 9:16 캔버스 바로 밑에서 <b>[⬅️ 왼쪽 / ⏺️ 가운데 / ➡️ 오른쪽]</b>과 슬라이더로 <b>지금 보이는 컷</b>의 좌우 위치를 바로 잡습니다(아래 컷 카드와 양방향 동기화). 전체 보기 중에 누르면 9:16 꽉 채우기로 바꿔 적용하고 안내를 띄웁니다.</li>
-            <li><b>🔎 유튜브 검색 — 전체 / 🎬 일반 영상 / 📱 쇼츠</b> — 검색 종류를 골라 서버에 <b>type</b>으로 넘깁니다. 일반 영상은 유튜브 동영상 필터로 쇼츠 선반을 빼고 가로·롱폼만, 쇼츠는 세로 쇼츠만 받아 카드에 <b>🎬 일반 / 📱 쇼츠</b> 배지로 구분됩니다.</li>
-            <li><b>🔇 무음 자동 컷</b> — 업로드한 영상의 소리를 브라우저가 분석해(무음 기준·최소 무음 조절) 발화 구간만 찾아 줍니다. <b>[무음 구간 찾기] → [컷 분할·압축]</b>을 누르면 무음이 빠지고 발화 구간만 컷으로 남습니다. 대본·성우는 각 발화 구간의 첫 조각에 남아 있으니 필요하면 <b>[성우 생성]</b>으로 다시 맞춰 주세요.</li>
-            <li><b>🎯 강조 키워드 자동 줌인</b> — 컷의 강조 단어가 나오는 타이밍에 화면이 1.0x→1.08x로 부드럽게 줌인했다가 돌아옵니다. 프리뷰 아래 <b>[강조 줌인]</b>으로 켜고 끕니다.</li>
-            <li><b>📊 상단 진행 바 + 🎬 레터박스</b> — 영상 맨 위 0→100% 게이지와 상하 검은 띠를 각각 토글로 켭니다. 상단 타이틀 배너와 함께 켜면 배너가 띠 아래로 내려가 겹치지 않습니다.</li>
-            <li><b>⏸ 컷별 배속·1초 정지</b> — 컷 카드에서 배속(1.0x·1.15x·1.25x·1.5x)과 <b>[⏸ 1초 정지]</b>를 고릅니다. 정지는 그 컷의 결정적 순간(강조 단어 타이밍)을 같은 프레임으로 1초 붙잡습니다.</li>
-            <li><b>🎨 장르 10 · 화풍 10</b> — 장르를 고르면 어울리는 화풍·파티클·환경음·BGM이 자동으로 맞춰집니다. 화풍은 8K 실사·사이버펑크·유화·인포그래픽·픽셀·수채화까지 늘었습니다.</li>
-            <li><b>⚡ turbo 병렬 생성 · 고속 해상도</b> — 비주얼 카드에서 모델(turbo)과 <b>[병렬 동시 생성]</b>을 켜면 여러 컷을 동시에 뽑습니다. <b>[⚡ 고속 해상도]</b>를 켜면 576×1024(9:16 경량)로 요청해 생성 시간을 더 줄이고, 끄면 768×1344로 선명하게 뽑습니다. 내보내기 영상 해상도는 그대로입니다. 막히면 45초 순차 방식으로 자동 대체합니다.</li>
-            <li><b>🤗 Hugging Face FLUX.1-schnell</b> — 이미지 엔진에서 <b>🤗 HF FLUX.1-schnell</b>을 고르면 브라우저가 HF에 직접 요청해 1장을 2~4초에 뽑습니다. 토큰은 <b>huggingface.co/settings/tokens</b>에서 무료 <b>Read</b> 토큰을 만들어 상단 <b>🔑 API 설정</b>에 붙여 넣으면 됩니다(이 브라우저에만 저장). 토큰이 없거나 한도가 차면 무료 Pollinations Turbo로 자동 대체됩니다.</li>
-            <li><b>🎥 카메라 무빙 5종 · 글리치 전환 · SFX 6종</b> — 컷마다 줌인·줌아웃·좌 패닝·우 패닝·충격 흔들림을 지정하고, 전환 효과에 <b>[글리치]</b>를 더했습니다. 효과음은 심장박동·글리치·셔터·라이저·팝·스우시를 전환/컷별로 고르고 ▶로 미리 듣습니다.</li>
-            <li><b>🤖 탈 AI 말투 · 🎲 컷별 재생성</b> — 내 말투 샘플을 넣으면 생성 지시에 반영되고, 토글을 켜면 받은 대본을 한 번 더 사람 말투로 다듬습니다. 컷 카드에서 <b>[🎲 이 컷만 다시 뽑기]</b>(시드 유지)와 <b>[📷 내 사진/클립]</b>으로 한 컷만 바꿀 수 있습니다.</li>
-            <li><b>🧭 3단계 진행 바</b> — 아이디어 탭 맨 위에서 1. 기획 → 2. 이미지·음성 → 3. 렌더링 진행률을 한눈에 봅니다.</li>
           </ul>
         </div>
 
@@ -2216,12 +2295,45 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
           </ul>
         </div>
 
+        <details class="guide-step">
+          <summary class="cursor-pointer text-[12.5px] font-extrabold text-amber-200">💡 아이디어로 제작 탭 — 글만 주면 5컷 쇼츠 (펼치기)</summary>
+          <p class="mt-1.5">상단 탭에서 <b>💡 아이디어로 제작</b>을 누르면 왼쪽이 아이디어 전용 화면으로 바뀝니다. 오른쪽 9:16 프리뷰·자막·성우·BGM·내보내기는 그대로 함께 씁니다.</p>
+          <ul class="list-disc pl-4 mt-1 space-y-0.5">
+            <li><b>1. 스토리보드</b> — 아이디어 한 줄(예: “월요일마다 커피가 간절한 이유”)을 적고 장르·화풍·주인공 외형을 고른 뒤 버튼을 누르면 5컷 대사·자막·그림 프롬프트가 깔립니다.</li>
+            <li><b>⚡ 주제 추천</b> — “오늘 뭐 찍지?” 싶으면 누르세요. 조회수가 나올 만한 주제 3안을 눌러 바로 넣을 수 있습니다.</li>
+            <li><b>🔗 링크 → 5컷</b> — 뉴스·블로그 링크는 본문, 유튜브 링크는 자막을 읽어 참고 자료로 씁니다.</li>
+            <li><b>2. 그림 생성</b> — 무료 Pollinations가 기본입니다. 실패하면 같은 컷을 내장 모션그래픽으로 보여 줍니다(빈 화면 없음).</li>
+            <li><b>3. 성우</b> — 대화 모드(A 여성 · B 남성)로 자동 교차되고, 무음 자동 제거로 컷 길이가 말소리에 맞춰집니다.</li>
+            <li><b>🎨 다시 그리기 / 📊 카드 컷 / 🎥 카메라 모션</b> — 컷마다 그림·인포그래픽·움직임을 바꿉니다.</li>
+            <li><b>➡️ 편집기로</b> — 아이디어 컷을 그대로 타임라인에 두고 내 사진·영상을 추가하면 뒤에 이어 붙습니다.</li>
+            <li><b>🔁 루프 연결 1초</b> — 마지막 1초 → 첫 1초를 이어 재생해 무한 루프가 자연스러운지 확인합니다.</li>
+            <li><b>📌 시리즈 · 💾 프로젝트</b> — 시리즈는 장르·화풍·연출 설정을, 프로젝트는 대본·그림까지 여러 개 저장·불러오기합니다.</li>
+            <li><b>📱 실제 UI · 🛡️ 세이프존</b> — 유튜브·릴스 버튼과 제목이 자막을 가리는지 미리보기 전용으로 확인합니다(녹화에는 안 들어감).</li>
+            <li><b>🪝 오프닝 후킹 6종</b> — 질문형 · 충격 반전형 · 숫자 강조형 · 공감 썰형 · 경고형 · 비밀 공개형 중 하나를 고르면 <b>1번 컷(0~3초)</b>이 그 톤으로 시작합니다.</li>
+          </ul>
+        </details>
+
+        <details class="guide-step">
+          <summary class="cursor-pointer text-[12.5px] font-extrabold text-emerald-200">📚 고급 기능 전체 목록 (펼치기)</summary>
+          <ul class="list-disc pl-4 mt-1 space-y-0.5">
+            <li><b>🎬 화면 레이아웃 7종</b> — 기본 · 정보카드형 · 뉴스속보형 · 다이어로그형 · 밈폭발형 · 시네마틱형 · 미니멀형. 미리보기와 녹화에 틀(카드·티커·말풍선·레터박스)까지 그대로 그려집니다.</li>
+            <li><b>📊 바이럴 점수 진단 · 🎯 A/B 후킹 3안 · 🎨 브랜드 킷 · 🌧️ 환경음 · 🗣️ 화자 A/B · 🌐 다국어 복제</b> — 아이디어 탭의 제작 도구입니다.</li>
+            <li><b>🐱 마스코트 · 🔴 바이럴 오버레이 · 🎛️ 음파 파형 · 💓 비트 펄스 · 🎬 구독 엔드카드</b> — 켜면 프리뷰·녹화에 함께 들어갑니다(기본 꺼짐).</li>
+            <li><b>🔇 무음 자동 컷</b> — 발화 구간만 찾아 컷으로 남깁니다. <b>[무음 구간 찾기] → [컷 분할·압축]</b>.</li>
+            <li><b>🎯 강조 키워드 자동 줌인 · 📊 상단 진행 바 · 🎬 레터박스 · ⏸ 컷별 배속·1초 정지</b> — 프리뷰 아래 토글과 컷 카드에서 켭니다.</li>
+            <li><b>🎨 장르 10 · 화풍 10 · ⚡ turbo 병렬 생성 · 🤗 Hugging Face FLUX.1-schnell</b> — 그림 생성 속도와 화풍을 고릅니다.</li>
+            <li><b>🎥 카메라 무빙 5종 · 글리치 전환 · SFX 6종 · 🤖 탈 AI 말투 · 🎲 컷별 재생성</b>.</li>
+            <li><b>🏷️ 채널 프리셋 · 워터마크</b> — 공통 꾸미기 아래 접힌 카드에서 저장·불러오기합니다.</li>
+          </ul>
+        </details>
+
         <div class="guide-step">
           <h4>💡 더 유용한 것들</h4>
           <ul class="list-disc pl-4 space-y-0.5">
             <li><kbd>Space</kbd> 재생/정지 · <kbd>←</kbd><kbd>→</kbd> 1초 이동 · <kbd>Ctrl</kbd>+<kbd>Z</kbd> 되돌리기</li>
             <li><b>☀️/🌙</b> 버튼으로 밝은 화면·어두운 화면을 바꿀 수 있고, 선택은 기억됩니다.</li>
             <li>작업은 자동 저장됩니다. 상단 <b>🔒</b>를 누르면 다시 PIN을 넣어야 열립니다.</li>
+            <li>설정·프로젝트는 이 브라우저(localStorage)에만 저장됩니다. 기기를 바꾸면 새로 시작합니다.</li>
           </ul>
         </div>
       </div>
@@ -2294,6 +2406,8 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
         fitMode: 'cover',        // ‘cover’ = 9:16 꽉 채우기(기본) · ‘contain_blur’ = 전체 보기(블러 배경)
         containScale: 100,       // 🖼️ 전체 보기 전용 — 영상 크기/블러 두께 (75~135%, 100=원본 가로 맞춤)
         containY: 0,             // 🖼️ 전체 보기 전용 — 위아래 위치 (-40~+40%, +면 아래로)
+        containBg: 'blur',       // 🖼️ 전체 보기 여백 — 'blur'(같은 영상 블러) | 'black'(검정) | 'white'(흰색)
+        captionScale: 100,       // 자막 크기 % (80~130) — 프리뷰 아래 빠른 조절과 공통
         waveform: false,         // 실시간 음파 파형
         beatPulse: false,        // BGM 비트 펄스
         endcard: true,           // 마지막 1.5초 구독 엔드카드
@@ -2464,6 +2578,8 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
       if (g('toggleEndFade')) g('toggleEndFade').checked = state.settings.endFade !== false;
       if (g('toggleFitMode')) g('toggleFitMode').checked = state.settings.fitMode === 'contain_blur';
       paintFitModeCard();
+      paintStylePresetUI();
+      syncQuickControls();
 
       paintApiDot();
     }
@@ -2632,6 +2748,8 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
             fitMode: state.settings.fitMode === 'contain_blur' ? 'contain_blur' : 'cover',
             containScale: containScaleValue(),
             containY: containYValue(),
+            containBg: containBgValue(),
+            captionScale: captionScaleValue(),
           },
         };
         localStorage.setItem('shorts_ai_studio_autosave_v2', JSON.stringify(payload));
@@ -2688,6 +2806,8 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
           if (parsed.styles.fitMode) state.settings.fitMode = parsed.styles.fitMode === 'contain_blur' ? 'contain_blur' : 'cover';
           if (parsed.styles.containScale != null) state.settings.containScale = Math.max(75, Math.min(135, Number(parsed.styles.containScale) || 100));
           if (parsed.styles.containY != null) state.settings.containY = Math.max(-40, Math.min(40, Number(parsed.styles.containY) || 0));
+          if (parsed.styles.containBg) state.settings.containBg = (parsed.styles.containBg === 'black' || parsed.styles.containBg === 'white') ? parsed.styles.containBg : 'blur';
+          if (parsed.styles.captionScale != null) state.settings.captionScale = Math.max(80, Math.min(130, Number(parsed.styles.captionScale) || 100));
           syncSettingsUI();
         }
         if (parsed.idea && (allIdea || parsed.mode === 'idea')) applyIdeaCfg(parsed.idea);
@@ -3874,6 +3994,7 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
       renderHookOptions();
       const hookInDemo = document.getElementById('topHookInput');
       if (hookInDemo) hookInDemo.value = '';
+      syncQuickControls();
 
       renderClips();
       renderStoryArc();
@@ -5744,6 +5865,18 @@ ${clipMetaLines.join('\n')}
       ctx.drawImage(el, sx, sy, sw, sh, -W / 2 + (panX || 0), -H / 2 + (panY || 0), W, H);
     }
 
+    /* 🖼️ 전체 보기 여백 — blur | black | white */
+    function containBgValue() {
+      const v = String(state.settings.containBg || 'blur');
+      return v === 'black' || v === 'white' ? v : 'blur';
+    }
+
+    /* 자막 크기 % (80~130) */
+    function captionScaleValue() {
+      const v = Number(state.settings.captionScale);
+      return isFinite(v) && v > 0 ? Math.max(80, Math.min(130, v)) : 100;
+    }
+
     /* 🖼️ 전체 보기 전용 — 영상 크기(블러 두께) · 위아래 위치 */
     function containScaleValue() {
       const v = Number(state.settings.containScale);
@@ -5775,6 +5908,142 @@ ${clipMetaLines.join('\n')}
       if (!o.skipRender) renderPreviewFrame(state.currentTime);
     }
 
+    /* 🖼️ 여백 배경(블러/검정/흰색) — 전체 보기일 때만 의미가 있으므로 검정·흰색을 고르면 전체 보기로 전환 */
+    function setContainBg(bg, opts) {
+      const o = opts || {};
+      const next = bg === 'black' || bg === 'white' ? bg : 'blur';
+      state.settings.containBg = next;
+      if (next !== 'blur' && state.settings.fitMode !== 'contain_blur') {
+        setFitMode('contain_blur', { skipRender: true, skipSave: true });
+      }
+      paintContainBgUI();
+      paintContainFitUI();
+      paintStylePresetUI();
+      if (!o.skipSave) saveSettings();
+      if (!o.skipRender) renderPreviewFrame(state.currentTime);
+      if (!o.quiet) {
+        showToast(next === 'blur' ? '🌫️ 여백 배경: 같은 영상 블러'
+          : next === 'black' ? '⬛ 여백 배경: 검정 (다크 이슈형)'
+          : '⬜ 여백 배경: 흰색 (화이트 커뮤니티형)', 'info');
+      }
+    }
+
+    function paintContainBgUI() {
+      const bg = containBgValue();
+      const label = document.getElementById('containBgVal');
+      if (label) label.textContent = bg === 'white' ? '흰색' : bg === 'black' ? '검정' : '블러';
+      document.querySelectorAll('[data-contain-bg]').forEach((b) => {
+        const on = b.getAttribute('data-contain-bg') === bg;
+        b.classList.toggle('ring-1', on);
+        b.classList.toggle('ring-blue-400', on);
+        b.classList.toggle('text-blue-200', on);
+        b.classList.toggle('border-blue-500/60', on);
+        b.classList.toggle('bg-blue-500/15', on);
+      });
+    }
+
+    /* 🔥 이슈·밈 쇼츠 스타일 프리셋 — 다크 이슈형 / 화이트 커뮤니티형 / 기본 복원 */
+    function applyShortsStylePreset(kind, opts) {
+      const o = opts || {};
+      const k = kind === 'dark' || kind === 'white' ? kind : 'base';
+      const capY = document.getElementById('captionYSlider');
+      const capStyle = document.getElementById('captionStyleSelect');
+      const capBg = document.getElementById('captionBgSelect');
+      const tglTitle = document.getElementById('toggleTitleBanner');
+
+      if (k === 'base') {
+        state.settings.containBg = 'blur';
+        state.settings.containScale = 100;
+        state.settings.containY = 0;
+        state.settings.captionScale = 100;
+        setFitMode('cover', { skipRender: true, skipSave: true });
+        if (capY) capY.value = '75';
+        if (capStyle) capStyle.value = 'capcut';
+        if (capBg) capBg.value = 'none';
+        if (tglTitle) tglTitle.checked = false;
+      } else {
+        state.settings.containBg = k === 'dark' ? 'black' : 'white';
+        setFitMode('contain_blur', { skipRender: true, skipSave: true });
+        if (capY) capY.value = '74';
+        if (capStyle) capStyle.value = 'capcut';
+        if (capBg) capBg.value = 'none';
+        if (tglTitle) tglTitle.checked = true;
+      }
+      syncCaptionYValue();
+      paintContainBgUI();
+      paintContainFitUI();
+      paintFitModeCard();
+      paintStylePresetUI();
+      syncQuickControls();
+      saveSettings();
+      saveProjectAutosave();
+      renderPreviewFrame(state.currentTime);
+      if (!o.quiet) {
+        showToast(k === 'base'
+          ? '🎬 기본 쇼츠 스타일로 되돌렸습니다 (블러 배경 · 자막 75% · 제목 기본).'
+          : k === 'dark'
+            ? '🔥 다크 이슈형 — 전체 보기 · 검정 여백 · 흰/노랑 2줄 제목 · 하단 자막(74%)을 한 번에 세팅했습니다.'
+            : '💬 화이트 커뮤니티형 — 전체 보기 · 흰 여백 · 검정/빨강 2줄 제목 · 하단 자막(74%)을 한 번에 세팅했습니다.',
+          'success');
+      }
+      return k;
+    }
+
+    /* 지금 세팅이 어느 프리셋인지 버튼에 표시 */
+    function paintStylePresetUI() {
+      const dark = state.settings.fitMode === 'contain_blur' && containBgValue() === 'black';
+      const white = state.settings.fitMode === 'contain_blur' && containBgValue() === 'white';
+      const active = dark ? 'dark' : white ? 'white' : 'base';
+      document.querySelectorAll('[data-style-preset]').forEach((b) => {
+        const on = b.getAttribute('data-style-preset') === active;
+        b.classList.toggle('ring-1', on);
+        b.classList.toggle('ring-amber-400', on);
+        b.classList.toggle('text-white', on);
+        b.classList.toggle('border-amber-400/70', on);
+        b.classList.toggle('bg-amber-500/20', on);
+      });
+    }
+
+    /* 🎨 자막 · 제목 빠른 조절 카드를 현재 값으로 맞춘다 (아래 공통 꾸미기와 양방향) */
+    function syncQuickControls() {
+      const capY = document.getElementById('captionYSlider');
+      const y = Number(capY ? capY.value : 75) || 75;
+      const qy = document.getElementById('quickCaptionYSlider');
+      if (qy && Number(qy.value) !== y) qy.value = String(y);
+      const qyv = document.getElementById('quickCaptionYVal');
+      if (qyv) qyv.textContent = y + '%';
+      document.querySelectorAll('[data-quick-caption-y]').forEach((b) => {
+        const on = Math.abs(Number(b.getAttribute('data-quick-caption-y')) - y) <= 1;
+        b.classList.toggle('ring-1', on);
+        b.classList.toggle('ring-blue-400', on);
+        b.classList.toggle('text-blue-200', on);
+        b.classList.toggle('border-blue-500/60', on);
+        b.classList.toggle('bg-blue-500/15', on);
+      });
+      const sc = Math.round(captionScaleValue());
+      const qs = document.getElementById('quickCaptionScaleSlider');
+      if (qs && Number(qs.value) !== sc) qs.value = String(sc);
+      const qsv = document.getElementById('quickCaptionScaleVal');
+      if (qsv) qsv.textContent = sc + '%';
+      const tgl = document.getElementById('toggleTitleBanner');
+      const qt = document.getElementById('quickTitleToggle');
+      if (qt && tgl && qt.checked !== !!tgl.checked) qt.checked = !!tgl.checked;
+      const qi = document.getElementById('quickTitleInput');
+      if (qi && document.activeElement !== qi) {
+        const v = String(state.topHook || '');
+        if (qi.value !== v) qi.value = v;
+      }
+      const note = document.getElementById('quickTitleNote');
+      if (note) {
+        const auto = String(state.ytMeta.title || state.storyArc.hook || '').trim();
+        note.innerHTML = state.topHook
+          ? '직접 넣은 제목이 적용 중입니다. <b class="text-slate-300">Enter 또는 /</b> 로 2줄 투톤.'
+          : (auto
+              ? '지금은 자동 제목 <b class="text-slate-300">' + esc(auto.slice(0, 40)) + '</b> 이(가) 나옵니다. 입력하면 바로 바뀝니다.'
+              : '비우면 AI·유튜브 제목이 자동으로 들어갑니다. 입력하는 즉시 프리뷰에 반영됩니다.');
+      }
+    }
+
     /* 🖼️ 전체 보기 전용 컨트롤(위아래 위치·크기)을 현재 값으로 다시 칠한다 */
     function paintContainFitUI() {
       const onMode = state.settings.fitMode === 'contain_blur';
@@ -5798,6 +6067,7 @@ ${clipMetaLines.join('\n')}
         b.classList.toggle('border-blue-500/60', on);
         b.classList.toggle('bg-blue-500/15', on);
       });
+      paintContainBgUI();
     }
 
     /* 🖼️ 전체 보기(블러 배경) — 원본 비율 그대로(contain) + 남는 위·아래를 같은 미디어의 블러로 채운다.
@@ -5808,18 +6078,28 @@ ${clipMetaLines.join('\n')}
     function drawContainBlurFrame(ctx, el, vw, vh, seg, W, H, zoom, panX, panY, filterParts) {
       const sW = Math.max(1, Number(vw) || 1080);
       const sH = Math.max(1, Number(vh) || 1920);
-      const blurPx = Math.max(10, Math.round(W * 0.041));   // 540 기준 22px
-      const bgScale = Math.max(W / sW, H / sH) * 1.16;
-      const bw = sW * bgScale;
-      const bh = sH * bgScale;
+      const bgMode = containBgValue();
 
-      /* ① 블러 배경 레이어 */
-      ctx.save();
-      ctx.filter = ['blur(' + blurPx + 'px) brightness(0.62) saturate(1.05)']
-        .concat(Array.isArray(filterParts) ? filterParts.filter(Boolean) : [])
-        .join(' ');
-      ctx.drawImage(el, W / 2 - bw / 2, H / 2 - bh / 2, bw, bh);
-      ctx.restore();
+      /* ① 배경 레이어 — 블러 / 검정 / 흰색 (프리뷰·녹화 공통) */
+      if (bgMode === 'blur') {
+        const blurPx = Math.max(10, Math.round(W * 0.041));   // 540 기준 22px
+        const bgScale = Math.max(W / sW, H / sH) * 1.16;
+        const bw = sW * bgScale;
+        const bh = sH * bgScale;
+        ctx.save();
+        ctx.filter = ['blur(' + blurPx + 'px) brightness(0.62) saturate(1.05)']
+          .concat(Array.isArray(filterParts) ? filterParts.filter(Boolean) : [])
+          .join(' ');
+        ctx.drawImage(el, W / 2 - bw / 2, H / 2 - bh / 2, bw, bh);
+        ctx.restore();
+      } else {
+        /* 깔끔한 단색 여백 — 이슈·밈 쇼츠(검정/흰색) 스타일 */
+        ctx.save();
+        ctx.filter = 'none';
+        ctx.fillStyle = bgMode === 'white' ? '#ffffff' : '#000000';
+        ctx.fillRect(-W, -H, W * 3, H * 3);
+        ctx.restore();
+      }
 
       /* ② 전경 레이어 — 원본 비율 유지, 중앙 배치
          · 전체 보기에서는 원본이 1px도 잘리면 안 되므로 컷별 좌우 위치(panX)는 적용하지 않고 항상 중앙에 둔다
@@ -5875,7 +6155,7 @@ ${clipMetaLines.join('\n')}
       const hint = document.getElementById('fitModeHint');
       if (hint) {
         hint.textContent = onMode
-          ? '원본 비율 유지 · 위·아래 블러 — 좌우 위치는 9:16 꽉 채우기에서 씁니다.'
+          ? '원본 비율 유지 · 위·아래 ' + (containBgValue() === 'white' ? '흰색' : containBgValue() === 'black' ? '검정' : '블러') + ' 여백 — 좌우 위치는 9:16 꽉 채우기에서 씁니다.'
           : '9:16을 꽉 채우는 크롭 — 좌우 위치를 쓸 수 있습니다.';
         hint.classList.toggle('text-amber-300/80', onMode);
         hint.classList.toggle('text-slate-500', !onMode);
@@ -5972,6 +6252,7 @@ ${clipMetaLines.join('\n')}
       const slider = document.getElementById('captionYSlider');
       const out = document.getElementById('captionYVal');
       if (slider && out) out.textContent = `${Number(slider.value) || 75}%`;
+      syncQuickControls();
     }
 
     function drawWordHighlightCaption(ctx, W, H, seg, localTime, progress) {
@@ -5992,7 +6273,7 @@ ${clipMetaLines.join('\n')}
       }
 
       ctx.save();
-      const fontPx = style === 'minimal' ? 32 : 38;
+      const fontPx = Math.round((style === 'minimal' ? 32 : 38) * (captionScaleValue() / 100));
       const brandFont = state.settings.brandFont || 'sans';
       const fontW = (brandFont === 'black' || brandFont === 'jua' || brandFont === 'pen')
         ? '400' : (style === 'minimal' ? '700' : '900');
@@ -6022,7 +6303,7 @@ ${clipMetaLines.join('\n')}
       });
       if (currentLine.length) lines.push(currentLine);
 
-      const lineH = 52;
+      const lineH = Math.round(fontPx * 1.37);
       const blockH = lines.length * lineH;
       const padY = 15;
       // 여러 줄일 때 블록이 화면 밖으로 잘리지 않도록 중심을 안쪽으로 당긴다
@@ -6057,6 +6338,8 @@ ${clipMetaLines.join('\n')}
         ctx.textAlign = 'left';
       }
 
+      /* 흰 여백(화이트 커뮤니티형) 위에서는 자막을 검정/빨강 + 흰 외곽선으로 — 흰 바탕에서도 또렷하게 */
+      const lightCap = containBgValue() === 'white' && state.settings.fitMode === 'contain_blur';
       lines.forEach((line, lineIdx) => {
         const totalLineW = line.reduce((s, item) => s + item.width, 0) + wordGap * Math.max(0, line.length - 1);
         let curX = (W - totalLineW) / 2;
@@ -6074,9 +6357,9 @@ ${clipMetaLines.join('\n')}
           if (style === 'capcut') {
             ctx.lineJoin = 'round';
             ctx.lineWidth = 9;
-            ctx.strokeStyle = '#000000';
+            ctx.strokeStyle = lightCap ? '#ffffff' : '#000000';
             ctx.strokeText(item.word, curX, y);
-            ctx.fillStyle = isActive ? '#FACC15' : '#FFFFFF';
+            ctx.fillStyle = lightCap ? (isActive ? '#dc2626' : '#111827') : (isActive ? '#FACC15' : '#FFFFFF');
             ctx.fillText(item.word, curX, y);
           } else if (style === 'neon') {
             ctx.fillStyle = isActive ? '#22D3EE' : '#F8FAFC';
@@ -6096,9 +6379,9 @@ ${clipMetaLines.join('\n')}
             ctx.fillText(item.word, curX, y);
           } else {
             ctx.lineWidth = 5;
-            ctx.strokeStyle = 'rgba(0,0,0,0.65)';
+            ctx.strokeStyle = lightCap ? 'rgba(255,255,255,0.95)' : 'rgba(0,0,0,0.65)';
             ctx.strokeText(item.word, curX, y);
-            ctx.fillStyle = isActive ? '#FFFFFF' : 'rgba(255,255,255,0.75)';
+            ctx.fillStyle = lightCap ? (isActive ? '#111827' : 'rgba(17,24,39,0.78)') : (isActive ? '#FFFFFF' : 'rgba(255,255,255,0.75)');
             ctx.fillText(item.word, curX, y);
           }
           curX += item.width + wordGap;
@@ -6235,6 +6518,7 @@ ${clipMetaLines.join('\n')}
       const layout = currentLayout();
       if (layout === 'basic') return;
       const k = W / 540;
+      const cs = captionScaleValue() / 100;   // 🎨 자막 크기 빠른 조절 공통
       const seg = info.seg || {};
       const words = layoutWordsOf(seg);
       const active = layoutActiveIndex(seg, info.localTime || 0, info.progress || 0, words.length);
@@ -6281,7 +6565,7 @@ ${clipMetaLines.join('\n')}
           tLines.forEach((line, i) => ctx.fillText(line, cardX + 16 * k, cardY + 46 * k + i * 27 * k));
         }
         if (words.length) {
-          const fontPx = 30 * k;
+          const fontPx = 30 * k * cs;
           ctx.font = '900 ' + fontPx + 'px ' + fam;
           const gap = Math.max(ctx.measureText(' ').width, fontPx * 0.3) + 6 * k;
           const lines = layoutMeasureLines(ctx, words, W - 78 * k, gap);
@@ -6339,7 +6623,7 @@ ${clipMetaLines.join('\n')}
         ctx.fillText(ticker, tx + span, bandH / 2 + 1);
         ctx.restore();
         if (words.length) {
-          const fontPx = 26 * k;
+          const fontPx = 26 * k * cs;
           ctx.font = '800 ' + fontPx + 'px ' + fam;
           const gap = Math.max(ctx.measureText(' ').width, fontPx * 0.3) + 5 * k;
           const textLeft = 80 * k;
@@ -6385,7 +6669,7 @@ ${clipMetaLines.join('\n')}
         if (!words.length) { ctx.restore(); return; }
         const speaker = seg.speaker === 'B' ? 'B' : seg.speaker === 'A' ? 'A' : ((Number(info.index) || 0) % 2 === 0 ? 'A' : 'B');
         const isB = speaker === 'B';
-        const fontPx = 23 * k;
+        const fontPx = 23 * k * cs;
         ctx.font = '800 ' + fontPx + 'px ' + fam;
         const gap = Math.max(ctx.measureText(' ').width, fontPx * 0.28) + 4 * k;
         const maxTextW = W * 0.62;
@@ -6476,7 +6760,7 @@ ${clipMetaLines.join('\n')}
         /* ④ 중앙 대형 강조 자막 + 반짝·진동 */
         if (!words.length) { ctx.restore(); return; }
         const lt = info.localTime || 0;
-        const fontPx = 42 * k;
+        const fontPx = 42 * k * cs;
         ctx.font = '900 ' + fontPx + 'px ' + fam;
         const gap = Math.max(ctx.measureText(' ').width, fontPx * 0.3) + 8 * k;
         const lines = layoutMeasureLines(ctx, words, W - 76 * k, gap);
@@ -6551,7 +6835,7 @@ ${clipMetaLines.join('\n')}
         ctx.fillStyle = withAlpha(accent, 0.55);
         ctx.fillRect(W * 0.38, H - barH - 1.5 * k, W * 0.24, 1.5 * k);
         if (words.length) {
-          const fontPx = 19 * k;
+          const fontPx = 19 * k * cs;
           ctx.font = '500 ' + fontPx + 'px ' + fam;
           const track = 1 * k;
           const gap = Math.max(ctx.measureText(' ').width, fontPx * 0.3) + track * 2;
@@ -6584,7 +6868,7 @@ ${clipMetaLines.join('\n')}
         ctx.fillStyle = 'rgba(226,232,240,0.6)';
         ctx.fillText(layoutCutIndex(info.index), 30 * k, 36 * k);
         if (words.length) {
-          const fontPx = 23 * k;
+          const fontPx = 23 * k * cs;
           ctx.font = '700 ' + fontPx + 'px ' + fam;
           const gap = Math.max(ctx.measureText(' ').width, fontPx * 0.28) + 4 * k;
           const lines = layoutMeasureLines(ctx, words, W - 130 * k, gap);
@@ -6615,29 +6899,111 @@ ${clipMetaLines.join('\n')}
       ctx.restore();
     }
 
+    /* 🏷️ 상단 제목 원본 — 직접 넣은 후킹 → 유튜브 제목 → 스토리 후킹 */
+    function titleDisplaySource() {
+      return String(state.topHook || state.ytMeta.title || state.storyArc.hook || '')
+        .replace(/#\S+/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    /* 🏷️ 제목 2줄 나누기 — Enter(\n) 또는 / 를 먼저 쓰고, 없으면 단어 균형으로 자연 분할 */
+    function splitTitleLines(raw) {
+      const t = String(raw || '').replace(/#\S+/g, ' ').trim();
+      if (!t) return [];
+      const explicit = t.split(/\r?\n|\s*\/\s*/).map((x) => x.trim()).filter(Boolean);
+      if (explicit.length >= 2) return [explicit[0], explicit.slice(1).join(' ')];
+      const words = t.split(/\s+/).filter(Boolean);
+      if (words.length >= 2) {
+        let best = { a: words[0], b: words.slice(1).join(' '), d: Infinity };
+        for (let i = 1; i < words.length; i++) {
+          const a = words.slice(0, i).join(' ');
+          const b = words.slice(i).join(' ');
+          const d = Math.abs(a.length - b.length);
+          if (d < best.d) best = { a: a, b: b, d: d };
+        }
+        return [best.a, best.b];
+      }
+      const chars = Array.from(t);
+      if (chars.length >= 10) {
+        const mid = Math.ceil(chars.length / 2);
+        return [chars.slice(0, mid).join(''), chars.slice(mid).join('')];
+      }
+      return [t];
+    }
+
+    /* 🏷️ 상단 타이틀 — 2줄 투톤(다크: 흰/노랑 · 화이트: 검정/빨강) + 기존 블러 모드는 배너 박스 유지 */
     function drawTopTitleBanner(ctx, W, H) {
-      if (!document.getElementById('toggleTitleBanner').checked) return;
-      const title = (state.topHook || state.ytMeta.title || state.storyArc.hook || '').replace(/#\S+/g, '').trim();
-      if (!title) return;
-      ctx.save();
+      const tgl = document.getElementById('toggleTitleBanner');
+      if (!tgl || !tgl.checked) return;
+      const raw = titleDisplaySource();
+      if (!raw) return;
+      const bg = containBgValue();
+      const tone = bg === 'white' ? 'white' : bg === 'black' ? 'dark' : 'default';
+      const lines = splitTitleLines(raw).slice(0, 2);
+      if (!lines.length) return;
+      const k = (Number(W) || 540) / 540;
       const lbOn = document.getElementById('toggleLetterbox');
       const barH = (lbOn && lbOn.checked) ? Math.round((Number(H) || 960) * 0.09) : 0;
-      const top = 42 + (barH ? barH - 30 : 0);
-      const accent = brandAccentColor();
-      ctx.fillStyle = 'rgba(9, 13, 22, 0.72)';
-      ctx.beginPath();
-      ctx.roundRect(24, top, W - 48, 64, 16);
-      ctx.fill();
-      ctx.strokeStyle = withAlpha(accent, 0.6);
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
-      ctx.font = '800 22px "Noto Sans KR", sans-serif';
-      ctx.fillStyle = accent;
+      ctx.save();
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      const clipped = title.length > 24 ? title.slice(0, 24) + '…' : title;
-      ctx.fillText(clipped, W / 2, top + 32);
+
+      if (tone === 'default') {
+        /* 기존 스타일 — 어두운 둥근 배너 박스 + 브랜드 색 (2줄이면 1줄 흰색 + 2줄 브랜드 색) */
+        const fontPx = Math.round(22 * k);
+        const lineH = Math.round(30 * k);
+        let boxW = W - 48 * k;
+        const maxTextW = boxW - 36 * k;
+        const fitSize = (px) => {
+          let fp = px;
+          ctx.font = '800 ' + fp + 'px "Noto Sans KR", sans-serif';
+          const wMax = Math.max.apply(null, lines.map((l) => ctx.measureText(l).width));
+          if (wMax > maxTextW) fp = Math.max(13 * k, Math.floor(fp * maxTextW / wMax));
+          return fp;
+        };
+        const FP = fitSize(fontPx);
+        const boxH = Math.max(64 * k, lines.length * lineH + 28 * k);
+        const top = 42 + (barH ? barH - 30 * k : 0);
+        const accent = brandAccentColor();
+        ctx.fillStyle = 'rgba(9, 13, 22, 0.72)';
+        ctx.beginPath();
+        ctx.roundRect(24 * k, top, boxW, boxH, 16 * k);
+        ctx.fill();
+        ctx.strokeStyle = withAlpha(accent, 0.6);
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.font = '800 ' + FP + 'px "Noto Sans KR", sans-serif';
+        lines.forEach((line, i) => {
+          ctx.fillStyle = lines.length === 1 ? accent : (i === 0 ? '#ffffff' : accent);
+          ctx.fillText(line, W / 2, top + boxH / 2 + (i - (lines.length - 1) / 2) * lineH);
+        });
+        ctx.restore();
+        return;
+      }
+
+      /* 이슈·밈형 — 여백 위에 크고 굵은 2줄 투톤 제목 (박스 없음) */
+      const colors = tone === 'white' ? ['#111827', '#dc2626'] : ['#ffffff', '#fde047'];
+      const maxW = W - 44 * k;
+      const fam = '"Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif';
+      let fontPx = Math.round(41 * k);
+      const widest = () => {
+        ctx.font = '900 ' + fontPx + 'px ' + fam;
+        return Math.max.apply(null, lines.map((l) => ctx.measureText(l).width));
+      };
+      let guard = 40;
+      while (widest() > maxW && fontPx > 18 * k && guard-- > 0) fontPx -= 1;
+      const lineH = Math.round(fontPx * 1.16);
+      const blockH = lines.length * lineH;
+      const wantCenter = H * (tone === 'white' ? 0.185 : 0.155);
+      const centerY = Math.max(barH + blockH / 2 + 16 * k, Math.min(H * 0.42, wantCenter));
+      ctx.font = '900 ' + fontPx + 'px ' + fam;
+      /* 영상 위로 겹칠 때도 읽히도록 아주 옅은 그림자 (검정/흰 배경에서는 거의 안 보임) */
+      ctx.shadowColor = tone === 'white' ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)';
+      ctx.shadowBlur = 6 * k;
+      lines.forEach((line, i) => {
+        ctx.fillStyle = colors[i] || colors[1];
+        ctx.fillText(line, W / 2, centerY + (i - (lines.length - 1) / 2) * lineH);
+      });
+      ctx.shadowBlur = 0;
       ctx.restore();
     }
 
@@ -7109,11 +7475,15 @@ ${clipMetaLines.join('\n')}
       }
 
       // Bottom gradient vignette for caption legibility
-      const vig = ctx.createLinearGradient(0, H * 0.62, 0, H);
-      vig.addColorStop(0, 'rgba(0,0,0,0)');
-      vig.addColorStop(1, 'rgba(0,0,0,0.68)');
-      ctx.fillStyle = vig;
-      ctx.fillRect(0, H * 0.62, W, H * 0.38);
+      /* 흰 여백(화이트 커뮤니티형)에서는 아래가 깨끗한 흰색이어야 하므로 비네트를 생략한다 */
+      const skipVignette = containBlurOn && containBgValue() === 'white';
+      if (!skipVignette) {
+        const vig = ctx.createLinearGradient(0, H * 0.62, 0, H);
+        vig.addColorStop(0, 'rgba(0,0,0,0)');
+        vig.addColorStop(1, 'rgba(0,0,0,0.68)');
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, H * 0.62, W, H * 0.38);
+      }
 
       // ✨ 파티클·텍스처 (아이디어 탭 선택값 — 내 클립에도 켤 수 있다)
       const overlayClipsOn = !!((document.getElementById('ideaOverlayClips') || {}).checked);
@@ -7601,11 +7971,15 @@ ${clipMetaLines.join('\n')}
         /* 🖼️ 전체 보기(블러 배경) — 브라우저 프리뷰/녹화와 같은 결과를 내는 ffmpeg 필터 */
         const containCs = (containScaleValue() / 100).toFixed(3);
         const containDy = Math.round(1920 * (containYValue() / 100));
+        const containPad = containBgValue() === 'white' ? 'white' : 'black';
         const cropExpr = state.settings.fitMode === 'contain_blur'
-          ? `split=2[bg][fg];[bg]scale=1252:2224:force_original_aspect_ratio=increase,crop=1252:2224,gblur=sigma=18,eq=brightness=-0.16,scale=1080:1920[bgb];[fg]scale=1080:1920:force_original_aspect_ratio=decrease,scale=trunc(iw*${containCs}/2)*2:-2[fgs];[bgb][fgs]overlay=(W-w)/2:(H-h)/2+${containDy}`
+          ? (containBgValue() === 'blur'
+              ? `split=2[bg][fg];[bg]scale=1252:2224:force_original_aspect_ratio=increase,crop=1252:2224,gblur=sigma=18,eq=brightness=-0.16,scale=1080:1920[bgb];[fg]scale=1080:1920:force_original_aspect_ratio=decrease,scale=trunc(iw*${containCs}/2)*2:-2[fgs];[bgb][fgs]overlay=(W-w)/2:(H-h)/2+${containDy}`
+              : `scale=1080:1920:force_original_aspect_ratio=decrease,scale=trunc(iw*${containCs}/2)*2:-2,pad=1080:1920:(ow-iw)/2:(oh-ih)/2+${containDy}:color=${containPad}`)
           : `scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920:(iw-1080)*${cx}:(ih-1920)/2`;
         const zoomFilter = useZoom ? `,zoompan=z='min(zoom+0.0008,1.07)':d=1:s=1080x1920:fps=30` : '';
         const safeSub = (seg.subtitle || '').replace(/[:'\\]/g, '');
+        const capFontSize = Math.round(58 * (captionScaleValue() / 100));
         // 🩹 원본 자막 가리기 (컷별 예외 우선)
         const effMask = (seg.maskOverride && seg.maskOverride !== 'inherit') ? seg.maskOverride : state.globalMask.mode;
         const mH = Math.round(((Number(state.globalMask.hPct) || 18) / 100) * 1920);
@@ -7625,7 +7999,7 @@ ${clipMetaLines.join('\n')}
 
         lines.push(
           `ffmpeg -y ${inputArgs} -i "tts_${i}.mp3" \\`,
-          `  -vf "${ptsExpr}${cropExpr}${zoomFilter}${maskFilter},drawtext=fontfile=NotoSansKR-Bold.ttf:text='${safeSub}':fontcolor=yellow:fontsize=58:borderw=5:bordercolor=black:x=(w-text_w)/2:y=h*${yRatio}${boxExpr}" \\`,
+          `  -vf "${ptsExpr}${cropExpr}${zoomFilter}${maskFilter},drawtext=fontfile=NotoSansKR-Bold.ttf:text='${safeSub}':fontcolor=yellow:fontsize=${capFontSize}:borderw=5:bordercolor=black:x=(w-text_w)/2:y=h*${yRatio}${boxExpr}" \\`,
           `  -map 0:v:0 -map 1:a:0 -c:v libx264 -preset fast -crf 20 -c:a aac -shortest "seg_${i}.mp4"`
         );
       });
@@ -8983,6 +9357,7 @@ ${clipMetaLines.join('\n')}
       state.translateLang = 'ko';
       const hi = document.getElementById('topHookInput');
       if (hi) hi.value = state.topHook;
+      syncQuickControls();
       // 📊 점수는 기기 안 규칙으로 바로 보여 주고(AI 호출 없음), 🎯 A/B 3안은 스토리가 만든 후킹을 그대로 쓴다
       state.viral = viralScoreHeuristic('스토리보드 기준 기기 안 규칙 점수 · [🔍 AI 진단]을 누르면 Gemini가 다시 채점합니다.');
       const initialHooks = hooksFromStoryOptions();
@@ -11322,8 +11697,11 @@ ${clipMetaLines.join('\n')}
       state.topHook = o.text;
       const input = document.getElementById('topHookInput');
       if (input) input.value = o.text;
+      const qi = document.getElementById('quickTitleInput');
+      if (qi) qi.value = o.text;
       const tgl = document.getElementById('toggleTitleBanner');
       if (tgl) tgl.checked = true;
+      syncQuickControls();
       renderPreviewFrame(state.currentTime);
       saveProjectAutosave();
       showToast(`상단 타이틀에 '${o.text}'를 적용했습니다.`, 'success');
@@ -11332,11 +11710,16 @@ ${clipMetaLines.join('\n')}
     function setTopHook(text, opts) {
       state.topHook = String(text || '').trim();
       const input = document.getElementById('topHookInput');
-      if (input && input.value !== state.topHook) input.value = state.topHook;
+      /* 한 줄 입력칸에는 \n 대신 ' / '로 보여 준다 — 2줄은 프리뷰 아래 빠른 조절에서 */
+      const flat = state.topHook.replace(/\s*\n+\s*/g, ' / ');
+      if (input && input.value !== flat) input.value = flat;
+      const qi = document.getElementById('quickTitleInput');
+      if (qi && document.activeElement !== qi && qi.value !== state.topHook) qi.value = state.topHook;
       if (state.topHook) {
         const tgl = document.getElementById('toggleTitleBanner');
         if (tgl) tgl.checked = true;
       }
+      syncQuickControls();
       renderPreviewFrame(state.currentTime);
       if (!opts || !opts.silent) saveProjectAutosave();
     }
@@ -11757,11 +12140,13 @@ ${clipMetaLines.join('\n')}
         document.getElementById(id).addEventListener('input', () => {
           if (id === 'captionYSlider') syncCaptionYValue();
           if (id === 'layoutSelect') { syncLayoutBadge(); setSel('ideaLayoutSelect', valOf('layoutSelect')); }
+          if (id === 'captionYSlider' || id === 'toggleTitleBanner') syncQuickControls();
           renderPreviewFrame(state.currentTime);
         });
         document.getElementById(id).addEventListener('change', () => {
           if (id === 'captionYSlider') syncCaptionYValue();
           if (id === 'layoutSelect') { syncLayoutBadge(); setSel('ideaLayoutSelect', valOf('layoutSelect')); }
+          if (id === 'captionYSlider' || id === 'toggleTitleBanner') syncQuickControls();
           renderPreviewFrame(state.currentTime);
           saveProjectAutosave();
         });
@@ -12006,10 +12391,11 @@ ${clipMetaLines.join('\n')}
           renderPreviewFrame(state.currentTime);
           showToast(
             mode === 'contain_blur'
-              ? '🖼️ 전체 보기(블러 배경) — 가로 영상이 잘리지 않고 위아래가 같은 영상 블러로 채워집니다'
+              ? '🖼️ 전체 보기 — 가로 영상이 잘리지 않고, 위아래는 ' + (containBgValue() === 'white' ? '흰색' : containBgValue() === 'black' ? '검정' : '같은 영상 블러') + ' 여백으로 채워집니다'
               : '9:16 꽉 채우기 — 좌우 위치(panX)로 이 컷의 화면 위치를 조절할 수 있습니다',
             'info'
           );
+          paintStylePresetUI();
         });
       });
       paintFitModeCard();
@@ -12064,6 +12450,101 @@ ${clipMetaLines.join('\n')}
         });
       }
       paintContainFitUI();
+
+      /* 🖼️ 여백 배경 3종 — 블러 / 검정 / 흰색 */
+      document.querySelectorAll('[data-contain-bg]').forEach((btn) => {
+        btn.addEventListener('click', () => setContainBg(btn.getAttribute('data-contain-bg')));
+      });
+
+      /* 🔥 이슈·밈 쇼츠 스타일 프리셋 3종 */
+      document.querySelectorAll('[data-style-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyShortsStylePreset(btn.getAttribute('data-style-preset'));
+          lucide.createIcons();
+        });
+      });
+
+      /* 🎨 자막 · 제목 빠른 조절 — 위 영상을 보며 바로 */
+      document.querySelectorAll('[data-quick-caption-y]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = Math.max(15, Math.min(92, Number(btn.getAttribute('data-quick-caption-y')) || 75));
+          const capY = document.getElementById('captionYSlider');
+          if (capY) capY.value = String(val);
+          syncCaptionYValue();
+          renderPreviewFrame(state.currentTime);
+          saveProjectAutosave();
+          showToast('자막 위치: ' + val + '%' + (val === 74 ? ' (영상 아래)' : val === 22 ? ' (위)' : val === 50 ? ' (가운데)' : ''), 'info');
+        });
+      });
+      const quickCapY = document.getElementById('quickCaptionYSlider');
+      if (quickCapY) {
+        quickCapY.addEventListener('input', () => {
+          const capY = document.getElementById('captionYSlider');
+          if (capY) capY.value = quickCapY.value;
+          syncCaptionYValue();
+          renderPreviewFrame(state.currentTime);
+        });
+        quickCapY.addEventListener('change', () => {
+          saveProjectAutosave();
+          showToast('자막 위치: ' + quickCapY.value + '%', 'info');
+        });
+      }
+      const quickCapS = document.getElementById('quickCaptionScaleSlider');
+      if (quickCapS) {
+        quickCapS.addEventListener('input', () => {
+          state.settings.captionScale = Math.max(80, Math.min(130, Number(quickCapS.value) || 100));
+          syncQuickControls();
+          renderPreviewFrame(state.currentTime);
+        });
+        quickCapS.addEventListener('change', () => {
+          saveSettings();
+          saveProjectAutosave();
+          showToast('자막 크기: ' + Math.round(captionScaleValue()) + '%', 'info');
+        });
+      }
+      const quickTitleTgl = document.getElementById('quickTitleToggle');
+      if (quickTitleTgl) {
+        quickTitleTgl.addEventListener('change', () => {
+          const tgl = document.getElementById('toggleTitleBanner');
+          if (tgl) tgl.checked = quickTitleTgl.checked;
+          renderPreviewFrame(state.currentTime);
+          saveProjectAutosave();
+          showToast(quickTitleTgl.checked ? '상단 제목 표시 ON' : '상단 제목 OFF', 'info');
+        });
+      }
+      const quickTitleIn = document.getElementById('quickTitleInput');
+      if (quickTitleIn) {
+        quickTitleIn.addEventListener('input', () => setTopHook(quickTitleIn.value, { silent: true }));
+        quickTitleIn.addEventListener('change', () => saveProjectAutosave());
+      }
+      const quickTitleSplit = document.getElementById('quickTitleSplit');
+      if (quickTitleSplit) {
+        quickTitleSplit.addEventListener('click', () => {
+          const src = String((quickTitleIn && quickTitleIn.value) || state.topHook || titleDisplaySource())
+            .replace(/\r?\n/g, ' ').replace(/\s*\/\s*/g, ' ').trim();
+          const lines = splitTitleLines(src);
+          if (!src || lines.length < 2 || (lines[0] + lines[1]).replace(/\s+/g, '').length < 6) {
+            showToast('2줄로 나눌 만큼 길지 않아요 — 직접 Enter로 나눠 주세요.', 'warn');
+            return;
+          }
+          const next = lines[0] + '\n' + lines[1];
+          if (quickTitleIn) quickTitleIn.value = next;
+          setTopHook(next);
+          showToast('✂️ 제목을 2줄로 나눴습니다 — 프리뷰에 바로 반영됩니다.', 'success');
+        });
+      }
+      const quickTitleClear = document.getElementById('quickTitleClear');
+      if (quickTitleClear) {
+        quickTitleClear.addEventListener('click', () => {
+          if (quickTitleIn) quickTitleIn.value = '';
+          setTopHook('');
+          showToast('상단 제목을 비웠습니다 — AI·유튜브 제목이 자동으로 나옵니다.', 'info');
+        });
+      }
+      syncQuickControls();
+      paintContainBgUI();
+      paintStylePresetUI();
+
       const handEl = document.getElementById('toggleHandheld');
       if (handEl) {
         handEl.checked = !!state.settings.handheld;
@@ -12350,7 +12831,8 @@ ${clipMetaLines.join('\n')}
         renderYtMeta();
         renderHookOptions();
         const hi = document.getElementById('topHookInput');
-        if (hi) hi.value = state.topHook || '';
+        if (hi) hi.value = String(state.topHook || '').replace(/\s*\n+\s*/g, ' / ');
+        syncQuickControls();
         const pin2 = document.getElementById('pinnedCommentInput');
         if (pin2) pin2.value = state.pinnedComment || '';
         renderSegments();
