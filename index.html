@@ -2721,6 +2721,7 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
           storyArc: state.storyArc,
           ytMeta: state.ytMeta,
           topHook: state.topHook,
+          titleBanner: !!((document.getElementById('toggleTitleBanner') || {}).checked),
           pinnedComment: state.pinnedComment,
           hookOptions: state.hookOptions,
           mask: { ...state.globalMask },
@@ -2773,6 +2774,10 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
         state.storyArc = parsed.storyArc || state.storyArc;
         state.ytMeta = parsed.ytMeta || state.ytMeta;
         state.topHook = typeof parsed.topHook === 'string' ? parsed.topHook : '';
+        if (typeof parsed.titleBanner === 'boolean') {
+          const tb = document.getElementById('toggleTitleBanner');
+          if (tb) tb.checked = parsed.titleBanner;
+        }
         if (typeof parsed.pinnedComment === 'string' && parsed.pinnedComment) state.pinnedComment = parsed.pinnedComment;
         state.hookOptions = normalizeHookOptions(parsed.hookOptions);
         state.segments = parsed.segments.map((seg) => ({
