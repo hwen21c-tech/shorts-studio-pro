@@ -1332,7 +1332,7 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
             <button type="button" data-style-preset="dark" class="px-1 py-1.5 rounded-lg text-[10px] font-bold border transition bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700" title="전체 보기 + 검정 여백 + 흰/노랑 2줄 제목 + 하단 자막(74%)">🔥 다크 이슈형</button>
             <button type="button" data-style-preset="white" class="px-1 py-1.5 rounded-lg text-[10px] font-bold border transition bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700" title="전체 보기 + 흰 여백 + 검정/빨강 2줄 제목 + 하단 자막(74%)">💬 화이트형</button>
           </div>
-          <div id="stylePresetHint" class="text-[9px] leading-snug text-slate-400">다크·화이트형은 <b class="text-slate-300">전체 보기 + 상단 2줄 제목 + 하단 자막</b>을 한 번에 맞춥니다. 아래에서 위치·크기를 바로 다듬으세요.</div>
+          <div id="stylePresetHint" class="text-[9px] leading-snug text-slate-400">다크·화이트형은 <b class="text-slate-300">전체 보기 + 상단 2줄 제목 + 하단 자막 + 기본 레이아웃</b>을 한 번에 맞춥니다. 아래에서 위치·크기를 바로 다듬으세요.</div>
         </div>
 
         <!-- 🎛️ 프리뷰 바로 아래 — 화면 맞춤(9:16 꽉 채우기 / 전체 보기) + 현재 컷 좌우 위치(panX) -->
@@ -5949,6 +5949,7 @@ ${clipMetaLines.join('\n')}
       const capY = document.getElementById('captionYSlider');
       const capStyle = document.getElementById('captionStyleSelect');
       const capBg = document.getElementById('captionBgSelect');
+      const capLayout = document.getElementById('layoutSelect');
       const tglTitle = document.getElementById('toggleTitleBanner');
 
       if (k === 'base') {
@@ -5967,6 +5968,8 @@ ${clipMetaLines.join('\n')}
         if (capY) capY.value = '74';
         if (capStyle) capStyle.value = 'capcut';
         if (capBg) capBg.value = 'none';
+        /* 상단 2줄 투톤 제목은 기본 레이아웃에서 그려진다 — 프리셋이 확실히 보이도록 기본으로 맞춘다 */
+        if (capLayout) { capLayout.value = 'basic'; syncLayoutBadge(); setSel('ideaLayoutSelect', 'basic'); }
         if (tglTitle) tglTitle.checked = true;
       }
       syncCaptionYValue();
@@ -5982,8 +5985,8 @@ ${clipMetaLines.join('\n')}
         showToast(k === 'base'
           ? '🎬 기본 쇼츠 스타일로 되돌렸습니다 (블러 배경 · 자막 75% · 제목 기본).'
           : k === 'dark'
-            ? '🔥 다크 이슈형 — 전체 보기 · 검정 여백 · 흰/노랑 2줄 제목 · 하단 자막(74%)을 한 번에 세팅했습니다.'
-            : '💬 화이트 커뮤니티형 — 전체 보기 · 흰 여백 · 검정/빨강 2줄 제목 · 하단 자막(74%)을 한 번에 세팅했습니다.',
+            ? '🔥 다크 이슈형 — 전체 보기 · 검정 여백 · 흰/노랑 2줄 제목 · 하단 자막(74%) · 기본 레이아웃을 한 번에 세팅했습니다.'
+            : '💬 화이트 커뮤니티형 — 전체 보기 · 흰 여백 · 검정/빨강 2줄 제목 · 하단 자막(74%) · 기본 레이아웃을 한 번에 세팅했습니다.',
           'success');
       }
       return k;
