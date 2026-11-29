@@ -10945,6 +10945,11 @@ ${clipMetaLines.join('\n')}
       if (kit.particle) state.idea.particle = kit.particle;
       state.settings.watermark = kit.watermark || '';
       state.settings.watermarkPos = kit.watermark ? (kit.watermarkPos || 'br') : 'none';
+      /* 🎨 브랜드 킷에 담긴 글자 색(옛 킷은 없음 → 프리셋 기본색) */
+      state.settings.topHookColor1 = hexColorOrNull(kit.topHookColor1);
+      state.settings.topHookColor2 = hexColorOrNull(kit.topHookColor2);
+      state.settings.captionColor = hexColorOrNull(kit.captionColor);
+      state.settings.captionEmphColor = hexColorOrNull(kit.captionEmphColor);
       saveSettings();
       loadBrandFont(state.settings.brandFont || 'sans');
       renderVoiceBox();
