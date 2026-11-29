@@ -7127,8 +7127,15 @@ ${clipMetaLines.join('\n')}
 
     /* 🏷️ 상단 제목 원본 — 직접 넣은 후킹 → 유튜브 제목 → 스토리 후킹 */
     function titleDisplaySource() {
+      /* 🏷️ Enter(\n)로 나눈 2줄은 그대로 살린다 — 공백만 정리한다(예전에는 \s+ 로 줄바꿈까지 지워
+         2줄 제목이 한 줄로 뭉쳤다). '/' 구분은 splitTitleLines 가 처리한다. */
       return String(state.topHook || state.ytMeta.title || state.storyArc.hook || '')
-        .replace(/#\S+/g, ' ').replace(/\s+/g, ' ').trim();
+        .replace(/#\S+/g, ' ')
+        .split(/\r?\n/)
+        .map((l) => l.replace(/[ \t\f\v]+/g, ' ').trim())
+        .filter(Boolean)
+        .join('\n')
+        .trim();
     }
 
     /* 🏷️ 제목 2줄 나누기 — Enter(\n) 또는 / 를 먼저 쓰고, 없으면 단어 균형으로 자연 분할 */
