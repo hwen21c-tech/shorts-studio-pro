@@ -6,11 +6,11 @@
 |---|---|
 | 사이트 | https://shorts-studio-pro.vercel.app |
 | 화면 | `index.html` (sd_live/public/shorts-editor.html 기반) |
-| PWA | `manifest.json` (id·start_url·scope = `/`), `sw.js` (`shorts-studio-pro-v16`) |
+| PWA | `manifest.json` (id·start_url·scope = `/`), `sw.js` (`shorts-studio-pro-v17`) |
 | API | `https://stock-dashboard-live-bice.vercel.app/api/content-ai`, `/api/tts` (크로스 오리진) |
 | 잠금 | 가족 PIN 0623 (화면 가림) |
 
-## 최근 추가 (2026-11-29 · 프리뷰 아래 좌우 위치 · 전체 보기 위아래/크기 · 유튜브 일반·쇼츠 분리 · sw v16)
+## 최근 추가 (2026-11-29 · 프리뷰 아래 좌우 위치 · 전체 보기 위아래/크기 · 유튜브 일반·쇼츠 분리 · sw v17)
 
 | 위치 | 기능 | 조작 |
 |---|---|---|

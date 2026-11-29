@@ -7600,7 +7600,7 @@ ${clipMetaLines.join('\n')}
         const containCs = (containScaleValue() / 100).toFixed(3);
         const containDy = Math.round(1920 * (containYValue() / 100));
         const cropExpr = state.settings.fitMode === 'contain_blur'
-          ? `split=2[bg][fg];[bg]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,scale=1242:2208,gblur=sigma=18,eq=brightness=-0.16[bgb];[fg]scale=1080:1920:force_original_aspect_ratio=decrease,scale=trunc(iw*${containCs}/2)*2:-2[fgs];[bgb][fgs]overlay=(W-w)/2:(H-h)/2+${containDy}`
+          ? `split=2[bg][fg];[bg]scale=1252:2224:force_original_aspect_ratio=increase,crop=1252:2224,gblur=sigma=18,eq=brightness=-0.16,scale=1080:1920[bgb];[fg]scale=1080:1920:force_original_aspect_ratio=decrease,scale=trunc(iw*${containCs}/2)*2:-2[fgs];[bgb][fgs]overlay=(W-w)/2:(H-h)/2+${containDy}`
           : `scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920:(iw-1080)*${cx}:(ih-1920)/2`;
         const zoomFilter = useZoom ? `,zoompan=z='min(zoom+0.0008,1.07)':d=1:s=1080x1920:fps=30` : '';
         const safeSub = (seg.subtitle || '').replace(/[:'\\]/g, '');
