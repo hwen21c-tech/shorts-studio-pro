@@ -6,9 +6,20 @@
 |---|---|
 | 사이트 | https://shorts-studio-pro.vercel.app |
 | 화면 | `index.html` (sd_live/public/shorts-editor.html 기반) |
-| PWA | `manifest.json` (id·start_url·scope = `/`), `sw.js` (`shorts-studio-pro-v18`) |
+| PWA | `manifest.json` (id·start_url·scope = `/`), `sw.js` (`shorts-studio-pro-v19`) |
 | API | `https://stock-dashboard-live-bice.vercel.app/api/content-ai`, `/api/tts` (크로스 오리진) |
 | 잠금 | 가족 PIN 0623 (화면 가림) |
+
+## 최근 추가 (2026-11-29 · 글자색 자유조절 · 자연스러운 컷 연결·엔딩 페이드 · sw v19)
+
+| 위치 | 기능 | 조작 |
+|---|---|---|
+| 편집·아이디어 공통 | 🎨 **자막·제목 글자색 자유 조절** | 프리뷰 아래 `🎨 자막·제목 빠른 조절` 카드의 `글자 색` 줄에서 **제목 1줄 / 제목 2줄 / 자막 / 자막 강조** 색을 각각 컬러 칩(제목: 흰·검정·노랑·빨강·하늘·연두 / 자막: 흰·노랑·검정·하늘·핑크 / 강조: 노랑·빨강·민트·주황·흰)으로 바꾸고, 맨 오른쪽 `🎨` 피커로 직접 고른다. 값은 `state.settings.topHookColor1/topHookColor2/captionColor/captionEmphColor`(#rrggbb, 기본 null=프리셋 색)에 저장된다. `자동`(칩별)·`↺ 초기화`(전체)로 기본색 복귀 |
+| 공통·저장 | 유지 | 네 색은 **설정(localStorage)·프로젝트 자동 저장(`styles.*`)·채널 프리셋**에 함께 담긴다. `🎬 기본/🔥 다크/💬 화이트` 스타일 프리셋을 누르면 색도 그 프리셋 기본색으로 리셋된다 |
+| 공통·연출 | 🖼️ 프리뷰 = 내보내기 | `drawTopTitleBanner`·`drawWordHighlightCaption`이 같은 값을 쓰므로 프리뷰·MP4/WebM 녹화·(자막 기본색은) FFmpeg `drawtext` 까지 동일. 지정색이 어두우면 외곽선을 흰색으로 자동 전환해 읽히게 한다 |
+| 공통·오디오 | 🎙️ **성우 실제 길이에 컷 길이 자동 맞춤** | `[전체 성우]` 또는 컷별 `성우 생성` 직후 실제 오디오 길이 **+0.3초(마지막 컷 +0.5초)** 로 `durationSec` 를 자동 조정한다(최소 1.5초). 수동 `⏱️ 전체 대본 맞춤` 은 그대로 유지. 토스트 `🎙️ 말소리에 맞춰 컷 길이를 자동 조정했어요` |
+| 공통·연출 | 🌇 **엔딩 페이드아웃 (화면·마스터 오디오 0.4초)** | 기존 BGM 1.2초 페이드와 별도로, 마지막 **0.4초** 동안 `renderPreviewFrame` 이 화면을 서서히 어둡게(화이트형은 흰색 디졸브) 덮고, 녹화 오디오는 `state.recMasterGain`(성우·BGM·효과음 합류 지점)을 0으로 감쇄한다. `공통 꾸미기 → 엔딩 페이드아웃` 토글로 함께 켜고 끈다 |
+| AI 프롬프트 | ✅ **마지막 컷 완결 규칙** | 내 클립 편집(`shorts_analyze` 클라이언트 프롬프트 + 서버 힌트)과 아이디어 스토리(`idea_story`, 서버)에 "마지막 컷은 문장 중간·어정쩡한 말로 끝내지 말고 전체를 정리하는 완결된 한 줄 결론·여운·질문으로 맺을 것"을 명시 |
 
 ## 최근 추가 (2026-11-29 · 이슈·밈 쇼츠 프리셋 2종 · 2줄 투톤 제목 · 자막·제목 빠른 조절 · 사용법 개편 · sw v18)
 

@@ -299,6 +299,13 @@
     html.light .ab-card:hover { background: #fffbeb; border-color: #f59e0b; }
     html.light .ab-tag { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
     html.light .brand-swatch { background: #ffffff; border-color: #cbd5e1; }
+    /* 🎨 자막·제목 빠른 조절 — 작은 컬러 칩 (프리뷰 아래) */
+    .qc-sw { width: 18px; height: 18px; border-radius: 999px; border: 1px solid rgba(148,163,184,.45); cursor: pointer; flex: 0 0 auto; transition: transform .08s ease, box-shadow .12s ease; }
+    .qc-sw:hover { transform: scale(1.08); }
+    .qc-sw.is-on { box-shadow: 0 0 0 2px #0f172a, 0 0 0 4px #60a5fa; border-color: #93c5fd; }
+    .qc-pk { width: 22px; height: 20px; padding: 0; border: 1px solid rgba(148,163,184,.45); border-radius: 6px; background: #0f172a; cursor: pointer; flex: 0 0 auto; }
+    .qc-pk::-webkit-color-swatch-wrapper { padding: 1px; }
+    .qc-pk::-webkit-color-swatch { border: none; border-radius: 4px; }
   </style>
   <script>
     /* PIN 0623 잠금 — 첫 진입 시 화면만 가린다. 저장소를 못 쓰는 환경이면 잠그지 않는다(잠김 사고 방지). */
@@ -1440,6 +1447,15 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
             </div>
             <div id="quickTitleNote" class="text-[9px] leading-snug text-slate-500">비우면 AI·유튜브 제목이 자동으로 들어갑니다. 입력하는 즉시 프리뷰에 반영됩니다.</div>
           </div>
+
+          <div class="rounded-lg bg-slate-950/70 border border-slate-800 px-2 py-1.5 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] text-slate-400">글자 색 <span class="text-[9px] text-slate-500">(자유 조절)</span></span>
+              <button id="quickColorReset" type="button" class="text-[9.5px] font-semibold text-slate-300 hover:text-white px-1.5 py-0.5 rounded border border-slate-700 bg-slate-800 transition" title="제목 1·2줄·자막·강조 색을 모두 스타일 프리셋 기본색으로 되돌립니다">↺ 초기화</button>
+            </div>
+            <div id="quickColorRows" class="space-y-1"></div>
+            <div class="text-[9px] leading-snug text-slate-500">칩을 누르면 위 영상에 바로 적용됩니다 · 맨 오른쪽 🎨 는 직접 고르는 색</div>
+          </div>
         </div>
 
         <!-- Playback Controls -->
@@ -1776,7 +1792,7 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
           </div>
           <label class="flex items-center gap-1.5 text-[10.5px] text-slate-300 cursor-pointer">
             <input id="toggleEndFade" type="checkbox" checked class="rounded border-slate-600 bg-slate-900 text-blue-500" />
-            <span>엔딩 BGM 페이드아웃 (마지막 1.2초)</span>
+            <span>엔딩 페이드아웃 (BGM 1.2초 · 화면·오디오 0.4초)</span>
           </label>
         </div>
 
@@ -2237,6 +2253,7 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
             <li><b>상단 2줄 제목</b> — <b>표시</b>를 켜고 입력칸에 적으면 <b>입력 즉시</b> 캔버스에 반영됩니다. <b>Enter(줄바꿈)</b> 또는 <b>/</b>로 2줄을 나누고, <b>✂️ 2줄로 나누기</b>를 누르면 단어 균형에 맞춰 자동으로 나눠 줍니다.</li>
             <li><b>자동 채움</b> — 입력칸을 비우면 AI 후킹·유튜브 제목이 자동으로 상단 제목이 됩니다. 직접 고친 제목은 그대로 유지됩니다.</li>
             <li><b>여백 두께</b> — <b>🖼️ 전체 보기</b>를 켜면 <b>🔍 영상 크기(75% 두껍게 ~ 135% 얇게)</b>와 <b>↕️ 위아래 위치</b>가 열립니다. 위아래를 비우면 제목·자막 자리가 넓어집니다.</li>
+            <li><b>🎨 글자 색 자유 조절</b> — <b>제목 1줄 / 제목 2줄 / 자막 / 자막 강조</b> 색을 각각 칩(흰·검정·노랑·빨강·하늘·연두 등)으로 바꾸고, 맨 오른쪽 <b>🎨 색상 피커</b>로 원하는 색을 직접 고릅니다. 위 영상에 <b>즉시</b> 반영되고 내보내기(MP4)도 같습니다. <b>↺ 초기화</b> 또는 <b>자동</b>을 누르면 그 스타일의 기본색으로 돌아가며, 프리셋(기본/다크/화이트)을 누르면 색도 그 프리셋 기본색으로 리셋됩니다.</li>
           </ul>
         </div>
 
@@ -2280,6 +2297,7 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
           <p>상단 <b>내보내기</b> 버튼을 누르면 세 가지 방법이 나옵니다.</p>
           <ul class="list-disc pl-4 mt-1 space-y-0.5">
             <li><b>방법 1 · 바로 녹화</b>: 영상 길이만큼 실시간으로 그려서 저장합니다(진행률 % 표시). MP4가 되면 <b>.mp4</b>, 안 되면 <b>.webm</b>으로 저장됩니다. 프리뷰와 녹화는 같은 캔버스라 <b>지금 보이는 그대로</b> 나옵니다.</li>
+            <li><b>🌇 엔딩이 뚝 끊기지 않게</b>: <b>공통 꾸미기 → 엔딩 페이드아웃</b>이 켜져 있으면 마지막 <b>1.2초 BGM</b>과 마지막 <b>0.4초 화면·오디오</b>가 함께 부드럽게 잦아듭니다. 성우를 만들면 각 컷 길이가 <b>말소리 길이 + 0.3초(마지막 컷 0.5초)</b>로 자동 조정되어 대사가 중간에 잘리지 않습니다.</li>
             <li><b>방법 3 · .srt 자막</b>: 컷 타임라인 기준 자막 파일을 받아 캡컷·유튜브 스튜디오에 올리면 자막을 다시 손볼 수 있습니다.</li>
             <li><b>📋 유튜브 업로드 세트 복사</b>: 오른쪽 <b>유튜브 제목·태그</b> 탭에서 제목·설명·해시태그·고정 댓글을 한 번에 복사합니다.</li>
           </ul>
@@ -2408,6 +2426,10 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
         containY: 0,             // 🖼️ 전체 보기 전용 — 위아래 위치 (-40~+40%, +면 아래로)
         containBg: 'blur',       // 🖼️ 전체 보기 여백 — 'blur'(같은 영상 블러) | 'black'(검정) | 'white'(흰색)
         captionScale: 100,       // 자막 크기 % (80~130) — 프리뷰 아래 빠른 조절과 공통
+        topHookColor1: null,     // 🎨 제목 1줄 글자색 (#rrggbb) — null이면 프리셋 기본색
+        topHookColor2: null,     // 🎨 제목 2줄(강조) 글자색 — null이면 프리셋 강조색
+        captionColor: null,      // 🎨 자막 기본 글자색 — null이면 자막 스타일 기본색
+        captionEmphColor: null,  // 🎨 자막 강조 단어 색 — null이면 스타일 강조색
         waveform: false,         // 실시간 음파 파형
         beatPulse: false,        // BGM 비트 펄스
         endcard: true,           // 마지막 1.5초 구독 엔드카드
@@ -2434,6 +2456,7 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
       ambienceNodes: [],
       ambiencePlaying: false,
       playDestNode: null,
+      recMasterGain: null,       // 🌇 녹화 오디오 마스터(마지막 0.4초 페이드용)
       jcutVoiceSegId: null,
       origDestLinks: [],
       bgmAnalyser: null,
@@ -2751,6 +2774,10 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
             containY: containYValue(),
             containBg: containBgValue(),
             captionScale: captionScaleValue(),
+            topHookColor1: hexColorOrNull(state.settings.topHookColor1),
+            topHookColor2: hexColorOrNull(state.settings.topHookColor2),
+            captionColor: hexColorOrNull(state.settings.captionColor),
+            captionEmphColor: hexColorOrNull(state.settings.captionEmphColor),
           },
         };
         localStorage.setItem('shorts_ai_studio_autosave_v2', JSON.stringify(payload));
@@ -2813,6 +2840,10 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
           if (parsed.styles.containY != null) state.settings.containY = Math.max(-40, Math.min(40, Number(parsed.styles.containY) || 0));
           if (parsed.styles.containBg) state.settings.containBg = (parsed.styles.containBg === 'black' || parsed.styles.containBg === 'white') ? parsed.styles.containBg : 'blur';
           if (parsed.styles.captionScale != null) state.settings.captionScale = Math.max(80, Math.min(130, Number(parsed.styles.captionScale) || 100));
+          if ('topHookColor1' in parsed.styles) state.settings.topHookColor1 = hexColorOrNull(parsed.styles.topHookColor1);
+          if ('topHookColor2' in parsed.styles) state.settings.topHookColor2 = hexColorOrNull(parsed.styles.topHookColor2);
+          if ('captionColor' in parsed.styles) state.settings.captionColor = hexColorOrNull(parsed.styles.captionColor);
+          if ('captionEmphColor' in parsed.styles) state.settings.captionEmphColor = hexColorOrNull(parsed.styles.captionEmphColor);
           syncSettingsUI();
         }
         if (parsed.idea && (allIdea || parsed.mode === 'idea')) applyIdeaCfg(parsed.idea);
@@ -2955,6 +2986,16 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
       const rate = voiceRateForSegment(seg) || 1;
       // 한국어 신경망 성우 기준 초당 약 4.6자(1.0x) + 문장 시작·끝 여유
       return Math.max(1.2, Number((text.length / (4.6 * rate) + 0.4).toFixed(2)));
+    }
+
+    /* 🎙️ 성우 실제 오디오 길이에 컷 길이를 맞춘다 — 말이 중간에 끊기지 않게
+       · 일반 컷: 오디오 + 0.3초 여유 · 마지막 컷: 오디오 + 0.5초 여운 */
+    function voiceFitDurationSec(seg, audioSec) {
+      const list = state.segments || [];
+      const isLast = !list.length || list[list.length - 1] === seg;
+      const tail = isLast ? 0.5 : 0.3;
+      const audio = Math.max(0, Number(audioSec) || 0);
+      return Number(Math.max(1.5, audio + tail).toFixed(2));
     }
 
     function autoTrimSegmentToScript(seg) {
@@ -4181,7 +4222,8 @@ ${clipMetaLines.join('\n')}
 5. 각 컷 대사는 그 컷의 키프레임에 실제로 보이는 것(사람·행동·장소·색)을 근거로 쓴다. 화면과 무관한 일반론 금지.
 6. narration은 그 컷 길이(초) × 5.5자 안쪽으로 쓴다. 길면 화면이 멈추거나 말이 잘린다.
 7. 말투·자막 분위기는 위 [사용자 컨셉]을 따른다 — 같은 영상이라도 컨셉이 다르면 대사가 완전히 달라져야 한다.
-8. ${IDEA_ANTI_AI_BRIEF.replace(/\n/g, ' ')}`;
+8. ${IDEA_ANTI_AI_BRIEF.replace(/\n/g, ' ')}
+9. 마지막 컷은 절대 문장 중간이나 어정쩡한 말로 끝내지 말고, 전체 내용을 정리하는 완결된 한 줄 결론·여운·질문으로 깔끔하게 맺는다. 저장·구독 유도는 그 결론 뒤에 자연스럽게 한 번만 붙인다.`;
 
         if (!useServer) parts.push({ text: promptText });
 
@@ -4193,7 +4235,8 @@ ${clipMetaLines.join('\n')}
           // 서버 프록시(/api/content-ai) — 키 입력 없이 동작. 서버가 Gemini 응답을 검증·정규화해 준다.
           const hintWithRules = (userHint ? userHint + '\n' : '') +
             '[AI 티 금지] AI 상투어(~에 대해 알아보겠습니다, 결론적으로, 주목할 필요가 있습니다, 혁신적인) 금지. 짧은 호흡(20자 안팎)의 입말로. 먼저 초안을 쓰고 출력 전에 한 번 스스로 퇴고해서 최종본만 JSON으로.\n' +
-            '[화면 근거] 각 컷 대사는 그 클립의 키프레임에 실제로 보이는 것만 근거로 하고, 화면과 무관한 일반론은 쓰지 마세요.';
+            '[화면 근거] 각 컷 대사는 그 클립의 키프레임에 실제로 보이는 것만 근거로 하고, 화면과 무관한 일반론은 쓰지 마세요.\n' +
+            '[마지막 컷 마무리] 마지막 컷은 절대 문장 중간이나 어정쩡한 말로 끝내지 말고, 전체 내용을 정리하는 완결된 한 줄 결론·여운·질문으로 깔끔하게 맺으세요. 저장·구독 유도는 그 결론 뒤에 한 번만.';
           const post = async (withFrames, extraHint) => {
             const res = await fetch((window.SHORTS_API_BASE || '') + '/api/content-ai', {
               method: 'POST',
@@ -4610,11 +4653,13 @@ ${clipMetaLines.join('\n')}
       seg.ttsAudioUrl = URL.createObjectURL(new Blob([buf], { type: 'audio/mpeg' }));
       seg.ttsVoicePreset = preset.key;
       seg.wordTimings = estimateWordTimings(seg.narration, decoded.duration);
-      seg.durationSec = Number(Math.max(1.5, decoded.duration + 0.15).toFixed(1));
+      /* 🎙️ 말소리 실제 길이 + 여유(0.3초 / 마지막 컷 0.5초)로 컷 길이를 맞춘다 */
+      seg.durationSec = voiceFitDurationSec(seg, decoded.duration);
       seg.ttsStatus = 'ready';
     }
 
-    async function generateTtsForSegment(seg) {
+    async function generateTtsForSegment(seg, opts) {
+      const o = opts || {};
       if (!seg.narration || !seg.narration.trim()) return;
       seg.ttsStatus = 'loading';
       renderSegments();
@@ -4684,7 +4729,7 @@ ${clipMetaLines.join('\n')}
           seg.ttsAudioUrl = URL.createObjectURL(new Blob([arrayBuf], { type: 'audio/mpeg' }));
           seg.wordTimings = parseWordTimingsFromAlignment(json.alignment) ||
             estimateWordTimings(seg.narration, decoded.duration);
-          seg.durationSec = Number(Math.max(1.5, decoded.duration + 0.25).toFixed(1));
+          seg.durationSec = voiceFitDurationSec(seg, decoded.duration);
           seg.ttsStatus = 'ready';
         } catch (err) {
           console.error(err);
@@ -4700,9 +4745,20 @@ ${clipMetaLines.join('\n')}
         seg.ttsStatus = 'webspeech';
       }
 
+      /* 🎙️ 성우 음성이 만들어졌으면 실제 오디오 길이에 컷 길이를 자동으로 맞춘다 */
+      if (seg.ttsAudioBuffer && seg.ttsStatus === 'ready') {
+        seg.durationSec = voiceFitDurationSec(seg, seg.ttsAudioBuffer.duration);
+        seg.autoFitByVoice = true;
+      }
+
       renderSegments();
       renderVisualTracks();
-      renderPreviewFrame(state.currentTime);
+      renderPreviewFrame(Math.min(state.currentTime, getTotalDuration()));
+      saveProjectAutosave();
+      if (!o.silentFit && (seg.ttsStatus === 'ready' || seg.ttsStatus === 'webspeech')) {
+        showToast('🎙️ 말소리에 맞춰 컷 ' + (state.segments.indexOf(seg) + 1) + ' 길이를 '
+          + Number(seg.durationSec).toFixed(1) + '초로 자동 조정했어요.', 'success');
+      }
     }
 
     async function generateAllTts() {
@@ -4716,13 +4772,24 @@ ${clipMetaLines.join('\n')}
       btn.innerHTML = '<span>성우 음성 및 타임스탬프 동기화 중...</span>';
 
       for (const seg of state.segments) {
-        await generateTtsForSegment(seg);
+        await generateTtsForSegment(seg, { silentFit: true });
       }
 
       btn.disabled = false;
       btn.innerHTML = orig;
       lucide.createIcons();
-      showToast('전체 성우 음성 및 컷 길이 동기화가 완료되었습니다.', 'success');
+      renderSegments();
+      renderIdeaAll();
+      renderVisualTracks();
+      renderPreviewFrame(Math.min(state.currentTime, getTotalDuration()));
+      saveProjectAutosave();
+      const fitted = state.segments.filter((x) => x.autoFitByVoice).length;
+      if (fitted) {
+        showToast('🎙️ 말소리에 맞춰 컷 길이를 자동 조정했어요 — ' + fitted + '컷 · 총 '
+          + getTotalDuration().toFixed(1) + '초 (말이 중간에 끊기지 않습니다)', 'success');
+      } else {
+        showToast('전체 성우 음성 및 컷 길이 동기화가 완료되었습니다.', 'success');
+      }
     }
 
 
@@ -4946,7 +5013,7 @@ ${clipMetaLines.join('\n')}
         const seg = miss[i];
         if (typeof onStatus === 'function') onStatus(i, miss.length);
         try {
-          await generateTtsForSegment(seg);
+          await generateTtsForSegment(seg, { silentFit: true });
         } catch (_) {}
         if (seg.ttsAudioBuffer) generated++; else failed++;
       }
@@ -5234,6 +5301,20 @@ ${clipMetaLines.join('\n')}
       try {
         fadeGain.gain.setValueAtTime(1, startAt);
         fadeGain.gain.linearRampToValueAtTime(0.0001, endAt);
+      } catch (_) {}
+    }
+
+    /* 🌇 엔딩 마스터 오디오 페이드 — 마지막 0.4초 동안 녹화 오디오 전체(성우·BGM·효과음)를 0으로 */
+    function scheduleMasterEndFade(ctx, gainNode, remainingSec) {
+      const chk = document.getElementById('toggleEndFade');
+      const on = chk ? chk.checked : state.settings.endFade !== false;
+      if (!on || !gainNode || !isFinite(remainingSec) || remainingSec <= 0.9) return;
+      const endAt = ctx.currentTime + remainingSec;
+      const startAt = Math.max(ctx.currentTime + 0.1, endAt - 0.4);
+      try {
+        gainNode.gain.cancelScheduledValues(ctx.currentTime);
+        gainNode.gain.setValueAtTime(1, startAt);
+        gainNode.gain.linearRampToValueAtTime(0.0001, endAt);
       } catch (_) {}
     }
 
@@ -5957,6 +6038,12 @@ ${clipMetaLines.join('\n')}
       const capLayout = document.getElementById('layoutSelect');
       const tglTitle = document.getElementById('toggleTitleBanner');
 
+      /* 🎨 프리셋을 누르면 글자 색도 그 프리셋 기본색으로 깔끔히 리셋한다 */
+      state.settings.topHookColor1 = null;
+      state.settings.topHookColor2 = null;
+      state.settings.captionColor = null;
+      state.settings.captionEmphColor = null;
+
       if (k === 'base') {
         state.settings.containBg = 'blur';
         state.settings.containScale = 100;
@@ -6012,6 +6099,123 @@ ${clipMetaLines.join('\n')}
       });
     }
 
+    /* 🎨 글자 색 자유 조절 — 제목 1·2줄 / 자막 기본 / 자막 강조 (프리뷰·녹화 공통) */
+    const QUICK_COLOR_ROWS = [
+      { key: 'topHookColor1', label: '제목 1줄', colors: [['#ffffff', '흰색'], ['#111827', '검정'], ['#fde047', '노랑'], ['#ef4444', '빨강'], ['#38bdf8', '하늘'], ['#4ade80', '연두']] },
+      { key: 'topHookColor2', label: '제목 2줄', colors: [['#ffffff', '흰색'], ['#111827', '검정'], ['#fde047', '노랑'], ['#ef4444', '빨강'], ['#38bdf8', '하늘'], ['#4ade80', '연두']] },
+      { key: 'captionColor', label: '자막', colors: [['#ffffff', '흰색'], ['#facc15', '노랑'], ['#111827', '검정'], ['#38bdf8', '하늘'], ['#f472b6', '핑크']] },
+      { key: 'captionEmphColor', label: '자막 강조', colors: [['#facc15', '노랑'], ['#ef4444', '빨강'], ['#34d399', '민트'], ['#fb923c', '주황'], ['#ffffff', '흰색']] },
+    ];
+
+    function hexColorOrNull(v) {
+      const t = String(v == null ? '' : v).trim();
+      return /^#[0-9a-fA-F]{6}$/.test(t) ? t.toLowerCase() : null;
+    }
+
+    /* 글자색 밝기(0~1) — 외곽선을 검정/흰색 중 읽히는 쪽으로 고른다 */
+    function colorLuma(hex) {
+      const h = String(hex || '').replace('#', '');
+      if (h.length !== 6) return 1;
+      const n = parseInt(h, 16);
+      const r = ((n >> 16) & 255) / 255;
+      const g = ((n >> 8) & 255) / 255;
+      const b = (n & 255) / 255;
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    }
+
+    /* 제목 2줄 색 — 사용자 지정이 있으면 그 색, 없으면 지금 배경(다크·화이트·블러) 기본색 */
+    function titleColorPair() {
+      const bg = containBgValue();
+      const tone = bg === 'white' ? 'white' : bg === 'black' ? 'dark' : 'default';
+      const base = tone === 'white' ? ['#111827', '#dc2626']
+        : tone === 'dark' ? ['#ffffff', '#fde047']
+          : ['#ffffff', brandAccentColor()];
+      const c1 = hexColorOrNull(state.settings.topHookColor1);
+      const c2 = hexColorOrNull(state.settings.topHookColor2);
+      return {
+        tone: tone,
+        c1: c1 || base[0],
+        c2: c2 || base[1],
+        c1Set: !!c1,
+        c2Set: !!c2,
+      };
+    }
+
+    /* 자막 색 — 스타일별 기본값은 그대로 두고, 사용자가 고른 색만 덮어쓴다 */
+    function captionColorPair(style, lightCap) {
+      const defBase = lightCap ? '#111827' : '#FFFFFF';
+      const defEmph = style === 'neon' ? '#22D3EE'
+        : style === 'pop' ? '#EC4899'
+          : lightCap ? '#dc2626' : '#FACC15';
+      return {
+        base: hexColorOrNull(state.settings.captionColor),
+        emph: hexColorOrNull(state.settings.captionEmphColor),
+        defBase: defBase,
+        defEmph: defEmph,
+      };
+    }
+
+    function renderQuickColorRows() {
+      const box = document.getElementById('quickColorRows');
+      if (!box || box.getAttribute('data-built') === '1') return;
+      box.innerHTML = QUICK_COLOR_ROWS.map((row) => {
+        const chips = row.colors.map((c) =>
+          '<button type="button" data-color-key="' + row.key + '" data-color-value="' + c[0] + '" title="' + c[1] + ' ' + c[0] + '" class="qc-sw" style="background:' + c[0] + '"></button>'
+        ).join('');
+        return '<div class="flex items-center gap-1" data-color-row="' + row.key + '">'
+          + '<span class="w-[52px] shrink-0 text-[9.5px] text-slate-400">' + row.label + '</span>'
+          + '<div class="flex items-center gap-1 flex-1 min-w-0 flex-wrap">' + chips
+          + '<button type="button" data-color-key="' + row.key + '" data-color-value="" title="프리셋 기본색으로 되돌리기" class="text-[9px] px-1 py-[1px] rounded border border-slate-700 bg-slate-800 text-slate-300 hover:text-white">자동</button>'
+          + '<input type="color" data-color-picker="' + row.key + '" class="qc-pk" title="직접 고르기" />'
+          + '</div></div>';
+      }).join('');
+      box.setAttribute('data-built', '1');
+      paintQuickColorChips();
+    }
+
+    function paintQuickColorChips() {
+      const box = document.getElementById('quickColorRows');
+      if (!box) return;
+      QUICK_COLOR_ROWS.forEach((row) => {
+        const cur = hexColorOrNull(state.settings[row.key]);
+        box.querySelectorAll('[data-color-key="' + row.key + '"]').forEach((b) => {
+          const v = b.getAttribute('data-color-value') || '';
+          const on = v ? (v.toLowerCase() === cur) : !cur;
+          b.classList.toggle('is-on', on);
+          if (v === '') {
+            b.classList.toggle('text-white', on);
+            b.classList.toggle('border-blue-400/70', on);
+            b.classList.toggle('bg-blue-500/20', on);
+          }
+        });
+        const pk = box.querySelector('[data-color-picker="' + row.key + '"]');
+        if (pk) pk.value = cur || (row.key === 'captionEmphColor' ? '#facc15' : '#ffffff');
+      });
+    }
+
+    function setQuickColor(key, value) {
+      if (!key) return;
+      state.settings[key] = hexColorOrNull(value);
+      saveSettings();
+      renderPreviewFrame(state.currentTime);
+      saveProjectAutosave();
+      const row = QUICK_COLOR_ROWS.find((r) => r.key === key);
+      const label = row ? row.label : key;
+      if (state.settings[key]) showToast('🎨 ' + label + ' 색을 ' + state.settings[key].toUpperCase() + ' 로 바꿨습니다.', 'info');
+      else showToast('🎨 ' + label + ' 색을 프리셋 기본색으로 되돌렸습니다.', 'info');
+    }
+
+    function resetQuickColors(silent) {
+      state.settings.topHookColor1 = null;
+      state.settings.topHookColor2 = null;
+      state.settings.captionColor = null;
+      state.settings.captionEmphColor = null;
+      saveSettings();
+      renderPreviewFrame(state.currentTime);
+      saveProjectAutosave();
+      if (!silent) showToast('🎨 글자 색을 모두 프리셋 기본색으로 되돌렸습니다.', 'success');
+    }
+
     /* 🎨 자막 · 제목 빠른 조절 카드를 현재 값으로 맞춘다 (아래 공통 꾸미기와 양방향) */
     function syncQuickControls() {
       const capY = document.getElementById('captionYSlider');
@@ -6050,6 +6254,8 @@ ${clipMetaLines.join('\n')}
               ? '지금은 자동 제목 <b class="text-slate-300">' + esc(auto.slice(0, 40)) + '</b> 이(가) 나옵니다. 입력하면 바로 바뀝니다.'
               : '비우면 AI·유튜브 제목이 자동으로 들어갑니다. 입력하는 즉시 프리뷰에 반영됩니다.');
       }
+      renderQuickColorRows();
+      paintQuickColorChips();
     }
 
     /* 🖼️ 전체 보기 전용 컨트롤(위아래 위치·크기)을 현재 값으로 다시 칠한다 */
@@ -6348,6 +6554,8 @@ ${clipMetaLines.join('\n')}
 
       /* 흰 여백(화이트 커뮤니티형) 위에서는 자막을 검정/빨강 + 흰 외곽선으로 — 흰 바탕에서도 또렷하게 */
       const lightCap = containBgValue() === 'white' && state.settings.fitMode === 'contain_blur';
+      /* 🎨 자막 기본색·강조 단어 색 — 지정한 색이 있으면 스타일 기본색을 덮어쓴다 */
+      const cc = captionColorPair(style, lightCap);
       lines.forEach((line, lineIdx) => {
         const totalLineW = line.reduce((s, item) => s + item.width, 0) + wordGap * Math.max(0, line.length - 1);
         let curX = (W - totalLineW) / 2;
@@ -6365,12 +6573,17 @@ ${clipMetaLines.join('\n')}
           if (style === 'capcut') {
             ctx.lineJoin = 'round';
             ctx.lineWidth = 9;
-            ctx.strokeStyle = lightCap ? '#ffffff' : '#000000';
+            const fillCap = isActive
+              ? (cc.emph || (lightCap ? '#dc2626' : '#FACC15'))
+              : (cc.base || (lightCap ? '#111827' : '#FFFFFF'));
+            ctx.strokeStyle = (cc.base || cc.emph)
+              ? (colorLuma(fillCap) < 0.5 ? '#ffffff' : '#000000')
+              : (lightCap ? '#ffffff' : '#000000');
             ctx.strokeText(item.word, curX, y);
-            ctx.fillStyle = lightCap ? (isActive ? '#dc2626' : '#111827') : (isActive ? '#FACC15' : '#FFFFFF');
+            ctx.fillStyle = fillCap;
             ctx.fillText(item.word, curX, y);
           } else if (style === 'neon') {
-            ctx.fillStyle = isActive ? '#22D3EE' : '#F8FAFC';
+            ctx.fillStyle = isActive ? (cc.emph || '#22D3EE') : (cc.base || '#F8FAFC');
             ctx.fillText(item.word, curX, y);
           } else if (style === 'pop') {
             if (isActive) {
@@ -6383,13 +6596,18 @@ ${clipMetaLines.join('\n')}
             ctx.lineWidth = 6;
             ctx.strokeStyle = '#090d16';
             ctx.strokeText(item.word, curX, y);
-            ctx.fillStyle = '#FFFFFF';
+            ctx.fillStyle = isActive ? (cc.emph || '#FFFFFF') : (cc.base || '#FFFFFF');
             ctx.fillText(item.word, curX, y);
           } else {
+            const fillNow = isActive
+              ? (cc.emph || (lightCap ? '#111827' : '#FFFFFF'))
+              : (cc.base || (lightCap ? 'rgba(17,24,39,0.78)' : 'rgba(255,255,255,0.75)'));
             ctx.lineWidth = 5;
-            ctx.strokeStyle = lightCap ? 'rgba(255,255,255,0.95)' : 'rgba(0,0,0,0.65)';
+            ctx.strokeStyle = (cc.base || cc.emph)
+              ? (colorLuma(fillNow) < 0.5 ? 'rgba(255,255,255,0.95)' : 'rgba(0,0,0,0.65)')
+              : (lightCap ? 'rgba(255,255,255,0.95)' : 'rgba(0,0,0,0.65)');
             ctx.strokeText(item.word, curX, y);
-            ctx.fillStyle = lightCap ? (isActive ? '#111827' : 'rgba(17,24,39,0.78)') : (isActive ? '#FFFFFF' : 'rgba(255,255,255,0.75)');
+            ctx.fillStyle = fillNow;
             ctx.fillText(item.word, curX, y);
           }
           curX += item.width + wordGap;
@@ -6944,8 +7162,8 @@ ${clipMetaLines.join('\n')}
       if (!tgl || !tgl.checked) return;
       const raw = titleDisplaySource();
       if (!raw) return;
-      const bg = containBgValue();
-      const tone = bg === 'white' ? 'white' : bg === 'black' ? 'dark' : 'default';
+      const tc = titleColorPair();
+      const tone = tc.tone;
       const lines = splitTitleLines(raw).slice(0, 2);
       if (!lines.length) return;
       const k = (Number(W) || 540) / 540;
@@ -6981,15 +7199,18 @@ ${clipMetaLines.join('\n')}
         ctx.stroke();
         ctx.font = '800 ' + FP + 'px "Noto Sans KR", sans-serif';
         lines.forEach((line, i) => {
-          ctx.fillStyle = lines.length === 1 ? accent : (i === 0 ? '#ffffff' : accent);
+          /* 🎨 사용자가 고른 색이 있으면 그 색 — 1줄이면 1줄 색, 2줄이면 1줄/2줄 각각 */
+          const single = lines.length === 1;
+          const custom = single ? (tc.c1Set ? tc.c1 : null) : (i === 0 ? (tc.c1Set ? tc.c1 : null) : (tc.c2Set ? tc.c2 : null));
+          ctx.fillStyle = custom || (single ? accent : (i === 0 ? tc.c1 : tc.c2));
           ctx.fillText(line, W / 2, top + boxH / 2 + (i - (lines.length - 1) / 2) * lineH);
         });
         ctx.restore();
         return;
       }
 
-      /* 이슈·밈형 — 여백 위에 크고 굵은 2줄 투톤 제목 (박스 없음) */
-      const colors = tone === 'white' ? ['#111827', '#dc2626'] : ['#ffffff', '#fde047'];
+      /* 이슈·밈형 — 여백 위에 크고 굵은 2줄 투톤 제목 (박스 없음) — 🎨 지정색 우선 */
+      const colors = [tc.c1, tc.c2];
       const maxW = W - 44 * k;
       const fam = '"Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif';
       let fontPx = Math.round(41 * k);
@@ -7538,6 +7759,26 @@ ${clipMetaLines.join('\n')}
         ctx.fillRect(18, 8, (W - 36) * (total > 0 ? Math.min(1, timeSec / total) : 0), 5);
       }
 
+      /* 🌇 엔딩 페이드아웃 — 마지막 0.4초 동안 화면이 서서히 어두워진다(화이트형은 흰색으로).
+         프리뷰와 녹화(MP4/WebM)가 같은 renderPreviewFrame 을 쓰므로 결과도 같다. */
+      const fadeLeft = total - timeSec;
+      if (fadeLeft <= 0.4 && total > 0.8) {
+        const fadeChk = document.getElementById('toggleEndFade');
+        const fadeOn = fadeChk ? fadeChk.checked : state.settings.endFade !== false;
+        if (fadeOn) {
+          const t = Math.max(0, Math.min(1, 1 - fadeLeft / 0.4));
+          const eased = t * t * (3 - 2 * t);   // smoothstep — 부드럽게 시작·끝
+          const fadeWhite = containBlurOn && containBgValue() === 'white';
+          ctx.save();
+          ctx.filter = 'none';
+          ctx.fillStyle = fadeWhite
+            ? 'rgba(255,255,255,' + (eased * 0.97).toFixed(3) + ')'
+            : 'rgba(0,0,0,' + (eased * 0.97).toFixed(3) + ')';
+          ctx.fillRect(0, 0, W, H);
+          ctx.restore();
+        }
+      }
+
       /* 🔁 다음 컷 크로스 블러용 — 컷 끝자락 프레임을 한 장 떠 둔다 */
       if (segDuration - localTime < 0.16) captureCutSnapshot(canvas);
     }
@@ -7561,9 +7802,25 @@ ${clipMetaLines.join('\n')}
       state.ideaSfxDone = new Set();
       document.getElementById('playBtnLabel').textContent = '일시정지';
 
-      state.playDestNode = destNode || null;
-      startBgm(destNode);
-      startAmbience(destNode);
+      /* 🌇 녹화 오디오는 마스터 gain 을 한 번 거친다 — 마지막 0.4초에 전체를 0으로 감쇄 */
+      let mixDest = destNode || null;
+      if (destNode) {
+        const actx = getAudioContext();
+        let master = state.recMasterGain;
+        if (!master || master.context !== actx) {
+          master = actx.createGain();
+          state.recMasterGain = master;
+        }
+        try { master.disconnect(); } catch (_) {}
+        try { master.gain.cancelScheduledValues(0); } catch (_) {}
+        master.gain.setValueAtTime(1, actx.currentTime);
+        master.connect(destNode);
+        mixDest = master;
+        scheduleMasterEndFade(actx, master, getTotalDuration() - state.currentTime);
+      }
+      state.playDestNode = mixDest;
+      startBgm(mixDest);
+      startAmbience(mixDest);
 
       const tick = (now) => {
         if (!state.isPlaying) return;
@@ -7597,8 +7854,8 @@ ${clipMetaLines.join('\n')}
 
           if (isCutChange) {
             const cutSfx = hit.seg && hit.seg.sfx && hit.seg.sfx !== 'inherit' ? hit.seg.sfx : '';
-            if (cutSfx) playSfxKind(cutSfx, destNode);
-            else playTransitionSfx(destNode);
+            if (cutSfx) playSfxKind(cutSfx, mixDest);
+            else playTransitionSfx(mixDest);
           }
 
           const clip = state.clips.find((c) => c.id === hit.seg.clipId);
@@ -7610,12 +7867,12 @@ ${clipMetaLines.join('\n')}
           if (clip && clip.videoEl) {
             clip.videoEl.muted = Boolean(hit.seg.muteOrig);
             clip.videoEl.playbackRate = Number(hit.seg.speed) || 1.0;
-            if (!hit.seg.muteOrig) connectOrigAudio(clip, destNode);
+            if (!hit.seg.muteOrig) connectOrigAudio(clip, mixDest);
             clip.videoEl.currentTime = Math.min(clip.duration - 0.05, hit.seg.startSec + hit.localTime * (Number(hit.seg.speed) || 1.0));
             clip.videoEl.play().catch(() => {});
           }
 
-          if (state.jcutVoiceSegId !== hit.seg.id) playSegmentVoice(hit.seg, destNode);
+          if (state.jcutVoiceSegId !== hit.seg.id) playSegmentVoice(hit.seg, mixDest);
           state.jcutVoiceSegId = null;
         }
 
@@ -7629,7 +7886,7 @@ ${clipMetaLines.join('\n')}
             && (nxt.segStart - state.currentTime) <= lead + 0.02
             && (nxt.segStart - state.currentTime) > 0.02) {
             state.jcutVoiceSegId = nxt.seg.id;
-            playSegmentVoice(nxt.seg, destNode);
+            playSegmentVoice(nxt.seg, mixDest);
           }
         }
 
@@ -7641,7 +7898,7 @@ ${clipMetaLines.join('\n')}
             const key = hit.seg.id + '@' + Math.round(hit.segStart * 10);
             if (et != null && hit.localTime >= et && !state.ideaSfxDone.has(key)) {
               state.ideaSfxDone.add(key);
-              playEmphasisSfx(hit.seg.speaker === 'B' ? 'ding' : 'pop', destNode);
+              playEmphasisSfx(hit.seg.speaker === 'B' ? 'ding' : 'pop', mixDest);
             }
           }
         }
@@ -7663,6 +7920,7 @@ ${clipMetaLines.join('\n')}
       }
       stopBgm();
       stopAmbience();
+      if (state.recMasterGain) { try { state.recMasterGain.disconnect(); } catch (_) {} }
       state.playDestNode = null;
       state.jcutVoiceSegId = null;
       (state.origDestLinks || []).forEach((l) => {
@@ -7988,6 +8246,9 @@ ${clipMetaLines.join('\n')}
         const zoomFilter = useZoom ? `,zoompan=z='min(zoom+0.0008,1.07)':d=1:s=1080x1920:fps=30` : '';
         const safeSub = (seg.subtitle || '').replace(/[:'\\]/g, '');
         const capFontSize = Math.round(58 * (captionScaleValue() / 100));
+        /* 🎨 자막 글자색 — 지정색이 있으면 FFmpeg drawtext 에도 같은 색(강조 단어는 프리뷰 전용) */
+        const capHex = hexColorOrNull(state.settings.captionColor) || (containBgValue() === 'white' && state.settings.fitMode === 'contain_blur' ? '#111827' : '#ffffff');
+        const capBorder = colorLuma(capHex) < 0.5 ? 'white' : 'black';
         // 🩹 원본 자막 가리기 (컷별 예외 우선)
         const effMask = (seg.maskOverride && seg.maskOverride !== 'inherit') ? seg.maskOverride : state.globalMask.mode;
         const mH = Math.round(((Number(state.globalMask.hPct) || 18) / 100) * 1920);
@@ -8007,7 +8268,7 @@ ${clipMetaLines.join('\n')}
 
         lines.push(
           `ffmpeg -y ${inputArgs} -i "tts_${i}.mp3" \\`,
-          `  -vf "${ptsExpr}${cropExpr}${zoomFilter}${maskFilter},drawtext=fontfile=NotoSansKR-Bold.ttf:text='${safeSub}':fontcolor=yellow:fontsize=${capFontSize}:borderw=5:bordercolor=black:x=(w-text_w)/2:y=h*${yRatio}${boxExpr}" \\`,
+          `  -vf "${ptsExpr}${cropExpr}${zoomFilter}${maskFilter},drawtext=fontfile=NotoSansKR-Bold.ttf:text='${safeSub}':fontcolor=${capHex}:fontsize=${capFontSize}:borderw=5:bordercolor=${capBorder}:x=(w-text_w)/2:y=h*${yRatio}${boxExpr}" \\`,
           `  -map 0:v:0 -map 1:a:0 -c:v libx264 -preset fast -crf 20 -c:a aac -shortest "seg_${i}.mp4"`
         );
       });
@@ -9696,7 +9957,7 @@ ${clipMetaLines.join('\n')}
         if (!seg.narration || !seg.narration.trim()) continue;
         ideaSetStatus('컷 ' + (i + 1) + ' / ' + list.length + ' 성우(' + (seg.speaker === 'B' ? '남성' : '여성') + ') 합성 중…', 'busy');
         if (btn) btn.innerHTML = '<span>…</span><span>' + (i + 1) + ' / ' + list.length + ' 성우</span>';
-        await generateTtsForSegment(seg);
+        await generateTtsForSegment(seg, { silentFit: true });
         renderIdeaScenes();
       }
       if (btn) { btn.disabled = false; btn.innerHTML = orig; }
@@ -9711,7 +9972,7 @@ ${clipMetaLines.join('\n')}
         showToast('성우 ' + ready + '컷 완료 · ' + miss + '컷 실패 — 다시 누르거나 성우 엔진을 확인해 주세요.', 'warn');
       } else {
         ideaSetStatus(ready + '컷 성우·길이 동기화 완료 (' + getTotalDuration().toFixed(1) + '초).', 'ok');
-        showToast('성우 음성과 컷 길이 동기화가 끝났습니다.', 'success');
+        showToast('🎙️ 말소리에 맞춰 컷 길이를 자동 조정했어요 — ' + ready + '컷 · 총 ' + getTotalDuration().toFixed(1) + '초', 'success');
       }
     }
 
@@ -11585,6 +11846,10 @@ ${clipMetaLines.join('\n')}
         containY: containYValue(),
         brandAccent: brandAccentColor(),
         brandFont: state.settings.brandFont || 'sans',
+        topHookColor1: hexColorOrNull(state.settings.topHookColor1),
+        topHookColor2: hexColorOrNull(state.settings.topHookColor2),
+        captionColor: hexColorOrNull(state.settings.captionColor),
+        captionEmphColor: hexColorOrNull(state.settings.captionEmphColor),
       };
     }
 
@@ -11617,6 +11882,11 @@ ${clipMetaLines.join('\n')}
       }
       if (p.brandAccent) state.settings.brandAccent = p.brandAccent;
       if (p.brandFont) { state.settings.brandFont = p.brandFont; loadBrandFont(p.brandFont); }
+      /* 🎨 채널 프리셋에 담긴 글자 색 — 없으면(옛 프리셋) 프리셋 기본색 */
+      state.settings.topHookColor1 = hexColorOrNull(p.topHookColor1);
+      state.settings.topHookColor2 = hexColorOrNull(p.topHookColor2);
+      state.settings.captionColor = hexColorOrNull(p.captionColor);
+      state.settings.captionEmphColor = hexColorOrNull(p.captionEmphColor);
       saveSettings();
       syncCaptionYValue();
       syncLayoutBadge();
@@ -12549,6 +12819,36 @@ ${clipMetaLines.join('\n')}
           showToast('상단 제목을 비웠습니다 — AI·유튜브 제목이 자동으로 나옵니다.', 'info');
         });
       }
+
+      /* 🎨 글자 색 — 칩 · 커스텀 피커 · 초기화 */
+      renderQuickColorRows();
+      const quickColorBox = document.getElementById('quickColorRows');
+      if (quickColorBox) {
+        quickColorBox.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-color-key]');
+          if (!btn) return;
+          setQuickColor(btn.getAttribute('data-color-key'), btn.getAttribute('data-color-value') || '');
+        });
+        quickColorBox.addEventListener('input', (e) => {
+          const pk = e.target.closest('[data-color-picker]');
+          if (!pk) return;
+          const key = pk.getAttribute('data-color-picker');
+          state.settings[key] = hexColorOrNull(pk.value);
+          renderPreviewFrame(state.currentTime);
+          paintQuickColorChips();
+        });
+        quickColorBox.addEventListener('change', (e) => {
+          const pk = e.target.closest('[data-color-picker]');
+          if (!pk) return;
+          saveSettings();
+          saveProjectAutosave();
+          const row = QUICK_COLOR_ROWS.find((r) => r.key === pk.getAttribute('data-color-picker'));
+          showToast('🎨 ' + (row ? row.label : '') + ' 색을 ' + String(pk.value).toUpperCase() + ' 로 바꿨습니다.', 'info');
+        });
+      }
+      const quickColorReset = document.getElementById('quickColorReset');
+      if (quickColorReset) quickColorReset.addEventListener('click', () => resetQuickColors(false));
+
       syncQuickControls();
       paintContainBgUI();
       paintStylePresetUI();
