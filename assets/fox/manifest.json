@@ -1,0 +1,196 @@
+{
+ "v": 1,
+ "generated": "2026-11-29",
+ "note": "카테고리별 대표 포즈 3장 (투명 PNG · 캐릭터만, 대사 없음) — 프리뷰·MP4 녹화 공용 drawFoxSticker()",
+ "categories": {
+  "signal": {
+   "name": "🦊 시그널",
+   "desc": "주식·시황 여우 (폭스시그널 공식 24종)",
+   "files": [
+    {
+     "src": "signal/1.png",
+     "label": "차트 보는 중",
+     "from": "official_05",
+     "w": 363,
+     "h": 472
+    },
+    {
+     "src": "signal/2.png",
+     "label": "매수 대기",
+     "from": "official_08",
+     "w": 318,
+     "h": 472
+    },
+    {
+     "src": "signal/3.png",
+     "label": "익절!",
+     "from": "official_03",
+     "w": 410,
+     "h": 473
+    }
+   ]
+  },
+  "econ": {
+   "name": "💰 경제·재테크",
+   "desc": "IT·직장인 여우 (IT 24종)",
+   "files": [
+    {
+     "src": "econ/1.png",
+     "label": "지표 비교",
+     "from": "it_03",
+     "w": 560,
+     "h": 522
+    },
+    {
+     "src": "econ/2.png",
+     "label": "월급날",
+     "from": "it_11",
+     "w": 348,
+     "h": 578
+    },
+    {
+     "src": "econ/3.png",
+     "label": "출근 완료",
+     "from": "it_01",
+     "w": 368,
+     "h": 578
+    }
+   ]
+  },
+  "book": {
+   "name": "📚 도서",
+   "desc": "안경 여우 독서 (사계절 21 · 공식 06 · 가족 03)",
+   "files": [
+    {
+     "src": "book/1.png",
+     "label": "독서의 계절",
+     "from": "season_21",
+     "w": 560,
+     "h": 575
+    },
+    {
+     "src": "book/2.png",
+     "label": "공부하자",
+     "from": "official_06",
+     "w": 308,
+     "h": 472
+    },
+    {
+     "src": "book/3.png",
+     "label": "책 읽어주기",
+     "from": "family_03",
+     "w": 498,
+     "h": 578
+    }
+   ]
+  },
+  "deals": {
+   "name": "🛍️ 특가",
+   "desc": "쇼핑 여우 (쇼핑·체험단 24종)",
+   "files": [
+    {
+     "src": "deals/1.png",
+     "label": "최저가 득템",
+     "from": "shop_06",
+     "w": 477,
+     "h": 616
+    },
+    {
+     "src": "deals/2.png",
+     "label": "쿠폰 할인",
+     "from": "shop_18",
+     "w": 364,
+     "h": 616
+    },
+    {
+     "src": "deals/3.png",
+     "label": "이건 사야 해",
+     "from": "shop_12",
+     "w": 419,
+     "h": 616
+    }
+   ]
+  },
+  "revu": {
+   "name": "🎁 리뷰",
+   "desc": "쇼핑·요리 여우 (쇼핑 09·10 · 요리 10)",
+   "files": [
+    {
+     "src": "revu/1.png",
+     "label": "별점 5점",
+     "from": "shop_09",
+     "w": 512,
+     "h": 616
+    },
+    {
+     "src": "revu/2.png",
+     "label": "솔직 후기",
+     "from": "shop_10",
+     "w": 379,
+     "h": 616
+    },
+    {
+     "src": "revu/3.png",
+     "label": "내돈내산 맛집",
+     "from": "food_10",
+     "w": 413,
+     "h": 572
+    }
+   ]
+  },
+  "travel": {
+   "name": "✈️ 여행·라이프",
+   "desc": "여행·캠핑/가족 여우 (여행 01·10 · 가족 01)",
+   "files": [
+    {
+     "src": "travel/1.png",
+     "label": "출발!",
+     "from": "travel_01",
+     "w": 439,
+     "h": 578
+    },
+    {
+     "src": "travel/2.png",
+     "label": "텐트 완성",
+     "from": "travel_10",
+     "w": 560,
+     "h": 430
+    },
+    {
+     "src": "travel/3.png",
+     "label": "주말 나들이",
+     "from": "family_01",
+     "w": 395,
+     "h": 578
+    }
+   ]
+  },
+  "season": {
+   "name": "🌱 일상·사계절",
+   "desc": "일상·사계절 여우 (사계절 24종)",
+   "files": [
+    {
+     "src": "season/1.png",
+     "label": "봄 나들이",
+     "from": "season_13",
+     "w": 456,
+     "h": 632
+    },
+    {
+     "src": "season/2.png",
+     "label": "휴가 가자",
+     "from": "season_17",
+     "w": 459,
+     "h": 632
+    },
+    {
+     "src": "season/3.png",
+     "label": "붕어빵 최고",
+     "from": "season_24",
+     "w": 513,
+     "h": 632
+    }
+   ]
+  }
+ }
+}

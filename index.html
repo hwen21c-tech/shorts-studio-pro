@@ -1342,6 +1342,65 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
           <div id="stylePresetHint" class="text-[9px] leading-snug text-slate-400">다크·화이트형은 <b class="text-slate-300">전체 보기 + 상단 2줄 제목 + 하단 자막 + 기본 레이아웃</b>을 한 번에 맞춥니다. 아래에서 위치·크기를 바로 다듬으세요.</div>
         </div>
 
+        <!-- 🦊 6카테고리 전용 테마 · 여우 이모티콘 자동 매칭 (2026-11-29) -->
+        <div id="catPresetCard" class="w-full mt-2 rounded-xl border border-orange-500/40 bg-gradient-to-br from-orange-500/10 via-slate-900/85 to-amber-400/10 p-2 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-orange-200">🦊 6카테고리 전용 테마</span>
+            <span id="catPresetBadge" class="text-[9px] px-1.5 py-0.5 rounded-full bg-slate-800 text-orange-200 border border-orange-500/40">🦊 시그널</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" data-cat-preset="signal" class="px-1 py-1.5 rounded-lg text-[10px] font-bold border transition bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700" title="크림 차트·지수·수급 카드 + 주식 여우 (노랑 · 블랙한산스)">🦊 시그널</button>
+            <button type="button" data-cat-preset="econ" class="px-1 py-1.5 rounded-lg text-[10px] font-bold border transition bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700" title="네이비·골드 인포그래픽 + 숫자 비교 카드 + 직장인 여우 (골드 · 정보카드형)">💰 경제·재테크</button>
+            <button type="button" data-cat-preset="book" class="px-1 py-1.5 rounded-lg text-[10px] font-bold border transition bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700" title="우드·크림 북카드 + 큰 따옴표·핵심 3줄 + 안경 여우 (명조 · 시네마틱)">📚 도서</button>
+            <button type="button" data-cat-preset="deals" class="px-1 py-1.5 rounded-lg text-[10px] font-bold border transition bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700" title="비비드 오렌지 할인율 뱃지·가격 비교 카드 + 쇼핑 여우 (주황 · 밈폭발형)">🛍️ 특가</button>
+            <button type="button" data-cat-preset="revu" class="px-1 py-1.5 rounded-lg text-[10px] font-bold border transition bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700" title="민트·화이트 별점·장단점 체크카드 + 쇼핑·요리 여우 (민트 · 다이어로그형)">🎁 리뷰</button>
+            <button type="button" data-cat-preset="travel" class="px-1 py-1.5 rounded-lg text-[10px] font-bold border transition bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700" title="스카이블루 파스텔 코스·준비물 체크카드 + 여행·캠핑 여우 (하늘 · 미니멀형)">✈️ 여행·라이프</button>
+          </div>
+          <div id="foxCtrlWrap" class="rounded-lg border border-slate-700/80 bg-slate-950/50 p-1.5 space-y-1.5 transition">
+            <div class="flex items-center justify-between gap-2">
+              <label class="flex items-center gap-1.5 text-[10px] font-semibold text-slate-200 cursor-pointer">
+                <input id="toggleFoxSticker" type="checkbox" class="accent-orange-500 w-3.5 h-3.5" checked />
+                여우 이모티콘 스티커
+              </label>
+              <button id="foxReroll" type="button" class="px-1.5 py-0.5 rounded text-[9.5px] bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition" title="컷마다 돌아가는 여우 포즈 순서를 한 칸 미룹니다">🎲 다른 포즈</button>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <label class="block">
+                <span class="block text-[9px] text-slate-400 mb-0.5">위치</span>
+                <select id="foxPosSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-1.5 py-1 text-[10.5px] text-slate-100 focus:outline-none focus:border-orange-500">
+                  <option value="br">오른쪽 아래</option>
+                  <option value="bl">왼쪽 아래</option>
+                  <option value="tr">오른쪽 위</option>
+                  <option value="tl">왼쪽 위</option>
+                </select>
+              </label>
+              <label class="block">
+                <span class="block text-[9px] text-slate-400 mb-0.5">여우 시리즈</span>
+                <select id="foxSeriesSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-1.5 py-1 text-[10.5px] text-slate-100 focus:outline-none focus:border-orange-500">
+                  <option value="auto">자동 (카테고리 따라)</option>
+                  <option value="signal">🦊 시그널 (주식)</option>
+                  <option value="econ">💰 경제·재테크</option>
+                  <option value="book">📚 도서</option>
+                  <option value="deals">🛍️ 특가</option>
+                  <option value="revu">🎁 리뷰</option>
+                  <option value="travel">✈️ 여행·라이프</option>
+                  <option value="season">🌱 일상·사계절</option>
+                </select>
+              </label>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[9px] text-slate-400 shrink-0">크기</span>
+              <input id="foxSizeRange" type="range" min="14" max="46" value="30" class="flex-1 accent-orange-500 h-1 bg-slate-800 rounded" />
+              <span id="foxSizeVal" class="text-[10px] font-mono text-orange-300 tabular-nums w-8 text-right">30%</span>
+            </div>
+            <label class="flex items-center gap-1.5 text-[9.5px] text-slate-300 cursor-pointer">
+              <input id="toggleFoxLabel" type="checkbox" class="accent-orange-500 w-3 h-3" checked />
+              말풍선 한마디 (포즈 이름)
+            </label>
+          </div>
+          <div id="catPresetHint" class="text-[9px] leading-snug text-slate-400">주소 끝 <b class="text-slate-300">?cat=book</b> 또는 수익화 스튜디오에서 넘어온 <b class="text-slate-300">카테고리</b>를 자동으로 읽습니다. 여우는 자막·유튜브 버튼을 피해 <b class="text-slate-300">자막 위쪽</b>에 놓입니다.</div>
+        </div>
+
         <!-- 🎛️ 프리뷰 바로 아래 — 화면 맞춤(9:16 꽉 채우기 / 전체 보기) + 현재 컷 좌우 위치(panX) -->
         <div id="previewFitPanCard" class="w-full mt-2 rounded-xl border border-slate-800 bg-slate-900/70 p-2 space-y-1.5">
           <div id="fitModeCard" class="grid grid-cols-2 gap-1.5">
@@ -2415,6 +2474,14 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
         voiceB: 'ko-KR-InJoonNeural',  // 2인 대화 — 화자 B(전문가)
         speakerLabels: true,     // 자막 위 A/B 화자 라벨
         mascot: 'none',          // none | cat | robot | fox | bear
+        /* 🦊 6카테고리 전용 테마 + 여우 이모티콘 스티커 (2026-11-29) */
+        category: 'signal',      // signal | econ | book | deals | revu | travel — 카테고리 프리셋
+        foxOn: true,             // 여우 이모티콘 스티커 ON/OFF
+        foxSeries: 'auto',       // auto(카테고리 따라) | signal·econ·book·deals·revu·travel·season
+        foxPos: 'br',            // br·bl·tr·tl — 자막·유튜브 버튼과 겹치지 않는 자리
+        foxSize: 30,             // 캔버스 가로 대비 % (14~46)
+        foxLabel: true,          // 말풍선 한마디
+        foxShift: 0,             // 🎲 다른 포즈 — 컷별 포즈 순서를 한 칸 민다
         overlay: 'none',         // none | news | kakao | comment
         origVolume: 20,          // 원본 현장음(ASMR) 볼륨 %
         jCut: true,              // J-Cut — 다음 컷 목소리 선행 (기본 0.2초)
@@ -2778,6 +2845,13 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
             topHookColor2: hexColorOrNull(state.settings.topHookColor2),
             captionColor: hexColorOrNull(state.settings.captionColor),
             captionEmphColor: hexColorOrNull(state.settings.captionEmphColor),
+            category: state.settings.category || 'signal',
+            foxOn: state.settings.foxOn !== false,
+            foxSeries: state.settings.foxSeries || 'auto',
+            foxPos: state.settings.foxPos || 'br',
+            foxSize: Number(state.settings.foxSize) || 30,
+            foxLabel: state.settings.foxLabel !== false,
+            foxShift: Number(state.settings.foxShift) || 0,
           },
         };
         localStorage.setItem('shorts_ai_studio_autosave_v2', JSON.stringify(payload));
@@ -2844,6 +2918,13 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
           if ('topHookColor2' in parsed.styles) state.settings.topHookColor2 = hexColorOrNull(parsed.styles.topHookColor2);
           if ('captionColor' in parsed.styles) state.settings.captionColor = hexColorOrNull(parsed.styles.captionColor);
           if ('captionEmphColor' in parsed.styles) state.settings.captionEmphColor = hexColorOrNull(parsed.styles.captionEmphColor);
+          if (parsed.styles.category && CAT_THEME[parsed.styles.category]) state.settings.category = parsed.styles.category;
+          if (parsed.styles.foxOn != null) state.settings.foxOn = parsed.styles.foxOn !== false;
+          if (parsed.styles.foxSeries && (parsed.styles.foxSeries === 'auto' || FOX_POSES[parsed.styles.foxSeries])) state.settings.foxSeries = parsed.styles.foxSeries;
+          if (parsed.styles.foxPos) state.settings.foxPos = ['br', 'bl', 'tr', 'tl'].indexOf(parsed.styles.foxPos) >= 0 ? parsed.styles.foxPos : 'br';
+          if (parsed.styles.foxSize != null) state.settings.foxSize = Math.max(14, Math.min(46, Number(parsed.styles.foxSize) || 30));
+          if (parsed.styles.foxLabel != null) state.settings.foxLabel = parsed.styles.foxLabel !== false;
+          if (parsed.styles.foxShift != null) state.settings.foxShift = Number(parsed.styles.foxShift) || 0;
           syncSettingsUI();
         }
         if (parsed.idea && (allIdea || parsed.mode === 'idea')) applyIdeaCfg(parsed.idea);
@@ -3436,6 +3517,9 @@ html.light #btnAuraBgm{background:#fdf4ff;border-color:#e879f9;color:#a21caf}
         return false;
       }
       switchMode('idea');
+      /* 🦊 넘어온 카테고리(payload.category)로 전용 테마·여우를 자동 선택 */
+      const catKey = catFromPayload(payload);
+      if (catKey) applyCategoryPreset(catKey, { quiet: true });
       const story = contentMakeStory(payload);
       if (story) {
         stopPlayback();
@@ -7282,6 +7366,646 @@ ${clipMetaLines.join('\n')}
       ctx.restore();
     }
 
+    /* =========================================================================
+       🦊 6카테고리 전용 테마 · 여우 이모티콘 스티커 (2026-11-29)
+       · 카테고리(signal·econ·book·deals·revu·travel)마다 색·폰트·자막·레이아웃 +
+         전용 카드(차트·숫자·따옴표·할인·별점·체크)가 함께 바뀐다.
+       · 여우는 우리가 만든 24종 팩에서 고른 대표 포즈 3장(assets/fox/<cat>/1~3.png,
+         투명 PNG·대사 없음)을 컷마다 돌려 쓴다 — 프리뷰와 MP4/WebM 녹화가 같은 함수를 쓴다.
+       ========================================================================= */
+    const FOX_BASE = 'assets/fox/';
+    const FOX_POSES = {
+      signal: [{ src: 'signal/1.png', label: '차트 보는 중' }, { src: 'signal/2.png', label: '매수 대기' }, { src: 'signal/3.png', label: '익절!' }],
+      econ: [{ src: 'econ/1.png', label: '지표 비교' }, { src: 'econ/2.png', label: '월급날' }, { src: 'econ/3.png', label: '출근 완료' }],
+      book: [{ src: 'book/1.png', label: '독서의 계절' }, { src: 'book/2.png', label: '공부하자' }, { src: 'book/3.png', label: '책 읽어주기' }],
+      deals: [{ src: 'deals/1.png', label: '최저가 득템' }, { src: 'deals/2.png', label: '쿠폰 할인' }, { src: 'deals/3.png', label: '이건 사야 해' }],
+      revu: [{ src: 'revu/1.png', label: '별점 5점' }, { src: 'revu/2.png', label: '솔직 후기' }, { src: 'revu/3.png', label: '내돈내산 맛집' }],
+      travel: [{ src: 'travel/1.png', label: '출발!' }, { src: 'travel/2.png', label: '텐트 완성' }, { src: 'travel/3.png', label: '주말 나들이' }],
+      season: [{ src: 'season/1.png', label: '봄 나들이' }, { src: 'season/2.png', label: '휴가 가자' }, { src: 'season/3.png', label: '붕어빵 최고' }],
+    };
+    const FOX_SERIES_NAME = {
+      signal: '🦊 시그널 (주식)', econ: '💰 경제·재테크', book: '📚 도서', deals: '🛍️ 특가',
+      revu: '🎁 리뷰', travel: '✈️ 여행·라이프', season: '🌱 일상·사계절',
+    };
+
+    const CAT_THEME = {
+      signal: {
+        key: 'signal', icon: '🦊', name: '시그널', tag: '지수 · 수급', kind: 'chart',
+        accent: '#FACC15', emph: '#FACC15', paper: '#FBF4E2', ink: '#17233F', cardAccent: '#DD9E12',
+        font: 'black', caption: 'capcut', layout: 'basic', captionY: '76',
+      },
+      econ: {
+        key: 'econ', icon: '💰', name: '경제·재테크', tag: '숫자로 보기', kind: 'bars',
+        accent: '#E7B84B', emph: '#F5C868', paper: '#0E2038', ink: '#F4E4B8', cardAccent: '#E7B84B',
+        font: 'sans', caption: 'minimal', layout: 'info', captionY: '78',
+      },
+      book: {
+        key: 'book', icon: '📚', name: '도서', tag: '한 줄 · 핵심 3줄', kind: 'quote',
+        accent: '#C08552', emph: '#E8C39E', paper: '#FBF1E4', ink: '#3B2A1E', cardAccent: '#B5763F',
+        font: 'serif', caption: 'minimal', layout: 'cinema', captionY: '79',
+      },
+      deals: {
+        key: 'deals', icon: '🛍️', name: '특가', tag: '가격 비교', kind: 'price',
+        accent: '#FF4D2E', emph: '#FFB020', paper: '#FFF4EF', ink: '#2A0B05', cardAccent: '#FF4D2E',
+        font: 'black', caption: 'pop', layout: 'meme', captionY: '78',
+      },
+      revu: {
+        key: 'revu', icon: '🎁', name: '리뷰', tag: '장점 · 단점', kind: 'stars',
+        accent: '#2DD4BF', emph: '#34D399', paper: '#F2FFFC', ink: '#0F3D38', cardAccent: '#14B8A6',
+        font: 'sans', caption: 'minimal', layout: 'dialog', captionY: '76',
+      },
+      travel: {
+        key: 'travel', icon: '✈️', name: '여행·라이프', tag: '코스 · 준비물', kind: 'check',
+        accent: '#38BDF8', emph: '#7DD3FC', paper: '#EEF8FF', ink: '#0B2D3E', cardAccent: '#0EA5E9',
+        font: 'sans', caption: 'neon', layout: 'minimal', captionY: '77',
+      },
+    };
+
+    function currentCategory() {
+      const c = String(state.settings.category || 'signal');
+      return CAT_THEME[c] ? c : 'signal';
+    }
+
+    /* 카테고리 → 여우 시리즈 (사용자가 직접 고르면 그 시리즈를 쓴다) */
+    function foxSeriesKey() {
+      const s = String(state.settings.foxSeries || 'auto');
+      if (s !== 'auto' && FOX_POSES[s]) return s;
+      return FOX_POSES[currentCategory()] ? currentCategory() : 'signal';
+    }
+
+    function foxPoses() {
+      return FOX_POSES[foxSeriesKey()] || FOX_POSES.signal;
+    }
+
+    const FOX_IMG_CACHE = {};
+    function foxImage(src) {
+      const key = FOX_BASE + src;
+      let im = FOX_IMG_CACHE[key];
+      if (!im) {
+        im = new Image();
+        im.onload = function () {
+          try { if (state.segments && state.segments.length) renderPreviewFrame(state.currentTime); } catch (_) {}
+        };
+        im.src = key;
+        FOX_IMG_CACHE[key] = im;
+      }
+      return im;
+    }
+
+    function foxPreload() {
+      try { foxPoses().forEach((p) => foxImage(p.src)); } catch (_) {}
+    }
+
+    /* 대본에 있는 실제 숫자만 뽑는다 (없으면 장식만 — 없는 수치를 지어내지 않는다) */
+    function catNumbers(text) {
+      const out = [];
+      const s = String(text || '');
+      const re = /(\d[\d,\.]*)\s*(%|퍼센트|만원|원|억|조|배|개월|년|일|주|명|kg|GB)/g;
+      let m;
+      while ((m = re.exec(s)) && out.length < 2) {
+        const v = String(m[1] || '').replace(/[.,]$/, '');
+        if (!/\d/.test(v)) continue;
+        const unit = m[2] === '퍼센트' ? '%' : m[2];
+        out.push(v + unit);
+      }
+      return out;
+    }
+
+    function catDiscount(seg) {
+      const s = String((seg && (seg.subtitle || seg.narration)) || '');
+      const m = /(\d{1,3})\s*(?:%|퍼센트)\s*(?:할인|세일|off)?/i.exec(s);
+      return m ? (m[1] + '%') : '';
+    }
+
+    function catStar(ctx, cx, cy, r, color) {
+      ctx.save();
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const ang = -Math.PI / 2 + i * Math.PI / 5;
+        const rad = i % 2 === 0 ? r : r * 0.46;
+        const x = cx + Math.cos(ang) * rad;
+        const y = cy + Math.sin(ang) * rad;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    /* 🃏 카테고리 전용 카드 — 제목 줄 + 종류별 그래픽(차트/숫자/따옴표/할인/별점/체크) */
+    function drawCatCard(ctx, W, H, t, seg, x, y, cw, ch, localTime) {
+      const k = (Number(W) || 540) / 540;
+      const isLight = colorLuma(t.paper) > 0.55;
+      const ink = t.ink || (isLight ? '#17233F' : '#F4E4B8');
+      const fam = brandFontFamily();
+      const bx = x + 12 * k;
+      const by = y + 34 * k;
+      const bw = cw - 24 * k;
+      const bh = ch - 46 * k;
+
+      ctx.save();
+      /* 카드 바탕 + 테두리 + 상단 띠 */
+      ctx.shadowColor = 'rgba(0,0,0,0.34)';
+      ctx.shadowBlur = 12 * k;
+      ctx.shadowOffsetY = 4 * k;
+      ctx.fillStyle = t.paper;
+      ctx.beginPath();
+      ctx.roundRect(x, y, cw, ch, 13 * k);
+      ctx.fill();
+      ctx.shadowColor = 'transparent';
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+      ctx.lineWidth = 1.7 * k;
+      ctx.strokeStyle = withAlpha(t.accent, 0.9);
+      ctx.stroke();
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(x, y, cw, ch, 13 * k);
+      ctx.clip();
+      ctx.fillStyle = withAlpha(t.accent, 0.16);
+      ctx.fillRect(x, y, cw, 27 * k);
+      ctx.restore();
+
+      /* 제목 줄 — 🦊 카테고리 이름 + 오른쪽 작은 태그 */
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.font = '800 ' + (11 * k) + 'px "Noto Sans KR", sans-serif';
+      ctx.fillStyle = ink;
+      ctx.fillText(t.icon + ' ' + t.name, bx, y + 14.5 * k);
+      ctx.textAlign = 'right';
+      ctx.font = '700 ' + (9 * k) + 'px "Noto Sans KR", sans-serif';
+      ctx.fillStyle = withAlpha(ink, 0.62);
+      ctx.fillText(t.tag, x + cw - 12 * k, y + 14.5 * k);
+      ctx.textAlign = 'left';
+
+      if (t.kind === 'chart') {
+        /* 크림 차트 카드 — 격자 + 우상향 꺾은선 + 지수/수급 칩 */
+        const chartH = bh - 20 * k;
+        ctx.strokeStyle = withAlpha('#17233F', 0.12);
+        ctx.lineWidth = 1 * k;
+        [0.34, 0.68, 1].forEach((f) => {
+          ctx.beginPath();
+          ctx.moveTo(bx, by + chartH * f);
+          ctx.lineTo(bx + bw, by + chartH * f);
+          ctx.stroke();
+        });
+        const pts = [[0, 0.82], [0.17, 0.6], [0.34, 0.7], [0.5, 0.44], [0.68, 0.54], [0.84, 0.22], [1, 0.1]];
+        ctx.beginPath();
+        pts.forEach((p, i) => {
+          const X = bx + bw * p[0];
+          const Y = by + chartH * p[1];
+          if (i === 0) ctx.moveTo(X, Y); else ctx.lineTo(X, Y);
+        });
+        ctx.strokeStyle = t.cardAccent;
+        ctx.lineWidth = 2.6 * k;
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+        ctx.lineTo(bx + bw, by + chartH);
+        ctx.lineTo(bx, by + chartH);
+        ctx.closePath();
+        const grad = ctx.createLinearGradient(0, by, 0, by + chartH);
+        grad.addColorStop(0, withAlpha(t.cardAccent, 0.28));
+        grad.addColorStop(1, withAlpha(t.cardAccent, 0));
+        ctx.fillStyle = grad;
+        ctx.fill();
+        const lastPt = pts[pts.length - 1];
+        ctx.beginPath();
+        ctx.arc(bx + bw * lastPt[0], by + chartH * lastPt[1], 3.4 * k, 0, Math.PI * 2);
+        ctx.fillStyle = t.cardAccent;
+        ctx.fill();
+        ctx.textAlign = 'left';
+        ctx.font = '700 ' + (9 * k) + 'px "Noto Sans KR", sans-serif';
+        const chipY = y + ch - 13 * k;
+        ['지수', '수급'].forEach((s, i) => {
+          const w = ctx.measureText(s).width + 14 * k;
+          const cx0 = bx + (i ? ctx.measureText('지수').width + 24 * k : 0);
+          ctx.fillStyle = withAlpha(t.cardAccent, 0.16);
+          ctx.beginPath();
+          ctx.roundRect(cx0, chipY - 8 * k, w, 16 * k, 8 * k);
+          ctx.fill();
+          ctx.fillStyle = t.ink;
+          ctx.fillText(s, cx0 + 7 * k, chipY + 0.5 * k);
+        });
+      } else if (t.kind === 'bars') {
+        /* 네이비·골드 인포그래픽 — 대본에 있는 숫자를 그대로, 없으면 막대만 */
+        const nums = catNumbers(seg && (seg.subtitle || seg.narration));
+        if (nums.length) {
+          nums.forEach((n, i) => {
+            const yy = by + (nums.length === 1 ? bh * 0.34 : (i === 0 ? bh * 0.3 : bh * 0.76));
+            ctx.textAlign = 'left';
+            ctx.font = '900 ' + (23 * k) + 'px "Black Han Sans", "Noto Sans KR", sans-serif';
+            ctx.fillStyle = t.cardAccent;
+            ctx.fillText(n, bx, yy);
+            const nw = ctx.measureText(n).width;
+            ctx.fillStyle = withAlpha(t.ink, 0.22);
+            ctx.beginPath();
+            ctx.roundRect(bx + nw + 10 * k, yy - 3 * k, Math.max(18 * k, bw - nw - 26 * k), 6 * k, 3 * k);
+            ctx.fill();
+          });
+        } else {
+          const fills = [0.62, 0.88, 0.44];
+          fills.forEach((f, i) => {
+            const yy = by + 6 * k + i * 26 * k;
+            ctx.fillStyle = withAlpha(t.ink, 0.16);
+            ctx.beginPath();
+            ctx.roundRect(bx, yy, bw, 12 * k, 6 * k);
+            ctx.fill();
+            const g2 = ctx.createLinearGradient(bx, 0, bx + bw * f, 0);
+            g2.addColorStop(0, withAlpha(t.cardAccent, 0.95));
+            g2.addColorStop(1, withAlpha(t.cardAccent, 0.45));
+            ctx.fillStyle = g2;
+            ctx.beginPath();
+            ctx.roundRect(bx, yy, bw * f, 12 * k, 6 * k);
+            ctx.fill();
+          });
+        }
+      } else if (t.kind === 'quote') {
+        /* 우드·크림 북카드 — 큰 따옴표 + 핵심 3줄 자리 */
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+        ctx.font = '700 ' + (54 * k) + 'px "Nanum Myeongjo", "Noto Serif KR", serif';
+        ctx.fillStyle = withAlpha(t.cardAccent, 0.75);
+        ctx.fillText('“', bx - 3 * k, by + bh * 0.86);
+        const lineXs = bx + 40 * k;
+        const lineW = bw - 46 * k;
+        [1, 0.88, 0.6].forEach((f, i) => {
+          ctx.fillStyle = withAlpha('#3B2A1E', 0.2 - i * 0.045);
+          ctx.beginPath();
+          ctx.roundRect(lineXs, by + 8 * k + i * 15 * k, lineW * f, 5.5 * k, 2.75 * k);
+          ctx.fill();
+        });
+        ctx.textBaseline = 'middle';
+        ctx.font = '800 ' + (8.5 * k) + 'px "Noto Sans KR", sans-serif';
+        ctx.fillStyle = withAlpha(t.cardAccent, 0.9);
+        ctx.textAlign = 'right';
+        ctx.fillText('BOOK', x + cw - 12 * k, y + ch - 11 * k);
+      } else if (t.kind === 'price') {
+        /* 비비드 할인 뱃지 + 정가/할인가 비교 줄 */
+        const pct = catDiscount(seg);
+        const badge = pct || '특가';
+        ctx.font = '900 ' + (pct ? 21 * k : 17 * k) + 'px "Black Han Sans", "Noto Sans KR", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const btw = ctx.measureText(badge).width;
+        const bgW = Math.max(58 * k, btw + 20 * k);
+        const bgH = 32 * k;
+        const bgY = by + 2 * k;
+        const bgGrad = ctx.createLinearGradient(bx, bgY, bx + bgW, bgY + bgH);
+        bgGrad.addColorStop(0, '#FF6A3D');
+        bgGrad.addColorStop(1, '#E22B0C');
+        ctx.fillStyle = bgGrad;
+        ctx.beginPath();
+        ctx.roundRect(bx, bgY, bgW, bgH, 9 * k);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(badge, bx + bgW / 2, bgY + bgH / 2 + 0.5 * k);
+        /* 오른쪽 — 정가(취소선) / 할인가 */
+        const rx = bx + bgW + 12 * k;
+        const rw = Math.max(20 * k, bw - bgW - 12 * k);
+        ctx.fillStyle = withAlpha(t.ink, 0.28);
+        ctx.beginPath();
+        ctx.roundRect(rx, by + 9 * k, rw * 0.9, 5 * k, 2.5 * k);
+        ctx.fill();
+        ctx.strokeStyle = withAlpha(t.cardAccent, 0.9);
+        ctx.lineWidth = 1.4 * k;
+        ctx.beginPath();
+        ctx.moveTo(rx, by + 11.5 * k);
+        ctx.lineTo(rx + rw * 0.9, by + 24 * k);
+        ctx.stroke();
+        ctx.fillStyle = withAlpha(t.cardAccent, 0.95);
+        ctx.beginPath();
+        ctx.roundRect(rx, by + 27 * k, rw * 0.62, 6 * k, 3 * k);
+        ctx.fill();
+        /* 아래 점선 + 안내 */
+        ctx.setLineDash([4 * k, 4 * k]);
+        ctx.strokeStyle = withAlpha(t.ink, 0.2);
+        ctx.lineWidth = 1 * k;
+        ctx.beginPath();
+        ctx.moveTo(bx, by + bh - 2 * k);
+        ctx.lineTo(bx + bw, by + bh - 2 * k);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.textAlign = 'left';
+        ctx.font = '700 ' + (8.5 * k) + 'px "Noto Sans KR", sans-serif';
+        ctx.fillStyle = withAlpha(t.ink, 0.55);
+        ctx.fillText('쿠폰 · 카드 할인가 기준', bx, by + bh - 10 * k);
+      } else if (t.kind === 'stars') {
+        /* 민트 별점 카드 + 장점/단점 체크 칩 */
+        const starY = by + 9 * k;
+        for (let i = 0; i < 5; i++) catStar(ctx, bx + 12 * k + i * 23 * k, starY, 8.4 * k, t.cardAccent);
+        const chips = [['✓ 장점', '#0F9F80'], ['✕ 단점', '#E11D48']];
+        let cx1 = bx;
+        chips.forEach((c, i) => {
+          ctx.font = '800 ' + (9.5 * k) + 'px "Noto Sans KR", sans-serif';
+          const w = ctx.measureText(c[0]).width + 18 * k;
+          const yy = by + 28 * k;
+          ctx.fillStyle = withAlpha(c[1], 0.14);
+          ctx.beginPath();
+          ctx.roundRect(cx1, yy, w, 20 * k, 10 * k);
+          ctx.fill();
+          ctx.strokeStyle = withAlpha(c[1], 0.7);
+          ctx.lineWidth = 1 * k;
+          ctx.stroke();
+          ctx.fillStyle = c[1];
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(c[0], cx1 + 9 * k, yy + 10.5 * k);
+          cx1 += w + 7 * k;
+        });
+        ctx.textAlign = 'right';
+        ctx.font = '700 ' + (8.5 * k) + 'px "Noto Sans KR", sans-serif';
+        ctx.fillStyle = withAlpha(t.ink, 0.5);
+        ctx.fillText('내돈내산 후기', x + cw - 12 * k, by + bh - 6 * k);
+      } else if (t.kind === 'check') {
+        /* 스카이블루 코스·준비물 체크리스트 */
+        ['코스', '준비물', '예약'].forEach((label, i) => {
+          const yy = by + 9 * k + i * 25 * k;
+          ctx.fillStyle = withAlpha(t.cardAccent, 0.16);
+          ctx.beginPath();
+          ctx.roundRect(bx, yy - 7 * k, 14 * k, 14 * k, 4 * k);
+          ctx.fill();
+          ctx.strokeStyle = t.cardAccent;
+          ctx.lineWidth = 1.6 * k;
+          ctx.beginPath();
+          ctx.moveTo(bx + 3.4 * k, yy);
+          ctx.lineTo(bx + 6.4 * k, yy + 3 * k);
+          ctx.lineTo(bx + 11.4 * k, yy - 3.6 * k);
+          ctx.stroke();
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.font = '800 ' + (10.5 * k) + 'px "Noto Sans KR", sans-serif';
+          ctx.fillStyle = t.ink;
+          ctx.fillText(label, bx + 21 * k, yy + 0.5 * k);
+          const tw = ctx.measureText(label).width;
+          ctx.setLineDash([3 * k, 3.5 * k]);
+          ctx.strokeStyle = withAlpha(t.ink, 0.18);
+          ctx.lineWidth = 1 * k;
+          ctx.beginPath();
+          ctx.moveTo(bx + 27 * k + tw, yy + 0.5 * k);
+          ctx.lineTo(bx + bw, yy + 0.5 * k);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        });
+      }
+      ctx.restore();
+    }
+
+    /* 🦊 카테고리 테마 — 전용 카드 (자막·여우와 겹치지 않는 자리에) */
+    function drawCatTheme(ctx, W, H, seg, info) {
+      if (!seg || seg.isOuttro) return;
+      const t = CAT_THEME[currentCategory()] || CAT_THEME.signal;
+      const k = (Number(W) || 540) / 540;
+      const foxLeft = (state.settings.foxOn !== false) && (state.settings.foxPos === 'bl' || state.settings.foxPos === 'tl');
+      const cw = W * 0.47;
+      const ch = H * 0.135;
+      const x = foxLeft ? (W - 16 * k - cw) : 16 * k;
+      const y = H * 0.155 + Math.sin(((info && info.localTime) || 0) * 1.7) * 1.6 * k;
+      drawCatCard(ctx, W, H, t, seg, x, y, cw, ch, (info && info.localTime) || 0);
+    }
+
+    /* 🦊 여우 이모티콘 스티커 — 컷마다 포즈가 바뀌고, 말풍선에 그 포즈의 한마디 */
+    function drawFoxSticker(ctx, W, H, seg, info) {
+      if (state.settings.foxOn === false) return;
+      if (!seg || seg.isOuttro) return;
+      const poses = foxPoses();
+      if (!poses || !poses.length) return;
+      const t = CAT_THEME[currentCategory()] || CAT_THEME.signal;
+      const k = (Number(W) || 540) / 540;
+      const pos = ['bl', 'tl', 'tr', 'br'].indexOf(state.settings.foxPos || 'br') >= 0 ? (state.settings.foxPos || 'br') : 'br';
+      const pct = Math.max(14, Math.min(46, Number(state.settings.foxSize) || 30));
+      const boxW = W * (pct / 100);
+      const boxH = boxW * 1.24;
+      const left = pos === 'bl' || pos === 'tl';
+      const top = pos === 'tl' || pos === 'tr';
+      const localTime = (info && info.localTime) || 0;
+      const cx = left ? (W * 0.045 + boxW / 2) : (W * 0.955 - boxW / 2);
+      const cy = (top ? H * 0.235 : H * 0.565) + Math.sin(localTime * 2.4 + (left ? 1.1 : 0)) * 2.6 * k;
+      const pose = poses[(Math.abs(Number(info && info.index) || 0) + (Number(state.settings.foxShift) || 0)) % poses.length];
+      const img = foxImage(pose.src);
+
+      ctx.save();
+      /* 받침 글로우 — 어두운 영상 위에서도 형태가 살아나게 */
+      const glow = ctx.createRadialGradient(cx, cy, boxW * 0.08, cx, cy, boxW * 0.7);
+      glow.addColorStop(0, withAlpha(t.accent, 0.2));
+      glow.addColorStop(1, withAlpha(t.accent, 0));
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(cx, cy, boxW * 0.7, 0, Math.PI * 2);
+      ctx.fill();
+
+      let dh = boxH;
+      if (img.complete && img.naturalWidth) {
+        const s = Math.min(boxW / img.naturalWidth, boxH / img.naturalHeight);
+        const dw = img.naturalWidth * s;
+        dh = img.naturalHeight * s;
+        ctx.shadowColor = 'rgba(0,0,0,0.36)';
+        ctx.shadowBlur = 10 * k;
+        ctx.shadowOffsetY = 4 * k;
+        ctx.drawImage(img, cx - dw / 2, cy - dh / 2, dw, dh);
+        ctx.shadowColor = 'transparent';
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
+      }
+
+      /* 말풍선 — 그 포즈의 한마디 (ON/OFF) */
+      if (state.settings.foxLabel !== false) {
+        const text = String(pose.label || '').trim();
+        if (text) {
+          ctx.font = '800 ' + (11.5 * k) + 'px "Noto Sans KR", sans-serif';
+          const tw = ctx.measureText(text).width;
+          const bw = Math.min(W * 0.66, tw + 20 * k);
+          const bh = 24 * k;
+          let bxp = left ? Math.max(6 * k, cx - bw / 2) : Math.min(W - bw - 6 * k, cx - bw / 2);
+          const byp = top ? (cy + dh / 2 + 8 * k) : (cy - dh / 2 - 8 * k - bh);
+          ctx.fillStyle = t.paper;
+          ctx.strokeStyle = withAlpha(t.accent, 0.9);
+          ctx.lineWidth = 1.4 * k;
+          ctx.beginPath();
+          ctx.roundRect(bxp, byp, bw, bh, 12 * k);
+          ctx.fill();
+          ctx.stroke();
+          /* 꼬리 */
+          ctx.beginPath();
+          const tailX = Math.max(bxp + 14 * k, Math.min(bxp + bw - 14 * k, cx));
+          if (top) {
+            ctx.moveTo(tailX - 5 * k, byp + 1);
+            ctx.lineTo(tailX, byp - 7 * k);
+            ctx.lineTo(tailX + 6 * k, byp + 1);
+          } else {
+            ctx.moveTo(tailX - 5 * k, byp + bh - 1);
+            ctx.lineTo(tailX, byp + bh + 7 * k);
+            ctx.lineTo(tailX + 6 * k, byp + bh - 1);
+          }
+          ctx.closePath();
+          ctx.fillStyle = t.paper;
+          ctx.fill();
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = colorLuma(t.paper) > 0.55 ? '#17233F' : '#FFF7E4';
+          ctx.fillText(text, bxp + bw / 2, byp + bh / 2 + 0.5 * k);
+        }
+      }
+      ctx.restore();
+    }
+
+    /* 🎛️ 카테고리 카드 UI — 지금 카테고리·여우 설정을 버튼과 맞춘다 */
+    function paintCategoryUI() {
+      const c = currentCategory();
+      document.querySelectorAll('[data-cat-preset]').forEach((b) => {
+        const on = b.getAttribute('data-cat-preset') === c;
+        b.classList.toggle('ring-1', on);
+        b.classList.toggle('ring-orange-400', on);
+        b.classList.toggle('text-white', on);
+        b.classList.toggle('border-orange-400/70', on);
+        b.classList.toggle('bg-orange-500/20', on);
+      });
+      const t = CAT_THEME[c];
+      const badge = document.getElementById('catPresetBadge');
+      if (badge && t) badge.textContent = t.icon + ' ' + t.name;
+      const on = state.settings.foxOn !== false;
+      const tg = document.getElementById('toggleFoxSticker');
+      if (tg) tg.checked = on;
+      const lb = document.getElementById('toggleFoxLabel');
+      if (lb) lb.checked = state.settings.foxLabel !== false;
+      const ps = document.getElementById('foxPosSelect');
+      if (ps) ps.value = state.settings.foxPos || 'br';
+      const ss = document.getElementById('foxSeriesSelect');
+      if (ss) {
+        const want = String(state.settings.foxSeries || 'auto');
+        ss.value = (want === 'auto' || FOX_POSES[want]) ? want : 'auto';
+      }
+      const sr = document.getElementById('foxSizeRange');
+      const sv = document.getElementById('foxSizeVal');
+      const size = Math.max(14, Math.min(46, Number(state.settings.foxSize) || 30));
+      if (sr) sr.value = String(size);
+      if (sv) sv.textContent = size + '%';
+      const wrap = document.getElementById('foxCtrlWrap');
+      if (wrap) wrap.classList.toggle('opacity-50', !on);
+    }
+
+    function setFoxSetting(patch, opts) {
+      Object.assign(state.settings, patch);
+      paintCategoryUI();
+      saveSettings();
+      saveProjectAutosave();
+      renderPreviewFrame(state.currentTime);
+    }
+
+    /* 카테고리 프리셋 — 색·폰트·자막·레이아웃·여우를 한 번에 */
+    function applyCategoryPreset(key, opts) {
+      const o = opts || {};
+      const c = CAT_THEME[key] ? key : 'signal';
+      const t = CAT_THEME[c];
+      state.settings.category = c;
+      state.settings.brandAccent = t.accent;
+      state.settings.brandFont = t.font;
+      state.settings.topHookColor1 = containBgValue() === 'white' ? '#111827' : '#ffffff';
+      state.settings.topHookColor2 = t.accent;
+      state.settings.captionColor = null;
+      state.settings.captionEmphColor = t.emph || t.accent;
+      const capStyle = document.getElementById('captionStyleSelect');
+      if (capStyle) capStyle.value = t.caption;
+      const capLayout = document.getElementById('layoutSelect');
+      if (capLayout) {
+        capLayout.value = t.layout;
+        syncLayoutBadge();
+        setSel('ideaLayoutSelect', t.layout);
+      }
+      const capY = document.getElementById('captionYSlider');
+      if (capY) capY.value = t.captionY || '76';
+      const tglTitle = document.getElementById('toggleTitleBanner');
+      if (tglTitle) tglTitle.checked = true;
+      /* 여우 스티커 — 이 카테고리 시리즈로 자동 매칭 */
+      state.settings.foxOn = true;
+      state.settings.foxSeries = 'auto';
+      state.settings.foxShift = 0;
+      /* 이모지 마스코트가 함께 떠서 겹치지 않게 정리 (다시 켜면 둘 다 나옴) */
+      const hadMascot = state.settings.mascot && state.settings.mascot !== 'none';
+      if (hadMascot) {
+        state.settings.mascot = 'none';
+        setSel('ideaMascotSelect', 'none');
+      }
+      loadBrandFont(t.font);
+      foxPreload();
+      syncBrandUi();
+      syncCaptionYValue();
+      paintContainBgUI();
+      paintContainFitUI();
+      paintFitModeCard();
+      paintStylePresetUI();
+      paintCategoryUI();
+      syncQuickControls();
+      saveSettings();
+      saveProjectAutosave();
+      renderPreviewFrame(state.currentTime);
+      if (!o.quiet) {
+        showToast(
+          t.icon + ' ' + t.name + ' 테마 — ' + {
+            signal: '크림 차트·지수·수급 카드 + 주식 여우',
+            econ: '네이비·골드 숫자 카드 + 직장인 여우',
+            book: '우드·크림 북카드(따옴표·핵심 3줄) + 안경 여우',
+            deals: '비비드 할인 뱃지·가격 비교 카드 + 쇼핑 여우',
+            revu: '민트 별점·장단점 카드 + 쇼핑·요리 여우',
+            travel: '스카이블루 코스·준비물 카드 + 여행·캠핑 여우',
+          }[c] + (hadMascot ? ' (이모지 마스코트는 여우 스티커로 대체)' : ''),
+          'success'
+        );
+      }
+      return c;
+    }
+
+    /* 수익화 스튜디오(카테고리·페르소나 OS)가 남기는 활성 카테고리 id → 우리 6카테고리 */
+    const PERSONA_CAT_MAP = {
+      'cat-fox-signal': 'signal', 'cat-fox-money': 'econ', 'cat-fox-deal': 'deals', 'cat-fox-life': 'travel',
+      'cat-finance': 'econ', 'cat-it': 'econ', 'cat-health': 'econ',
+      'cat-recipe': 'revu', 'cat-living': 'travel',
+      'cat-camp': 'travel', 'cat-camp-parent': 'travel', 'cat-parent': 'travel',
+    };
+
+    /* 넘어온 카테고리 문자열 → 카테고리 키 (없으면 null) */
+    function catMatchKey(raw) {
+      const s = String(raw || '').toLowerCase().trim();
+      if (!s) return null;
+      if (CAT_THEME[s]) return s;
+      if (PERSONA_CAT_MAP[s]) return PERSONA_CAT_MAP[s];
+      const alias = [
+        ['signal', ['시그널', '주식', '시황', '증시', '폭스시그널', 'stock', 'market', 'invest', 'trade', 'chart']],
+        ['econ', ['경제', '재테크', '금융', '테크', '직장', '가전', '부업', '수익', 'economy', 'money', 'finance', 'tech']],
+        ['book', ['도서', '독서', '서평', '책', '문학', '지식', 'book', 'selfhelp', 'novel', 'reading']],
+        ['deals', ['특가', '할인', '쇼핑', '핫딜', '공구', '최저가', 'deal', 'sale', 'coupon', 'hottem', 'shop']],
+        ['revu', ['리뷰', '체험단', '후기', '내돈내산', '맛집', 'review', 'revu', 'recipe', 'cooking', 'food']],
+        ['travel', ['여행', '라이프', '캠핑', '나들이', '호텔', 'travel', 'trip', 'life', 'living', 'camp', 'parent', 'family']],
+      ];
+      for (const [k, words] of alias) {
+        for (const w of words) {
+          /* 짧은 영문(it·life 등)이 다른 단어 속에 걸리지 않게 단어 경계로 본다 */
+          if (/^[a-z]+$/.test(w)) {
+            if (new RegExp('(^|[^a-z])' + w + '([^a-z]|$)').test(s)) return k;
+          } else if (s.indexOf(w) >= 0) {
+            return k;
+          }
+        }
+      }
+      return null;
+    }
+
+    /* payload.category 가 없으면 제목·대본 첫머리에서 추정 (없으면 null) */
+    function catFromPayload(payload) {
+      if (!payload || typeof payload !== 'object') return null;
+      const direct = catMatchKey(payload.category || payload.cat || payload.persona || payload.theme || payload.personaId);
+      if (direct) return direct;
+      const head = (String(payload.title || '') + ' ' + String(payload.script || '').slice(0, 280)).trim();
+      const byText = head ? catMatchKey(head) : null;
+      if (byText) return byText;
+      /* 카테고리·페르소나 OS 에서 고른 활성 카테고리 (같은 오리진 localStorage) */
+      try {
+        const act = localStorage.getItem('content_persona_active_v1') || '';
+        if (act) return catMatchKey(act);
+      } catch (_) {}
+      return null;
+    }
+
     /* 🎧 BGM 에너지(비트 펄스·파형 공통) */
     function bgmEnergy() {
       const a = state.bgmAnalyser;
@@ -7756,6 +8480,9 @@ ${clipMetaLines.join('\n')}
       drawWaveform(ctx, W, H);
       drawBeatPulse(ctx, W, H);
       drawMascot(ctx, W, H, localTime);
+      /* 🦊 카테고리 전용 테마 카드 + 여우 이모티콘 스티커 — 프리뷰와 MP4/WebM 녹화가 같은 경로 */
+      drawCatTheme(ctx, W, H, seg, { index: hit.index, localTime });
+      drawFoxSticker(ctx, W, H, seg, { index: hit.index, localTime });
 
       // 🆕 상단 진행 바 (0→100%) — 토글로 켜고 끕니다
       const pbBox = document.getElementById('toggleProgressBar');
@@ -12754,6 +13481,55 @@ ${clipMetaLines.join('\n')}
         });
       });
 
+      /* 🦊 6카테고리 전용 테마 · 여우 이모티콘 스티커 (프리뷰 바로 아래 카드) */
+      document.querySelectorAll('[data-cat-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyCategoryPreset(btn.getAttribute('data-cat-preset'));
+          lucide.createIcons();
+        });
+      });
+      const foxTgl = document.getElementById('toggleFoxSticker');
+      if (foxTgl) {
+        foxTgl.addEventListener('change', () => {
+          setFoxSetting({ foxOn: foxTgl.checked });
+          showToast(foxTgl.checked ? '🦊 여우 이모티콘 스티커 ON — 컷마다 포즈가 바뀝니다.' : '🦊 여우 이모티콘 스티커 OFF — 테마 카드는 그대로 남습니다.', 'info');
+        });
+      }
+      const foxLbl = document.getElementById('toggleFoxLabel');
+      if (foxLbl) foxLbl.addEventListener('change', () => setFoxSetting({ foxLabel: foxLbl.checked }));
+      const foxPosSel = document.getElementById('foxPosSelect');
+      if (foxPosSel) foxPosSel.addEventListener('change', () => setFoxSetting({ foxPos: foxPosSel.value }));
+      const foxSeriesSel = document.getElementById('foxSeriesSelect');
+      if (foxSeriesSel) {
+        foxSeriesSel.addEventListener('change', () => {
+          setFoxSetting({ foxSeries: foxSeriesSel.value });
+          foxPreload();
+          const nm = foxSeriesSel.value === 'auto' ? ('자동 · ' + (FOX_SERIES_NAME[currentCategory()] || '시그널')) : (FOX_SERIES_NAME[foxSeriesSel.value] || foxSeriesSel.value);
+          showToast('🦊 여우 시리즈: ' + nm, 'info');
+        });
+      }
+      const foxSizeR = document.getElementById('foxSizeRange');
+      if (foxSizeR) {
+        foxSizeR.addEventListener('input', () => {
+          state.settings.foxSize = Math.max(14, Math.min(46, Number(foxSizeR.value) || 30));
+          const out = document.getElementById('foxSizeVal');
+          if (out) out.textContent = state.settings.foxSize + '%';
+          renderPreviewFrame(state.currentTime);
+        });
+        foxSizeR.addEventListener('change', () => { saveSettings(); saveProjectAutosave(); });
+      }
+      const foxReroll = document.getElementById('foxReroll');
+      if (foxReroll) {
+        foxReroll.addEventListener('click', () => {
+          state.settings.foxShift = ((Number(state.settings.foxShift) || 0) + 1) % 3;
+          setFoxSetting({ foxShift: state.settings.foxShift });
+          const p = foxPoses()[state.settings.foxShift % foxPoses().length] || {};
+          showToast('🦊 다른 포즈 — 이제 컷 순서대로 ' + foxPoses().map((x) => x.label).join(' → '), 'info');
+        });
+      }
+      paintCategoryUI();
+      foxPreload();
+
       /* 🎨 자막 · 제목 빠른 조절 — 위 영상을 보며 바로 */
       document.querySelectorAll('[data-quick-caption-y]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -13170,6 +13946,15 @@ ${clipMetaLines.join('\n')}
       auraBootReceive();
       /* 💰 수익화 스튜디오 → 쇼츠 대본 자동 수신 */
       contentBootReceive();
+      /* 🦊 주소 파라미터(?cat=book)로 카테고리 테마를 바로 열기 */
+      try {
+        const catParam = new URLSearchParams(location.search).get('cat');
+        const ck = catMatchKey(catParam);
+        if (ck) {
+          applyCategoryPreset(ck, { quiet: true });
+          showToast((CAT_THEME[ck].icon || '🦊') + ' ' + CAT_THEME[ck].name + ' 테마로 열었습니다 (?cat=' + ck + ')', 'info');
+        }
+      } catch (_) {}
       if (lucide.createIcons) lucide.createIcons();
     }
 
