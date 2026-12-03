@@ -12467,8 +12467,16 @@ ${clipMetaLines.join('\n')}
     function registerShortsServiceWorker() {
       if (!('serviceWorker' in navigator)) return;
       // 독립 도메인 사이트 전체(scope '/')를 덮는 전용 SW 하나만 등록한다. 관제탑과는 완전히 다른 오리진이다.
-      navigator.serviceWorker.register('sw.js?v=20261127')
-        .then((reg) => { window.__shortsSwReg = reg; })
+      // 네트워크 직통 갱신: sw.js 는 HTTP 캐시에서 읽지 않고(updateViaCache: 'none'), 열 때마다 새 버전을 확인한다.
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+        .then((reg) => {
+          window.__shortsSwReg = reg;
+          try { reg.update(); } catch (_) {}
+          setInterval(() => { try { reg.update(); } catch (_) {} }, 30 * 60 * 1000);
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') { try { reg.update(); } catch (_) {} }
+          });
+        })
         .catch((err) => console.warn('[shorts] SW 등록 실패', err));
     }
 

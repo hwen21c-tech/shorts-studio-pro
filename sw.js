@@ -7,11 +7,10 @@
    · 오프라인 셸: 화면 + 매니페스트 + 아이콘만 담는다.
    ============================================================ */
 const PREFIX = 'shorts-studio-pro-';
-const VERSION = PREFIX + 'v20'; // 🦊 6카테고리 전용 테마·여우 이모티콘(assets/fox) 반영
+const VERSION = PREFIX + 'v21'; // 2026-12-03 네트워크 직통 갱신 — HTML 은 install 에서 미리 담지 않는다
 const BASE = new URL('./', self.location).pathname;   // 예: /shorts-studio-pro/
+/* 오프라인 셸 — 화면(HTML)은 넣지 않는다. 화면은 열 때마다 네트워크에서 새로 받는다. */
 const SHELL = [
-  BASE,
-  BASE + 'index.html',
   BASE + 'manifest.json',
   BASE + 'icons/shorts-192.png',
   BASE + 'icons/shorts-512.png',
@@ -45,6 +44,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;        // 관제탑 API·외부 CDN 은 브라우저에 그대로 맡긴다
   if (!url.pathname.startsWith(BASE)) return;             // 이 앱의 범위 밖은 건드리지 않는다
   if (url.pathname.startsWith(BASE + 'api/')) return;     // 같은 오리진 API 가 생겨도 항상 실시간 통과
+  if (url.pathname.startsWith(BASE + 'data/')) return;    // 거래일 스냅샷 JSON 도 가로채지 않는다(항상 최신·실측)
 
   // 편집기 화면: 네트워크 우선 → 실패 시 캐시 셸
   if (req.mode === 'navigate' || url.pathname === BASE || url.pathname === BASE + 'index.html') {
@@ -66,12 +66,29 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 나머지 정적 파일: 네트워크 우선 → 실패(오프라인) 시 캐시
+  // 이미지·아이콘·폰트·소리: 캐시 우선 (배포마다 바뀌지 않는다 · 모바일 데이터를 아킨다)
+  if (/\.(?:png|jpe?g|webp|avif|svg|gif|ico|woff2?|ttf|otf|mp3|wav|m4a|ogg)$/i.test(url.pathname)) {
+    event.respondWith((async () => {
+      const cache = await caches.open(VERSION);
+      const hit = await cache.match(req);
+      if (hit) return hit;
+      try {
+        const fresh = await fetch(req);
+        if (fresh && fresh.ok) cache.put(req, fresh.clone()).catch(() => {});
+        return fresh;
+      } catch (_) {
+        return Response.error();
+      }
+    })());
+    return;
+  }
+
+  // 스크립트·스타일·나머지: 네트워크 직통(no-store) → 실패(오프라인) 시 캐시
   //   캐시 우선이면 index.html만 새것이고 app.js는 옛것이 섞여 화면 수치와 프리셋 개수가 어긋나는 사고가 난다.
   event.respondWith((async () => {
     const cache = await caches.open(VERSION);
     try {
-      const fresh = await fetch(req);
+      const fresh = await fetch(req, { cache: 'no-store' });
       if (fresh && fresh.ok) cache.put(req, fresh.clone()).catch(() => {});
       return fresh;
     } catch (_) {
